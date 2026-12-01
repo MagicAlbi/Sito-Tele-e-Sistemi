@@ -493,25 +493,10 @@
       <!-- ======================================
            SLIDE 4 — VERIFICA RAPIDA INTERATTIVA
            ====================================== -->
-      <section class="slide reveal" id="slide-4" data-num="04">
-        <h2>4. Checkpoint di Autovalutazione</h2>
-        <p>
-          Mettiti alla prova su questi 5 quesiti. Ti aiuteranno a capire se hai memorizzato i punti focali della lezione prima del laboratorio pratico.
-        </p>
-
-        <div class="quiz-wrap">
-          <div id="quizContainer" data-lesson-quiz>
-            <!-- Rendered by QuizEngine -->
-          </div>
-        </div>
+      <section class="lesson-checkpoint" id="slide-4" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
       </section>
-
-      <!-- COMPLETAMENTO & NAVIGAZIONE -->
-      <div class="mark-done-wrap reveal lesson-completion">
-        <button type="button" class="mark-done-btn" data-next-lesson="lezione-1-2.html" disabled>
-          Termina il quiz per completare la lezione
-        </button>
-      </div>
 
     </div>
   </main>
@@ -737,59 +722,54 @@ const StepViewer = (() => {
 document.addEventListener('DOMContentLoaded', () => {
   const quizQuestions = [
     {
-      question: "Quali livelli della pila ISO/OSI vengono effettivamente modificati quando si passa da Ethernet a Wi-Fi?",
+      question: "Quando passi da Ethernet a Wi-Fi, quali livelli del modello OSI cambiano?",
       answers: [
-        { text: "Solo il Livello 3 (Rete/IP)", correct: false },
-        { text: "Il Livello 1 (Fisico) e il sotto-livello MAC del Livello 2", correct: true },
-        { text: "Tutti i livelli dal Livello 1 al Livello 7", correct: false },
-        { text: "Esclusivamente il Livello 4 (Trasporto TCP/UDP)", correct: false }
+        { text: "Solo il livello applicazione", correct: false },
+        { text: "Fisico e collegamento dati", correct: true },
+        { text: "Rete e trasporto", correct: false },
+        { text: "Tutti e sette i livelli", correct: false }
       ],
-      explain_correct: "Esatto! La bellezza dell'architettura a livelli sta proprio nel fatto che i protocolli superiori (IP, TCP, HTTP) rimangono del tutto ignari del mezzo trasmissivo.",
-      explain_wrong: "Ricorda: né IP né TCP vengono modificati per il Wi-Fi. Cambia il mezzo trasmissivo (Livello 1: onde radio) e il controllo di accesso al mezzo (Livello 2 MAC: gestione collisioni e frame 802.11)."
+      explain_correct: "Cambiano il mezzo fisico e le regole del collegamento. IP e i protocolli dei livelli superiori restano gli stessi."
     },
     {
-      question: "Cos'è il BSSID in una rete wireless?",
+      question: "Due celle Wi-Fi hanno due punti di accesso con lo stesso nome di rete. Che cosa distingue una cella dall’altra?",
       answers: [
-        { text: "Il nome testuale visibile della rete (es. 'Wi-Fi Scuola')", correct: false },
-        { text: "La password cifrata dell'Access Point", correct: false },
-        { text: "L'indirizzo MAC a 48 bit che identifica una cella Wi-Fi", correct: true },
-        { text: "L'indirizzo IP pubblico assegnato dal provider", correct: false }
+        { text: "La password", correct: false },
+        { text: "Il nome della rete", correct: false },
+        { text: "Il numero di dispositivi collegati", correct: false },
+        { text: "Il BSSID", correct: true }
       ],
-      explain_correct: "Esatto. Il BSSID identifica una singola cella Wi-Fi. Più celle possono avere lo stesso nome di rete (SSID).",
-      explain_wrong: "Il telefono mostra il nome di rete (SSID), per esempio «Wi-Fi Scuola». Il BSSID è l'indirizzo MAC a 48 bit che distingue una cella dalle altre."
+      explain_correct: "Il BSSID identifica una singola cella. Il nome di rete, o SSID, può essere uguale per più celle."
     },
     {
-      question: "In quale scenario si configura una topologia Ad-Hoc (IBSS)?",
+      question: "Due dispositivi comunicano direttamente, senza un punto di accesso. Quale topologia stanno usando?",
       answers: [
-        { text: "Quando due o più stazioni comunicano direttamente senza alcun Access Point", correct: true },
-        { text: "In un campus universitario con centinaia di Access Point distribuiti", correct: false },
-        { text: "Quando l'Access Point è collegato a un modem fibra ottica", correct: false },
-        { text: "Quando tutti i terminali sono collegati con cavo di rete", correct: false }
+        { text: "Ad hoc", correct: true },
+        { text: "Una cella infrastrutturale", correct: false },
+        { text: "Una rete di più celle", correct: false },
+        { text: "Un collegamento Ethernet", correct: false }
       ],
-      explain_correct: "Corretto! IBSS (Independent Basic Service Set) è una rete peer-to-peer priva di coordinatore centrale.",
-      explain_wrong: "Ad-hoc (IBSS) significa proprio 'senza infrastruttura'. Se c'è un Access Point, siamo in modalità Infrastructure (BSS)."
+      explain_correct: "Nella modalità ad hoc i dispositivi si scambiano i dati direttamente."
     },
     {
-      question: "Cosa accade durante la scansione PASSIVA da parte di uno smartphone?",
+      question: "Durante la scansione passiva, che cosa fa il telefono per scoprire le reti Wi-Fi?",
       answers: [
-        { text: "Il telefono trasmette costantemente Probe Request ad alta potenza", correct: false },
-        { text: "Il telefono ascolta i Beacon Frame trasmessi periodicamente dagli AP", correct: true },
-        { text: "Il telefono tenta di violare la password di rete", correct: false },
-        { text: "Il telefono richiede direttamente l'indirizzo IP al DHCP", correct: false }
+        { text: "Trasmette una richiesta su ogni canale", correct: false },
+        { text: "Si associa al primo punto di accesso", correct: false },
+        { text: "Ascolta gli annunci periodici dei punti di accesso", correct: true },
+        { text: "Chiede un indirizzo IP", correct: false }
       ],
-      explain_correct: "Esatto! Gli AP trasmettono 'fari' (Beacon) ogni ~100ms. Nella scansione passiva il client si limita ad ascoltare senza trasmettere.",
-      explain_wrong: "La trasmissione di Probe Request è tipica della scansione ATTIVA. Nella scansione PASSIVA il terminale rimane in silenzio e ascolta i Beacon Frame."
+      explain_correct: "I punti di accesso trasmettono annunci periodici chiamati beacon. Nella scansione passiva il telefono si limita ad ascoltarli."
     },
     {
-      question: "A cosa serve definire un ESS (Extended Service Set)?",
+      question: "La scuola collega più celle Wi-Fi per coprire lo stesso edificio. Come si chiama l’insieme delle celle?",
       answers: [
-        { text: "A permettere la modalità ad-hoc su lunghe distanze", correct: false },
-        { text: "A collegare più celle con lo stesso SSID, così il telefono può passare da un AP all'altro", correct: true },
-        { text: "A raddoppiare la velocità massima di ogni singolo dispositivo", correct: false },
-        { text: "A vietare l'accesso agli smartphone non autorizzati", correct: false }
+        { text: "BSS", correct: false },
+        { text: "ESS", correct: true },
+        { text: "BSSID", correct: false },
+        { text: "IBSS", correct: false }
       ],
-      explain_correct: "Esatto. Un ESS collega più celle che condividono lo stesso SSID. Quando il telefono passa da una cella all'altra fa roaming.",
-      explain_wrong: "Pensa a due celle collegate, una in laboratorio e una in corridoio. Fanno parte dello stesso ESS. Quando il telefono passa da un AP all'altro cambia il BSSID, mentre l'SSID resta uguale."
+      explain_correct: "Un ESS è formato da più celle BSS collegate. Una BSS indica una singola cella."
     }
   ];
 

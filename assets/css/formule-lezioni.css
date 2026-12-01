@@ -1,0 +1,144 @@
+.slide.formula-card {
+  --formula-accent: var(--primary);
+  --formula-line: color-mix(in srgb, var(--formula-accent) 24%, var(--border));
+  --formula-wash: color-mix(in srgb, var(--formula-accent) 7%, var(--surface));
+  margin: 0 0 1.75rem;
+  padding: clamp(1.05rem, 3vw, 2rem);
+  border: 1px solid var(--formula-line);
+  border-inline-start: 4px solid var(--formula-accent);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.module-two .formula-card {
+  --formula-accent: var(--wan-accent, var(--primary));
+}
+
+.formula-card h3,
+.formula-card h4,
+.formula-card p,
+.formula-card ol,
+.formula-card dl {
+  margin: 0;
+}
+
+.formula-card h3 {
+  color: var(--text);
+  font-size: clamp(1.28rem, 2.4vw, 1.72rem);
+  line-height: 1.22;
+}
+
+.formula-card h4 {
+  color: var(--text);
+  font-size: 1.04rem;
+  line-height: 1.35;
+}
+
+.formula-card .formula-reference {
+  margin-block-start: 1.1rem;
+}
+
+.formula-card .formula-reference .exercise-formulas {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.formula-card .formula-reference .exercise-formula h4 {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+.lim-slide .lim-equation {
+  --lim-equation-text: #ffe4a3;
+  --lim-equation-bg: #302719;
+  --lim-equation-border: #b99550;
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: .25em .55em;
+  border: 1px solid var(--lim-equation-border);
+  border-inline-start-width: .22rem;
+  border-radius: .45rem;
+  background: var(--lim-equation-bg);
+  color: var(--lim-equation-text);
+  font-family: var(--font-mono);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="light"] .lim-slide .lim-equation {
+  --lim-equation-text: #624108;
+  --lim-equation-bg: #fff3d4;
+  --lim-equation-border: #a17422;
+}
+
+.lim-slide li .lim-equation + span {
+  display: block;
+  margin-block-start: .35em;
+}
+
+.formula-card .formula-legend {
+  margin-block-start: .72rem;
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.formula-card .formula-worked,
+.formula-card .formula-practice {
+  margin-block-start: 1.3rem;
+}
+
+.formula-card .formula-scenario {
+  margin-block: .35rem .7rem;
+  line-height: 1.5;
+}
+
+.formula-card .formula-steps {
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--formula-line);
+}
+
+.formula-card .formula-steps li {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: baseline;
+  gap: .2rem .85rem;
+  margin: 0;
+  padding: .52rem 0;
+  border-block-end: 1px solid var(--formula-line);
+}
+
+.formula-card .formula-calculation {
+  color: var(--text);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.formula-card .formula-practice {
+  padding: .9rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--formula-wash);
+}
+
+.formula-card .formula-practice summary {
+  width: fit-content;
+  max-width: 100%;
+  margin-block-start: .55rem;
+  color: var(--formula-accent);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.formula-card .formula-practice details[open] .formula-steps {
+  margin-block-start: .6rem;
+}
+
+@media (max-width: 640px) {
+  .formula-card .formula-steps li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/modulo2.css">
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
 </head>
 <body class="module-two" data-lesson-id="m2-4">
 <div class="app-layout">
@@ -135,6 +137,42 @@
         <ol class="wan-flow"><li><strong>Totale = informazione + altri campi</strong></li><li><strong>Quota utile = informazione ÷ totale × 100</strong></li></ol>
         <div class="wan-copy"><p>Raccogliamo 100 byte di informazione in una trama didattica con 8 byte di altri campi. La dimensione è <strong>108 byte</strong>. La quota utile è 100 ÷ 108 × 100 ≈ <strong>92,59%</strong>. Se il carico utile diventa 200 byte, con gli stessi 8 byte il rapporto sale a <strong>96,15%</strong>.</p><p>L’esercizio specifica il costo fisso per trama e trascura byte di escape, bit stuffing e altri campi o vincoli. Su un collegamento reale il costo può cambiare con le opzioni in uso.</p></div>
       </section>
+      <aside class="slide formula-card" id="esempio-overhead" data-study-example aria-labelledby="esempio-overhead-titolo">
+        <h3 id="esempio-overhead-titolo">Distinguere dati utili e campi di servizio</h3>
+        <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="space">
+            <h4>Efficienza di trama</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Totale = U + H</p>
+              <p>Quota utile = U ÷ (U + H) × 100</p>
+            </div>
+            <p class="exercise-symbols">U indica i byte di informazione e H i byte degli altri campi.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Somma byte utili e byte di servizio. Dividi i byte utili per il totale e moltiplica per cento.</p>
+          </article>
+        </div>
+      </div>
+      <div class="formula-worked">
+          <h4>Esempio svolto</h4>
+          <p class="formula-scenario">Una trama didattica contiene 100 byte di informazione e 8 byte di servizio. Quale percentuale porta informazione?</p>
+          <ol class="formula-steps">
+            <li><span>Trova il totale</span><span class="formula-calculation">100 + 8 = 108 byte</span></li>
+            <li><span>Calcola la percentuale utile</span><span class="formula-calculation">(100 ÷ 108) × 100 ≈ <strong>92,59%</strong></span></li>
+            <li><span>Trova la percentuale di servizio</span><span class="formula-calculation">(8 ÷ 108) × 100 ≈ <strong>7,41%</strong></span></li>
+          </ol>
+        </div>
+        <div class="formula-practice">
+          <h4>Prova tu</h4>
+          <p class="formula-scenario">Una trama contiene 72 byte utili e 8 di servizio. Quale percentuale dei byte è utile?</p>
+          <details>
+            <summary>Mostra soluzione</summary>
+            <ol class="formula-steps">
+              <li><span>Totale della trama</span><span class="formula-calculation">72 + 8 = 80 byte</span></li>
+              <li><span>Quota utile</span><span class="formula-calculation">(72 ÷ 80) × 100 = <strong>90%</strong></span></li>
+            </ol>
+          </details>
+        </div>
+      </aside>
       <hr>
 
       <section class="slide wan-lesson-section" id="prova" data-num="06">
@@ -168,21 +206,45 @@
         <details class="wan-reveal"><summary>Conta i bit con e senza i campi di controllo</summary><p>Messaggio: 1 + 4 + 2 + 2 = 9 byte, cioè 72 bit. Con altri 7 byte la trama è di 16 byte, cioè 128 bit, nel modello senza ulteriori aggiunte.</p></details>
         <p><a href="lab-routing.html#impianto-sensori">Applica il formato al caso dei concentratori</a>.</p>
       </section>
-
-      <section class="slide wan-lesson-section" id="checkpoint" data-num="07">
-        <h2>7. Checkpoint</h2><p class="wan-lead">Cinque decisioni. Leggi il riscontro dopo ogni risposta e riprova quando vuoi.</p>
-        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
-        <p><a href="allenamento.html">Vai al test di allenamento →</a></p>
-      </section>
-      <details class="wan-sources"><summary>Riferimenti tecnici</summary><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1661">RFC 1661 · PPP</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1662">RFC 1662 · PPP con inquadratura simile a HDLC</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1994">RFC 1994 · CHAP</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1332">RFC 1332 · IPCP</a></li></ul></details>
-      <div class="mark-done-wrap">
-        <button type="button" class="mark-done-btn">Termina il quiz per completare la lezione</button>
-        <nav class="lesson-nav-btns" aria-label="Lezioni del modulo">
-          <a href="lezione-2-3.html" class="btn btn-ghost">← Lezione 2.3</a>
-          <a href="index.html" class="btn btn-ghost">Indice del modulo</a>
-          <a href="lezione-2-5.html" class="btn btn-primary">Lezione 2.5 →</a>
-        </nav>
+      <aside class="slide formula-card" id="esempio-messaggio-sensori" data-study-example aria-labelledby="esempio-messaggio-sensori-titolo">
+        <h3 id="esempio-messaggio-sensori-titolo">Contare i bit di un messaggio in una trama</h3>
+        <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="space">
+            <h4>Messaggio di misure</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Bit = byte × 8</p>
+            </div>
+            <p class="exercise-symbols">Distingui byte del messaggio e byte totali in trama.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Somma i byte dei campi, poi moltiplica per otto. Ripeti dopo avere aggiunto i byte della trama.</p>
+          </article>
+        </div>
       </div>
+      <div class="formula-worked">
+          <h4>Esempio svolto</h4>
+          <p class="formula-scenario">Un messaggio contiene un identificativo da 1 byte, un istante da 4 byte e due misure da 2 byte. La trama aggiunge 7 byte di servizio.</p>
+          <ol class="formula-steps">
+            <li><span>Conta i byte del messaggio</span><span class="formula-calculation">1 + 4 + 2 × 2 = 9 byte = <strong>72 bit</strong></span></li>
+            <li><span>Aggiungi il servizio e converti</span><span class="formula-calculation">(9 + 7) × 8 = <strong>128 bit</strong></span></li>
+          </ol>
+        </div>
+        <div class="formula-practice">
+          <h4>Prova tu</h4>
+          <p class="formula-scenario">Il messaggio aggiunge una terza misura da 2 byte. Quanti bit viaggiano nella stessa trama del modello?</p>
+          <details>
+            <summary>Mostra soluzione</summary>
+            <ol class="formula-steps">
+              <li><span>Nuova lunghezza del messaggio</span><span class="formula-calculation">1 + 4 + 3 × 2 = 11 byte = <strong>88 bit</strong></span></li>
+              <li><span>Bit della trama</span><span class="formula-calculation">(11 + 7) × 8 = <strong>144 bit</strong></span></li>
+            </ol>
+          </details>
+        </div>
+      </aside>
+
+      <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
+      </section>
     </div>
   </main>
 </div>
@@ -253,6 +315,7 @@
       <div>
         <p class="lim-type">Esercizio</p>
         <h2>Misura l’overhead</h2>
+        <p data-formula-slide><span class="lim-equation">Totale = U + H · Quota utile = U ÷ (U + H) × 100</span></p>
         <p>Una trama contiene 100 byte di dati utili e 8 byte di campi di servizio. Questi 8 byte sono l’<strong>overhead</strong> dell’esempio.</p>
         <p class="lim-example"><strong>Consegna.</strong> Trova la dimensione totale della trama e calcola che percentuale occupano i dati utili.</p>
       </div>
@@ -277,6 +340,7 @@
     <div class="lim-stage">
       <div>
         <h2>Progettare un messaggio di misure</h2>
+        <p data-formula-slide><span class="lim-equation">Bit = byte × 8</span></p>
         <p>ID 1 byte · istante 4 byte · due misure da 2 byte. La trama aggiunge 7 byte.</p><p>Che cosa deve sapere il ricevitore e quanti bit viaggiano?</p>
       </div>
       <div class="lim-visual">
@@ -312,119 +376,54 @@
 <script>
   QuizEngine.init('quizContainer', [
     {
-      "question": "Il ricevitore ricalcola l’FCS e il confronto fallisce. Che cosa fa?",
-      "answers": [
-        {
-          "text": "Corregge sempre tutti i bit",
-          "correct": false
-        },
-        {
-          "text": "Scarta la trama",
-          "correct": true
-        },
-        {
-          "text": "Passa comunque il contenuto a IP",
-          "correct": false
-        },
-        {
-          "text": "Negozia un nuovo IP",
-          "correct": false
-        }
+      question: "Il controllo FCS calcolato dal ricevitore non coincide con quello della trama. Che cosa fa il ricevitore?",
+      answers: [
+        { text: "Accetta la trama come valida", correct: false },
+        { text: "Scarta la trama", correct: true },
+        { text: "Cambia il mittente", correct: false },
+        { text: "Corregge sempre da solo il bit sbagliato", correct: false }
       ],
-      "explain_correct": "Ha rilevato un errore e l’FCS da solo non lo ripara.",
-      "explain_wrong": "Scarta la trama. Ha rilevato un errore e l’FCS da solo non lo ripara."
+      explain_correct: "Il controllo FCS serve a rilevare errori. Se il valore non coincide, la trama viene scartata."
     },
     {
-      "question": "Quale forma assume il contenuto 01111110 dopo il bit stuffing?",
-      "answers": [
-        {
-          "text": "011110110",
-          "correct": false
-        },
-        {
-          "text": "01111110",
-          "correct": false
-        },
-        {
-          "text": "001111110",
-          "correct": false
-        },
-        {
-          "text": "011111010",
-          "correct": true
-        }
+      question: "Nel bit stuffing di HDLC, che cosa inserisce il trasmettitore dopo cinque 1 consecutivi nei dati?",
+      answers: [
+        { text: "Un altro 1", correct: false },
+        { text: "Il flag completo", correct: false },
+        { text: "Uno 0", correct: true },
+        { text: "Due 0", correct: false }
       ],
-      "explain_correct": "Lo zero entra dopo il quinto uno.",
-      "explain_wrong": "011111010. Lo zero entra dopo il quinto uno."
+      explain_correct: "Si inserisce uno 0 dopo cinque 1 consecutivi. Il ricevitore lo rimuove per ricostruire i dati."
     },
     {
-      "question": "Quale ordine segue una sessione PPP con autenticazione richiesta?",
-      "answers": [
-        {
-          "text": "LCP, autenticazione, NCP",
-          "correct": true
-        },
-        {
-          "text": "LCP, NCP, autenticazione",
-          "correct": false
-        },
-        {
-          "text": "NCP, LCP, autenticazione",
-          "correct": false
-        },
-        {
-          "text": "Autenticazione, NCP, LCP",
-          "correct": false
-        }
+      question: "Quando PPP richiede l’autenticazione, in quale ordine procede?",
+      answers: [
+        { text: "LCP, autenticazione, NCP", correct: true },
+        { text: "NCP, LCP, autenticazione", correct: false },
+        { text: "Autenticazione, NCP, LCP", correct: false },
+        { text: "LCP, NCP, autenticazione", correct: false }
       ],
-      "explain_correct": "LCP concorda le opzioni, poi si verifica il peer e si configura la rete.",
-      "explain_wrong": "LCP, autenticazione, NCP. LCP concorda le opzioni, poi si verifica il peer e si configura la rete."
+      explain_correct: "LCP apre il collegamento. Poi si verifica l’identità, se richiesto. Infine NCP configura il protocollo di rete."
     },
     {
-      "question": "LCP è aperto. L’identità viene respinta. Quale fase controlli?",
-      "answers": [
-        {
-          "text": "Indirizzo del server",
-          "correct": false
-        },
-        {
-          "text": "Clock per primo",
-          "correct": false
-        },
-        {
-          "text": "Autenticazione",
-          "correct": true
-        },
-        {
-          "text": "IPCP",
-          "correct": false
-        }
+      question: "Il collegamento PPP è aperto, ma l’identità viene respinta. Quale passaggio è fallito?",
+      answers: [
+        { text: "La scelta di un canale Wi-Fi", correct: false },
+        { text: "Il controllo FCS", correct: false },
+        { text: "La configurazione del livello di rete", correct: false },
+        { text: "L’autenticazione", correct: true }
       ],
-      "explain_correct": "È la prima fase indicata come fallita.",
-      "explain_wrong": "Autenticazione. È la prima fase indicata come fallita."
+      explain_correct: "Il rifiuto dell’identità riguarda l’autenticazione. Se fallisce, PPP si ferma prima della fase NCP."
     },
     {
-      "question": "Una trama ha 72 byte utili e 8 byte di altri campi. Qual è la quota utile?",
-      "answers": [
-        {
-          "text": "72%",
-          "correct": false
-        },
-        {
-          "text": "80%",
-          "correct": false
-        },
-        {
-          "text": "10%",
-          "correct": false
-        },
-        {
-          "text": "90%",
-          "correct": true
-        }
+      question: "La trama contiene 80 byte utili e 20 byte di altri campi. Quale percentuale del totale è utile?",
+      answers: [
+        { text: "20%", correct: false },
+        { text: "80%", correct: true },
+        { text: "100%", correct: false },
+        { text: "25%", correct: false }
       ],
-      "explain_correct": "72 diviso 80 dà 0,90.",
-      "explain_wrong": "90%. 72 diviso 80 dà 0,90."
+      explain_correct: "La trama occupa 80 + 20 = 100 byte. La quota utile è 80 ÷ 100 × 100 = 80%."
     }
   ]);
 </script>

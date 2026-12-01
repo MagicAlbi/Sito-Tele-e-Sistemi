@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/modulo2.css">
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
 </head>
 <body class="module-two" data-lesson-id="m2-1">
 <div class="app-layout">
@@ -135,6 +137,41 @@
         <ol class="wan-flow"><li><strong>480 byte × 10 bit = 4.800 bit</strong></li><li><strong>4.800 bit ÷ 9.600 bit/s = 0,50 s</strong></li></ol>
         <div class="wan-copy"><ol><li>Con 8N1 ogni byte richiede 1 bit di start + 8 di dati + 1 di stop = <strong>10 bit</strong>.</li><li>480 byte richiedono 480 × 10 = <strong>4.800 bit</strong> sulla linea.</li><li>Dividi bit da inviare per bit al secondo: 4.800 ÷ 9.600 = <strong>0,50 s</strong> senza pause.</li></ol><p>La capacità utile è 9.600 × 8 ÷ 10 = <strong>7.680 bit/s</strong>. Start e stop occupano una parte del tempo di trasmissione.</p></div>
       </section>
+      <aside class="slide formula-card" id="esempio-calcolo" data-study-example aria-labelledby="esempio-calcolo-titolo">
+        <h3 id="esempio-calcolo-titolo">Calcolare il tempo di un invio seriale 8N1</h3>
+        <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="speed">
+            <h4>Seriale 8N1</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>B = N × 10</p>
+              <p>t = B ÷ R</p>
+            </div>
+            <p class="exercise-symbols">N è il numero di byte, B i bit sulla linea e R la velocità in bit/s.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Conta dieci bit sulla linea per ogni byte, poi dividi i bit totali per la velocità.</p>
+          </article>
+        </div>
+      </div>
+      <div class="formula-worked">
+          <h4>Esempio svolto</h4>
+          <p class="formula-scenario">Una console a 9.600 bit/s deve inviare 480 byte in 8N1, senza pause fra i caratteri.</p>
+          <ol class="formula-steps">
+            <li><span>Conta i bit sulla linea</span><span class="formula-calculation">480 × 10 = <strong>4.800 bit</strong></span></li>
+            <li><span>Dividi per la velocità</span><span class="formula-calculation">4.800 ÷ 9.600 = <strong>0,50 s</strong></span></li>
+          </ol>
+        </div>
+        <div class="formula-practice">
+          <h4>Prova tu</h4>
+          <p class="formula-scenario">Con lo stesso formato e la stessa velocità, quanto impiega un messaggio da 240 byte?</p>
+          <details>
+            <summary>Mostra soluzione</summary>
+            <ol class="formula-steps">
+              <li><span>Bit sulla linea</span><span class="formula-calculation">240 × 10 = 2.400 bit</span></li>
+              <li><span>Tempo</span><span class="formula-calculation">2.400 ÷ 9.600 = <strong>0,25 s</strong></span></li>
+            </ol>
+          </details>
+        </div>
+      </aside>
       <hr>
 
       <section class="slide wan-lesson-section" id="prova" data-num="06">
@@ -143,22 +180,10 @@
         <noscript><p>Attiva JavaScript per usare la simulazione.</p></noscript>
         <details class="wan-reveal"><summary>La porta sincrona è collegata. I dati risultano illeggibili e il riferimento temporale è assente. Che cosa controlli per primo?</summary><p>Controlla configurazione, cavo e uscita del clock sul DCE. Il ricevitore usa quel riferimento per scandire i bit.</p></details>
       </section>
-      <hr>
-
-      <section class="slide wan-lesson-section" id="checkpoint" data-num="07">
-        <h2>7. Checkpoint</h2><p class="wan-lead">Cinque decisioni. Leggi il riscontro dopo ogni risposta e riprova quando vuoi.</p>
+      <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
         <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
-        <p><a href="allenamento.html">Vai al test di allenamento →</a></p>
       </section>
-      <details class="wan-sources"><summary>Riferimenti tecnici</summary><ul><li><a href="https://www.cisco.com/c/en/us/td/docs/routers/access/interfaces/nm/hardware/installation/guide/ConntSer.html">Guida Cisco alle interfacce seriali e al clock</a></li></ul></details>
-      <div class="mark-done-wrap">
-        <button type="button" class="mark-done-btn">Termina il quiz per completare la lezione</button>
-        <nav class="lesson-nav-btns" aria-label="Lezioni del modulo">
-
-          <a href="index.html" class="btn btn-ghost">Indice del modulo</a>
-          <a href="lezione-2-2.html" class="btn btn-primary">Lezione 2.2 →</a>
-        </nav>
-      </div>
     </div>
   </main>
 </div>
@@ -219,6 +244,7 @@
       <div>
         <p class="lim-type">Esercizio</p>
         <h2>Quanto tempo impiega?</h2>
+        <p data-formula-slide><span class="lim-equation">B = N × 10 · t = B ÷ R</span></p>
         <p>Devi spedire 480 byte su una seriale a 9.600 bit/s in 8N1, senza pause tra i caratteri.</p>
         <p class="lim-example"><strong>Consegna.</strong> Calcola quanti bit passano sulla linea e il tempo in secondi. Spiega da dove vengono i 10 bit per byte.</p>
       </div>
@@ -275,53 +301,53 @@
 <script>
   QuizEngine.init('quizContainer', [
     {
-      "question": "Il router consegna i dati al modem. Quale apparato fa da DCE?",
+      "question": "Nel collegamento tra le due sedi, che cosa fa il modem?",
       "answers": [
         {
-          "text": "Il router",
+          "text": "Prepara il file da inviare",
           "correct": false
         },
         {
-          "text": "Il modem",
+          "text": "Adatta il segnale alla linea",
           "correct": true
         },
         {
-          "text": "Il PC",
+          "text": "Sceglie la rete verso cui inoltrare i dati",
           "correct": false
         },
         {
-          "text": "Il cavo",
+          "text": "Crea il file ricevuto dal PC",
           "correct": false
         }
       ],
-      "explain_correct": "Adatta il segnale alla linea.",
-      "explain_wrong": "Il modem. Adatta il segnale alla linea."
+      "explain_correct": "Il modem è il DCE. Riceve i dati dal router e adatta il segnale alla linea.",
+      "explain_wrong": "Il modem riceve i dati dal router e adatta il segnale alla linea."
     },
     {
-      "question": "Sul tratto sincrono del caso manca il riferimento temporale. Che cosa cerchi?",
+      "question": "Sulla porta seriale sincrona manca il clock. Quale apparato controlli per primo?",
       "answers": [
         {
-          "text": "La maschera IP",
+          "text": "Il PC che ha preparato il file",
           "correct": false
         },
         {
-          "text": "Il bit di stop 8N1",
+          "text": "Lo switch della rete locale",
           "correct": false
         },
         {
-          "text": "Il segnale DCD",
+          "text": "Il router che riceve il clock",
           "correct": false
         },
         {
-          "text": "Il clock dal DCE",
+          "text": "Il modem che fornisce il clock",
           "correct": true
         }
       ],
-      "explain_correct": "Scandisce il tempo sul tratto considerato.",
-      "explain_wrong": "Il clock dal DCE. Scandisce il tempo sul tratto considerato."
+      "explain_correct": "Nello schema il modem fornisce il clock al router.",
+      "explain_wrong": "Controlla il modem. Nello schema è il modem a fornire il clock al router."
     },
     {
-      "question": "Il terminale ha attivato RTS. Che cosa attende nel collegamento descritto?",
+      "question": "Il router chiede di inviare con RTS. Quale segnale del modem gli dà il via?",
       "answers": [
         {
           "text": "CTS",
@@ -340,54 +366,54 @@
           "correct": false
         }
       ],
-      "explain_correct": "È il permesso di inviare restituito dal DCE.",
-      "explain_wrong": "CTS. È il permesso di inviare restituito dal DCE."
+      "explain_correct": "RTS è la richiesta. CTS è il permesso di inviare.",
+      "explain_wrong": "Il permesso di inviare è CTS. RTS è la richiesta."
     },
     {
-      "question": "Quale funzione svolge il null modem tra due terminali?",
+      "question": "Due terminali RS-232 sono collegati direttamente. Dove arriva il filo TX del primo terminale?",
       "answers": [
         {
-          "text": "Converte rame in fibra",
+          "text": "All’ingresso RX del primo terminale",
           "correct": false
         },
         {
-          "text": "Unisce RX a RX",
+          "text": "All’uscita TX del secondo terminale",
           "correct": false
         },
         {
-          "text": "Incrocia i dati in trasmissione e ricezione",
+          "text": "All’ingresso RX del secondo terminale",
           "correct": true
         },
         {
-          "text": "Unisce TX a TX",
+          "text": "All’uscita TX del primo terminale",
           "correct": false
         }
       ],
-      "explain_correct": "Il TX di ogni lato raggiunge l’RX dell’altro.",
-      "explain_wrong": "Incrocia i dati in trasmissione e ricezione. Il TX di ogni lato raggiunge l’RX dell’altro."
+      "explain_correct": "Il cavo incrocia TX e RX. Chi trasmette è collegato a chi riceve.",
+      "explain_wrong": "Il cavo collega l’uscita TX del primo terminale all’ingresso RX del secondo."
     },
     {
-      "question": "Quanto dura l’invio di 960 byte a 9.600 bit/s in 8N1 senza pause?",
+      "question": "In formato 8N1 ogni carattere occupa 10 bit sulla linea. Quanti bit occupano quattro caratteri?",
       "answers": [
         {
-          "text": "0,8 s",
+          "text": "32 bit",
           "correct": false
         },
         {
-          "text": "10 s",
-          "correct": false
-        },
-        {
-          "text": "0,1 s",
-          "correct": false
-        },
-        {
-          "text": "1 s",
+          "text": "40 bit",
           "correct": true
+        },
+        {
+          "text": "14 bit",
+          "correct": false
+        },
+        {
+          "text": "10 bit",
+          "correct": false
         }
       ],
-      "explain_correct": "960 × 10 = 9.600 bit e la linea li invia in un secondo.",
-      "explain_wrong": "1 s. 960 × 10 = 9.600 bit e la linea li invia in un secondo."
+      "explain_correct": "Sono 4 × 10 = 40 bit. Il conteggio include start e stop per ogni carattere.",
+      "explain_wrong": "Sono 4 × 10 = 40 bit. Ogni carattere ha 8 bit di dati più start e stop."
     }
   ]);
 </script>

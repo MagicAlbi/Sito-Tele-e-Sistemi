@@ -1028,6 +1028,61 @@ a.module-card:hover .module-start-btn {
 .score-title { font-size: 1.3rem; font-weight: 800; margin-bottom: .4rem; }
 .score-sub { color: var(--text-muted); font-size: .9rem; margin-bottom: 1.5rem; }
 .quiz-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.lesson-quiz-rule { color: var(--text-muted); margin: 0 0 .75rem; }
+.lesson-quiz-result { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.lesson-quiz-result .score-circle { flex: 0 0 auto; margin: 0; }
+.lesson-quiz-outcome { flex: 1 1 14rem; }
+.lesson-quiz-result p { margin: 0; }
+.lesson-quiz-tally { color: var(--text-muted); font-weight: 650; }
+.lesson-quiz-result .btn { margin-top: .75rem; }
+.lesson-checkpoint {
+  --checkpoint-accent: var(--wan-accent, var(--primary));
+  margin: clamp(2.5rem, 6vw, 4rem) 0 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--checkpoint-accent);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.lesson-checkpoint > h2 {
+  color: var(--checkpoint-accent);
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+}
+.lesson-checkpoint .quiz-wrap {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.lesson-checkpoint .quiz-wrap::before { content: none; }
+.lesson-quiz-review { margin-top: 1.5rem; }
+.lesson-quiz-review h3 {
+  margin: 0 0 .75rem;
+  font-size: 1.05rem;
+}
+.lesson-quiz-review ol { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.lesson-quiz-review li {
+  padding: .55rem .75rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--review-color);
+  border-radius: var(--r-md);
+}
+.answer-review-correct { --review-color: var(--success); }
+.answer-review-wrong { --review-color: var(--error); }
+.answer-review-heading { display: grid; grid-template-columns: 1fr auto; gap: .5rem; align-items: baseline; }
+.answer-review-heading span {
+  border: 1px solid var(--review-color);
+  border-radius: 999px;
+  padding: 0 .45rem;
+  font-size: .75rem;
+}
+.lesson-quiz-review li p { margin: .15rem 0 0; font-size: .9rem; line-height: 1.45; }
+.lesson-quiz-review li p b { font-weight: 650; }
 
 /* ============================================================
    MARK DONE + NAVIGAZIONE

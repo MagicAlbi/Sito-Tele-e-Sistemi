@@ -281,25 +281,10 @@
       <!-- ======================================
            SLIDE 3 — CHECKPOINT AUTOVALUTAZIONE
            ====================================== -->
-      <section class="slide reveal" id="slide-3" data-num="03">
-        <h2>3. Checkpoint di Autovalutazione</h2>
-        <p>
-          Metti alla prova quello che hai imparato sui canali radio e sullo spettro a radiofrequenza (RF, Radio Frequency):
-        </p>
-
-        <div class="quiz-wrap">
-          <div id="quizContainer" data-lesson-quiz>
-            <!-- Rendered by QuizEngine -->
-          </div>
-        </div>
+      <section class="lesson-checkpoint" id="slide-3" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
       </section>
-
-      <!-- COMPLETAMENTO & NAVIGAZIONE -->
-      <div class="mark-done-wrap reveal lesson-completion">
-        <button type="button" class="mark-done-btn" data-next-lesson="lezione-1-4.html" disabled>
-          Termina il quiz per completare la lezione
-        </button>
-      </div>
 
     </div>
   </main>
@@ -451,59 +436,54 @@
 document.addEventListener('DOMContentLoaded', () => {
 const quizQuestions = [
     {
-      question: "Quali sono gli unici tre canali radio a 2.4 GHz totalmente NON sovrapposti in una tipica configurazione europea a 20 MHz?",
+      question: "Quale combinazione viene usata nell’esempio per separare tre canali da 20 MHz a 2,4 GHz?",
       answers: [
-        { text: "Canali 1, 2 e 3", correct: false },
-        { text: "Canali 1, 6 e 11", correct: true },
-        { text: "Canali 2, 4 e 6", correct: false },
-        { text: "Tutti i 13 canali sono completamente indipendenti", correct: false }
+        { text: "1, 2 e 3", correct: false },
+        { text: "1, 6 e 11", correct: true },
+        { text: "6, 7 e 8", correct: false },
+        { text: "9, 10 e 11", correct: false }
       ],
-      explain_correct: "Esatto! I canali 1, 6 e 11 distano 25 MHz l'uno dall'altro: poiché ciascun canale è largo 20 MHz, non si toccano minimamente.",
-      explain_wrong: "Ricorda la regola fondamentale delle reti wireless a 2.4 GHz: solo i canali 1, 6 e 11 sono privi di sovrapposizione spettrale reciproca."
+      explain_correct: "I centri dei canali 1, 6 e 11 distano 25 MHz l’uno dal successivo. Nell’esempio la separazione basta per canali da 20 MHz."
     },
     {
-      question: "Cosa comporta l'interferenza a canali adiacenti (es. Router A su Canale 1 e Router B su Canale 3)?",
+      question: "Perché due reti sui canali 1 e 3 possono disturbarsi anche se i numeri sono diversi?",
       answers: [
-        { text: "I router cooperano automaticamente per raddoppiare la potenza", correct: false },
-        { text: "I segnali si disturbano a vicenda come rumore asincrono distruttivo, causando perdita pacchetti e ritrasmissioni", correct: true },
-        { text: "La connessione si blocca perché le schede madri bruciano", correct: false },
-        { text: "Non accade nulla perché i canali hanno numeri diversi", correct: false }
+        { text: "Trasmettono sulla banda dei 5 GHz", correct: false },
+        { text: "Il canale 3 spegne il canale 1", correct: false },
+        { text: "I loro segnali occupano in parte le stesse frequenze", correct: true },
+        { text: "Tutti i canali hanno lo stesso centro", correct: false }
       ],
-      explain_correct: "Corretto! La sovrapposizione parziale è la peggiore: le schede radio non riescono a decodificare il segnale del vicino e lo subiscono come puro rumore.",
-      explain_wrong: "Avere numeri diversi non basta! I canali sono larghi 20 MHz: il canale 1 si estende fino a 2422 MHz e il canale 3 inizia a 2412 MHz, generando una collisione continua."
+      explain_correct: "I centri dei canali 1 e 3 distano 10 MHz. Con canali larghi 20 MHz una parte delle frequenze è condivisa."
     },
     {
-      question: "Per quale legge fisica il segnale a 5 GHz si propaga a una distanza inferiore rispetto al segnale a 2.4 GHz?",
+      question: "A parità di distanza e apparati, quale segnale subisce più perdita in spazio libero?",
       answers: [
-        { text: "La formula di attenuazione nello spazio libero (Friis): l'attenuazione aumenta col quadrato della frequenza", correct: true },
-        { text: "La legge di Ohm sui conduttori", correct: false },
-        { text: "Perché le antenne a 5 GHz sono sempre spente a metà potenza", correct: false },
-        { text: "Perché i fotoni a 5 GHz sono troppo pesanti per viaggiare lontano", correct: false }
+        { text: "Il segnale a 5 GHz", correct: true },
+        { text: "Il segnale a 2,4 GHz", correct: false },
+        { text: "I due segnali perdono sempre la stessa potenza", correct: false },
+        { text: "Dipende dal nome delle due reti", correct: false }
       ],
-      explain_correct: "Perfetto! Secondo l'equazione di Friis, a parità di distanza, frequenze più elevate subiscono una maggiore attenuazione di propagazione e vengono assorbite più avidamente dai muri.",
-      explain_wrong: "È una diretta conseguenza dell'equazione di trasmissione di Friis: più sale la frequenza radio (f), maggiore è l'attenuazione nello spazio e attraverso gli ostacoli."
+      explain_correct: "A parità di condizioni, in spazio libero la perdita aumenta con la frequenza. In un edificio incidono anche pareti e ostacoli."
     },
     {
-      question: "Quale dispositivo domestico crea interferenze devastanti nella porzione centrale della banda a 2.4 GHz (canali 8-10)?",
+      question: "Nell’esempio della lezione, quale apparecchio acceso in cucina può disturbare il Wi-Fi a 2,4 GHz?",
       answers: [
-        { text: "Il frigorifero di classe A+++", correct: false },
-        { text: "Il forno a microonde (opera a 2.45 GHz eccitando le molecole d'acqua)", correct: true },
-        { text: "Il tostapane elettrico", correct: false },
-        { text: "La lavastoviglie durante la centrifuga", correct: false }
+        { text: "Il frigorifero spento", correct: false },
+        { text: "Il forno elettrico tradizionale", correct: false },
+        { text: "Una lampada da tavolo", correct: false },
+        { text: "Il forno a microonde", correct: true }
       ],
-      explain_correct: "Esatto! Il magnetron del forno a microonde emette radiofrequenze a ~2.45 GHz ad altissima potenza (800-1000W), travolgendo i deboli segnali Wi-Fi da 0.1W.",
-      explain_wrong: "Il forno a microonde lavora proprio a 2.45 GHz (risonanza dell'acqua). I lievi trafilamenti dello sportello generano un rumore accecante per i canali 8, 9 e 10 del Wi-Fi."
+      explain_correct: "Il forno a microonde lavora vicino a 2,45 GHz, una frequenza che ricade nella banda Wi-Fi a 2,4 GHz."
     },
     {
-      question: "Cosa fa un router Wi-Fi sui canali 5 GHz contrassegnati come DFS (Dynamic Frequency Selection) quando capta un radar meteo?",
+      question: "Un punto di accesso rileva un radar sul canale soggetto a DFS che sta usando. Che cosa fa?",
       answers: [
-        { text: "Aumenta la potenza di trasmissione per abbattere il radar", correct: false },
-        { text: "Invia una notifica push all'aeroporto", correct: false },
-        { text: "Interrompe immediatamente le trasmissioni sul canale e migra su una frequenza libera", correct: true },
-        { text: "Inverte la polarità dell'antenna", correct: false }
+        { text: "Aumenta la potenza", correct: false },
+        { text: "Lascia il canale per proteggere il radar", correct: true },
+        { text: "Resta sul canale e cambia la password", correct: false },
+        { text: "Passa da 20 a 40 MHz sullo stesso canale", correct: false }
       ],
-      explain_correct: "Bravissimo! Per legge i radar militari e meteorologici hanno priorità assoluta: il router deve sgomberare subito il canale per non accecare i sistemi di volo.",
-      explain_wrong: "I canali DFS impongono al router l'ascolto continuo: se rileva la firma impulsiva di un radar meteorologico o aeroportuale, deve abbandonare subito il canale."
+      explain_correct: "La selezione dinamica della frequenza serve a proteggere i radar. Il punto di accesso deve lasciare il canale interessato."
     }
   ];
 

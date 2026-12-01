@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../assets/css/modulo2.css">
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
   <link rel="stylesheet" href="../assets/css/accesso-fibra.css">
+  <link rel="stylesheet" href="../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
 </head>
 <body class="module-two" data-lesson-id="m2-2">
 <div class="app-layout">
@@ -142,6 +144,78 @@
         <ol class="wan-flow"><li><strong>E1</strong><span>32 × 8 × 8.000 = 2,048 Mbit/s lordi</span></li><li><strong>File da 40 MB</strong><span>320 Mbit ÷ 16 Mbit/s = 20 s</span></li></ol>
         <div class="wan-copy"><p>Nel flusso storico <strong>E1</strong> ci sono 32 intervalli da 8 bit per trama e 8.000 trame al secondo. Quindi <strong>32 × 8 × 8.000 = 2.048.000 bit/s</strong>, cioè 2,048 Mbit/s lordi. Se il problema assegna 30 intervalli ai dati, la quota utile è 30 × 8 × 8.000 = 1.920.000 bit/s.</p><p>Su un altro collegamento a <strong>20 Mbit/s nominali</strong> con l’80% disponibile per il file, la capacità utile è <strong>16 Mbit/s</strong>. Un file da 40 MB vale 320 Mbit, perciò il tempo stimato è 320 ÷ 16 = <strong>20 s</strong>. Il modello assume velocità costante, unità decimali e assenza di pause.</p></div>
       </section>
+      <aside class="slide formula-card" id="esempio-capacita" data-study-example aria-labelledby="esempio-capacita-titolo">
+      <h3 id="esempio-capacita-titolo">Calcolare capacità lorda e velocità utile in E1</h3>
+      <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="space">
+            <h4>Capacità E1</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>R = n × 8 × 8.000 bit/s</p>
+              <p>1 kbit/s = 1.000 bit/s</p>
+            </div>
+            <p class="exercise-symbols">n è il numero di intervalli per trama usati nel calcolo.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Moltiplica gli intervalli per otto bit e per le ottomila trame al secondo. Dividi per mille per passare ai kilobit al secondo.</p>
+          </article>
+        </div>
+      </div>
+      <div class="formula-worked">
+        <h4>Esempio svolto</h4>
+        <p class="formula-scenario">Una linea E1 usa 32 intervalli per trama e ne assegna 30 ai dati. Calcola la capacità lorda e quella utile in kbit/s.</p>
+        <ol class="formula-steps">
+          <li><span>Capacità lorda</span><span class="formula-calculation">32 × 8 × 8.000 = 2.048.000 bit/s = <strong>2.048 kbit/s</strong></span></li>
+          <li><span>Velocità utile</span><span class="formula-calculation">30 × 8 × 8.000 = 1.920.000 bit/s = <strong>1.920 kbit/s</strong></span></li>
+        </ol>
+      </div>
+      <div class="formula-practice">
+        <h4>Prova tu</h4>
+        <p class="formula-scenario">Se la stessa linea assegna 24 intervalli ai dati, quanto vale la velocità utile in kbit/s?</p>
+        <details>
+          <summary>Mostra soluzione</summary>
+          <ol class="formula-steps">
+          <li><span>Velocità utile</span><span class="formula-calculation">24 × 8 × 8.000 = 1.536.000 bit/s = <strong>1.536 kbit/s</strong></span></li>
+        </ol>
+        </details>
+      </div>
+    </aside>
+      <aside class="slide formula-card" id="esempio-trasferimento-wan" data-study-example aria-labelledby="esempio-trasferimento-wan-titolo">
+      <h3 id="esempio-trasferimento-wan-titolo">Stimare la durata di un trasferimento WAN</h3>
+      <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="time">
+            <h4>Velocità utile e tempo</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Rᵤ = Rₙ × η</p>
+              <p>D = MB × 8</p>
+              <p>t = D ÷ Rᵤ</p>
+            </div>
+            <p class="exercise-symbols">η è la quota utile fra 0 e 1. D si misura in Mbit, Rᵤ e Rₙ in Mbit/s.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Applica la quota utile alla velocità nominale. Converti il file in megabit e dividi per la velocità utile.</p>
+          </article>
+        </div>
+      </div>
+      <div class="formula-worked">
+        <h4>Esempio svolto</h4>
+        <p class="formula-scenario">Una WAN da 20 Mbit/s nominali rende disponibile l’80% della velocità ai dati. Quanto impiega a inviare un file da 40 MB?</p>
+        <ol class="formula-steps">
+          <li><span>Calcola la velocità utile</span><span class="formula-calculation">20 × 0,80 = <strong>16 Mbit/s</strong></span></li>
+          <li><span>Converti in megabit</span><span class="formula-calculation">40 × 8 = 320 Mbit</span></li>
+          <li><span>Dividi per la velocità utile</span><span class="formula-calculation">320 ÷ 16 = <strong>20 s</strong></span></li>
+        </ol>
+      </div>
+      <div class="formula-practice">
+        <h4>Prova tu</h4>
+        <p class="formula-scenario">Quanto impiega a inviare un file da 60 MB una linea da 30 Mbit/s nominali con una quota utile dell’80%?</p>
+        <details>
+          <summary>Mostra soluzione</summary>
+          <ol class="formula-steps">
+          <li><span>Velocità utile</span><span class="formula-calculation">30 × 0,80 = 24 Mbit/s</span></li>
+          <li><span>Dimensione del file</span><span class="formula-calculation">60 × 8 = 480 Mbit</span></li>
+          <li><span>Tempo</span><span class="formula-calculation">480 ÷ 24 = <strong>20 s</strong></span></li>
+        </ol>
+        </details>
+      </div>
+    </aside>
       <hr>
 
       <section class="slide wan-lesson-section" id="prova" data-num="07">
@@ -168,20 +242,10 @@
       </section>
       <hr>
 
-      <section class="slide wan-lesson-section" id="checkpoint" data-num="08">
-        <h2>8. Checkpoint</h2><p class="wan-lead">Cinque decisioni. Leggi il riscontro dopo ogni risposta e riprova quando vuoi.</p>
+      <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
         <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
-        <p><a href="allenamento.html">Vai al test di allenamento →</a></p>
       </section>
-      <details class="wan-sources"><summary>Riferimenti tecnici</summary><ul><li><a href="https://www.itu.int/rec/T-REC-G.704/en">ITU-T G.704 per E1</a></li><li><a href="https://www.itu.int/rec/T-REC-I.361">ITU-T I.361 per ATM</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3031">RFC 3031 per MPLS</a></li></ul></details>
-      <div class="mark-done-wrap">
-        <button type="button" class="mark-done-btn">Termina il quiz per completare la lezione</button>
-        <nav class="lesson-nav-btns" aria-label="Lezioni del modulo">
-          <a href="lezione-2-1.html" class="btn btn-ghost">← Lezione 2.1</a>
-          <a href="index.html" class="btn btn-ghost">Indice del modulo</a>
-          <a href="lezione-2-3.html" class="btn btn-primary">Lezione 2.3 →</a>
-        </nav>
-      </div>
     </div>
   </main>
 </div>
@@ -253,6 +317,7 @@
       <div>
         <p class="lim-type">Esercizio</p>
         <h2>E1 alla lavagna</h2>
+        <p data-formula-slide><span class="lim-equation">R = n × 8 × 8.000 bit/s · 1 kbit/s = 1.000 bit/s</span></p>
         <p>Una linea E1 trasmette 8.000 trame al secondo. Ogni trama ha 32 intervalli da 8 bit.</p>
         <p class="lim-example"><strong>Consegna.</strong> Calcola prima i bit per trama, poi i bit al secondo. Esprimi il risultato anche in Mbit/s. Il flusso lordo comprende gli intervalli di servizio.</p>
       </div>
@@ -264,6 +329,7 @@
       <div>
         <p class="lim-type">Esercizio</p>
         <h2>Quanto dura l’invio?</h2>
+        <p data-formula-slide><span class="lim-equation">Rᵤ = Rₙ × η · D = MB × 8 · t = D ÷ Rᵤ</span></p>
         <p>La sede invia un file da 40 MB su una linea che trasferisce 16 Mbit/s di dati utili a velocità costante. Usa MB e Mbit in unità decimali.</p>
         <p class="lim-example"><strong>Consegna.</strong> Converti i 40 MB in Mbit e calcola il tempo di invio in secondi.</p>
       </div>
@@ -310,119 +376,54 @@
 <script>
   QuizEngine.init('quizContainer', [
     {
-      "question": "Quale tratto collega il router della sede alla rete dell’operatore?",
-      "answers": [
-        {
-          "text": "La LAN interna",
-          "correct": false
-        },
-        {
-          "text": "L’accesso",
-          "correct": true
-        },
-        {
-          "text": "La tratta d’accesso remota",
-          "correct": false
-        },
-        {
-          "text": "Il gateway della sede remota",
-          "correct": false
-        }
+      question: "Quale tratto collega il router della sede alla rete dell’operatore?",
+      answers: [
+        { text: "Il collegamento tra due PC della sede", correct: false },
+        { text: "La tratta di accesso", correct: true },
+        { text: "Il cavo del monitor", correct: false },
+        { text: "La rete locale della sede di arrivo", correct: false }
       ],
-      "explain_correct": "È il collegamento d’ingresso alla WAN.",
-      "explain_wrong": "L’accesso. È il collegamento d’ingresso alla WAN."
+      explain_correct: "La tratta di accesso porta il traffico dalla rete della sede alla rete dell’operatore."
     },
     {
-      "question": "Quale caso rappresenta un accesso commutato storico?",
-      "answers": [
-        {
-          "text": "Una rete ATM con circuito virtuale",
-          "correct": false
-        },
-        {
-          "text": "Una linea punto-punto già predisposta",
-          "correct": false
-        },
-        {
-          "text": "Una coda che cresce a sera",
-          "correct": false
-        },
-        {
-          "text": "La filiale chiama un modem ogni sera",
-          "correct": true
-        }
+      question: "La filiale stabilisce il collegamento solo quando deve inviare il riepilogo serale. Che tipo di accesso usa nell’esempio?",
+      answers: [
+        { text: "Un accesso dedicato sempre disponibile", correct: false },
+        { text: "Un collegamento interno alla stessa LAN", correct: false },
+        { text: "Un accesso commutato su richiesta", correct: true },
+        { text: "Un accesso permanente", correct: false }
       ],
-      "explain_correct": "Ogni chiamata instaura l’accesso su richiesta.",
-      "explain_wrong": "La filiale chiama un modem ogni sera. Ogni chiamata instaura l’accesso su richiesta."
+      explain_correct: "L’accesso commutato si stabilisce quando serve. Un accesso dedicato è già disponibile."
     },
     {
-      "question": "Un nodo parte vuoto. Arrivano tre pacchetti e l’uscita serve uno per turno dopo gli arrivi. Quanti restano?",
-      "answers": [
-        {
-          "text": "Due",
-          "correct": true
-        },
-        {
-          "text": "Zero",
-          "correct": false
-        },
-        {
-          "text": "Uno",
-          "correct": false
-        },
-        {
-          "text": "Tre",
-          "correct": false
-        }
+      question: "Arrivano tre pacchetti insieme e parte il primo. Quanti pacchetti restano in coda?",
+      answers: [
+        { text: "Due", correct: true },
+        { text: "Tre", correct: false },
+        { text: "Uno", correct: false },
+        { text: "Nessuno", correct: false }
       ],
-      "explain_correct": "Tre arrivi meno una partenza danno due.",
-      "explain_wrong": "Due. Tre arrivi meno una partenza danno due."
+      explain_correct: "L’uscita ha inoltrato un pacchetto dei tre arrivati. Ne restano 3 − 1 = 2."
     },
     {
-      "question": "Quale tecnologia riconosci dall’inoltro a etichette?",
-      "answers": [
-        {
-          "text": "X.25",
-          "correct": false
-        },
-        {
-          "text": "Frame Relay",
-          "correct": false
-        },
-        {
-          "text": "MPLS",
-          "correct": true
-        },
-        {
-          "text": "ATM",
-          "correct": false
-        }
+      question: "Quale tecnologia della tabella inoltra il traffico usando etichette?",
+      answers: [
+        { text: "E1", correct: false },
+        { text: "ATM", correct: false },
+        { text: "Frame Relay", correct: false },
+        { text: "MPLS", correct: true }
       ],
-      "explain_correct": "Usa etichette per decidere l’inoltro.",
-      "explain_wrong": "MPLS. Usa etichette per decidere l’inoltro."
+      explain_correct: "La tabella distingue MPLS per l’inoltro basato su etichette."
     },
     {
-      "question": "Quanto tempo impiegano 60 MB a 24 Mbit/s utili costanti?",
-      "answers": [
-        {
-          "text": "2,5 s",
-          "correct": false
-        },
-        {
-          "text": "60 s",
-          "correct": false
-        },
-        {
-          "text": "24 s",
-          "correct": false
-        },
-        {
-          "text": "20 s",
-          "correct": true
-        }
+      question: "Un file da 10 MB contiene 80 Mbit. A 20 Mbit/s utili e costanti, quanto dura l’invio?",
+      answers: [
+        { text: "2 s", correct: false },
+        { text: "4 s", correct: true },
+        { text: "8 s", correct: false },
+        { text: "20 s", correct: false }
       ],
-      "explain_correct": "60 × 8 ÷ 24 dà 20.",
-      "explain_wrong": "20 s. 60 × 8 ÷ 24 dà 20."
+      explain_correct: "Si divide la quantità di dati per la capacità utile. 80 Mbit ÷ 20 Mbit/s = 4 s."
     }
   ]);
 </script>

@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="../assets/css/esperimenti.css">
   <link rel="stylesheet" href="../assets/css/annotazioni.css">
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
 </head>
 <body class="module-one" data-lesson-id="m1-6">
 
@@ -192,6 +194,51 @@
         <p>Nella formula, tx indica la trasmissione, rx la ricezione e FS (Free Space) lo spazio libero. Nello schema, AP (Access Point) indica il punto di accesso. Il simulatore indica anche il rapporto tra segnale e rumore (SNR, Signal-to-Noise Ratio).</p>
         <div class="lab-panel" data-sim="budget"></div>
       </section>
+      <aside class="slide formula-card" id="esempio-slide-1" data-study-example aria-labelledby="esempio-slide-1-titolo">
+        <h3 id="esempio-slide-1-titolo">Dalla perdita di propagazione al margine</h3>
+        <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="space">
+            <h4>Perdita in spazio libero</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Lₛ = 20 log₁₀(d) + 20 log₁₀(f) − 27,55</p>
+            </div>
+            <p class="exercise-symbols">Lₛ è la perdita in dB, d la distanza in metri e f la frequenza in MHz. Per passare da GHz a MHz moltiplica per 1000.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Somma i due termini logaritmici di distanza e frequenza e sottrai 27,55.</p>
+          </article>
+          <article class="exercise-formula" data-tone="link">
+            <h4>Bilancio di collegamento</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − Lₒ</p>
+              <p>Δ = Pᵣₓ − S</p>
+            </div>
+            <p class="exercise-symbols">Pₜₓ e Pᵣₓ sono le potenze trasmessa e ricevuta in dBm. Gₜₓ e Gᵣₓ sono i guadagni in dBi. Lₛ e Lₒ sono le perdite in dB.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Aggiungi i guadagni alla potenza trasmessa e sottrai le perdite. Il margine è la potenza ricevuta meno la soglia.</p>
+          </article>
+        </div>
+      </div>
+      <div class="formula-worked">
+          <h4>Esempio svolto</h4>
+          <p class="formula-scenario">Le antenne sono distanti 20 m e lavorano a 2,4 GHz. La potenza trasmessa è 18 dBm, ciascuna antenna guadagna 2 dBi e gli ostacoli fanno perdere 8 dB. La soglia è −67 dBm. Quanto margine rimane?</p>
+          <ol class="formula-steps">
+            <li><span>Calcola la perdita a 2.400 MHz</span><span class="formula-calculation">20 log<sub>10</sub>(20) + 20 log<sub>10</sub>(2.400) − 27,55 ≈ <strong>66,07 dB</strong></span></li>
+            <li><span>Calcola la potenza ricevuta</span><span class="formula-calculation">18 + 2 + 2 − 66,07 − 8 ≈ <strong>−52,07 dBm</strong></span></li>
+            <li><span>Confronta con la soglia</span><span class="formula-calculation">−52,07 − (−67) ≈ <strong>14,93 dB</strong></span></li>
+          </ol>
+          <p class="formula-legend">I passaggi mostrano i valori arrotondati. Conserva le cifre della calcolatrice fino al risultato finale.</p>
+        </div>
+        <div class="formula-practice">
+          <h4>Prova tu</h4>
+          <p class="formula-scenario">Un ricevitore misura −71 dBm. La soglia è −67 dBm. Di quanto è sopra o sotto soglia?</p>
+          <details>
+            <summary>Mostra soluzione</summary>
+            <ol class="formula-steps">
+              <li><span>Calcola il margine</span><span class="formula-calculation">−71 − (−67) = <strong>−4 dB</strong></span></li>
+              <li><span>Interpreta il segno</span><span class="formula-calculation">Il segnale è 4 dB sotto soglia.</span></li>
+            </ol>
+          </details>
+        </div>
+      </aside>
 
       <hr>
 
@@ -292,27 +339,48 @@
         <details><summary>Calcola potenza e margine</summary><p>Potenza ricevuta: 18 + 10 + 10 − 105 − 2 − 1 = −70 dBm. Margine: −70 − (−78) = 8 dB. Se un ostacolo aggiunge 10 dB di perdita, il margine scende a −2 dB.</p></details>
         <p>Prima di scegliere dove montare le antenne, controlla il profilo fra le due estremità. Un ostacolo vicino alla linea diretta può peggiorare il collegamento. Nello studio dei ponti radio riprenderemo questo controllo con la zona di Fresnel.</p>
       </section>
-
-      <section class="slide reveal" id="slide-3" data-num="03">
-        <h2>3. Checkpoint di Autovalutazione</h2>
-        <p>
-          Metti alla prova le tue conoscenze di Link Budget e sicurezza crittografica:
-        </p>
-
-        <div class="quiz-wrap">
-          <div id="quizContainer" data-lesson-quiz>
-            <!-- Rendered by QuizEngine -->
-          </div>
+      <aside class="slide formula-card" id="esempio-ponte-aperto" data-study-example aria-labelledby="esempio-ponte-aperto-titolo">
+      <h3 id="esempio-ponte-aperto-titolo">Fare il bilancio di un ponte radio</h3>
+      <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="link">
+            <h4>Collegamento radio all’aperto</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − L꜀ − Lₒ</p>
+              <p>Δ = Pᵣₓ − S</p>
+            </div>
+            <p class="exercise-symbols">L꜀ è la somma delle perdite nei cavi. Lₒ è la perdita aggiuntiva dovuta a ostacoli.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Togli le perdite del percorso, dei cavi e degli ostacoli dopo avere aggiunto i guadagni. Sottrai la soglia per ottenere il margine.</p>
+          </article>
         </div>
+      </div>
+      <div class="formula-worked">
+        <h4>Esempio svolto</h4>
+        <p class="formula-scenario">Le radio trasmettono a 18 dBm e le antenne guadagnano 10 dBi ciascuna. Il percorso perde 105 dB, i cavi perdono 2 e 1 dB e la soglia è −78 dBm. Confronta il margine prima e dopo l’arrivo di un ostacolo che introduce 10 dB di perdita.</p>
+        <ol class="formula-steps">
+          <li><span>Potenza senza ostacolo</span><span class="formula-calculation">18 + 10 + 10 − 105 − (2 + 1) = <strong>−70 dBm</strong></span></li>
+          <li><span>Margine senza ostacolo</span><span class="formula-calculation">−70 − (−78) = <strong>8 dB</strong></span></li>
+          <li><span>Margine con ostacolo</span><span class="formula-calculation">−70 − 10 − (−78) = <strong>−2 dB</strong></span></li>
+        </ol>
+      </div>
+      <div class="formula-practice">
+        <h4>Prova tu</h4>
+        <p class="formula-scenario">Nello stesso collegamento, l’ostacolo causa una perdita di 5 dB. Quanto margine rimane?</p>
+        <details>
+          <summary>Mostra soluzione</summary>
+          <ol class="formula-steps">
+          <li><span>Potenza con ostacolo</span><span class="formula-calculation">−70 − 5 = −75 dBm</span></li>
+          <li><span>Margine</span><span class="formula-calculation">−75 − (−78) = <strong>3 dB</strong></span></li>
+        </ol>
+        </details>
+      </div>
+    </aside>
+
+      <section class="lesson-checkpoint" id="slide-3" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
       </section>
 
-      <!-- COMPLETAMENTO & NAVIGAZIONE -->
-      <p class="sources">Riferimento per l’esperimento: <a href="https://www.itu.int/rec/R-REC-P.525/" target="_blank" rel="noopener noreferrer">Unione internazionale delle telecomunicazioni, settore radiocomunicazioni (ITU-R) · P.525, attenuazione in spazio libero</a>.</p>
-      <div class="mark-done-wrap reveal lesson-completion">
-        <button type="button" class="mark-done-btn" disabled>
-          Termina il quiz per completare la lezione
-        </button>
-      </div>
 
     </div>
   </main>
@@ -335,6 +403,17 @@
           <li><strong>Potenza ricevuta.</strong> Potenza trasmessa + guadagni − perdite.</li>
           <li><strong>Margine.</strong> Potenza ricevuta − soglia del ricevitore.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide" tabindex="-1" inert data-formula-slide>
+    <div class="lim-stage">
+      <div>
+        <h2>La perdita in spazio libero</h2>
+        <p class="lim-equation">Lₛ = 20 log₁₀(d) + 20 log₁₀(f) − 27,55</p><p>Distanza in metri, frequenza in MHz. Il risultato è in dB.</p>
+      </div>
+      <div class="lim-visual">
+        <ol class="lim-diagram"><li><strong>20 m a 2,4 GHz</strong> · Usa 2.400 MHz.</li><li><strong>20 log<sub>10</sub>(20) + 20 log<sub>10</sub>(2.400) − 27,55 ≈ 66,07 dB.</strong> Considera a parte cavi e ostacoli.</li></ol>
       </div>
     </div>
   </section>
@@ -440,6 +519,7 @@
     <div class="lim-stage">
       <div>
         <h2>Dal Wi-Fi a un collegamento all’aperto</h2>
+        <p data-formula-slide><span class="lim-equation">Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − L꜀ − Lₒ · Δ = Pᵣₓ − S</span></p>
         <p>Due antenne da 10 dBi, 18 dBm in uscita, 105 dB sul percorso. I cavi perdono 2 e 1 dB. La soglia è −78 dBm.</p><p>Quale margine resta? Che cosa accade con altri 10 dB di perdita?</p>
       </div>
       <div class="lim-visual">
@@ -485,59 +565,54 @@
 document.addEventListener('DOMContentLoaded', () => {
 const quizQuestions = [
     {
-      question: "Per quale motivo la crittografia WEP è considerata totalmente insicura e vietata?",
+      question: "Nel bilancio di collegamento, che cosa fai con le perdite dei cavi?",
       answers: [
-        { text: "L'Initialization Vector (IV) di soli 24 bit si ripete velocemente, permettendo la derivazione matematica della chiave in pochi minuti", correct: true },
-        { text: "Perché usava algoritmi quantistici non approvati dall'Unione Europea", correct: false },
-        { text: "Perché la chiave doveva essere cambiata ogni 5 secondi a mano", correct: false },
-        { text: "Perché funziona solo con schede di rete a fibra ottica", correct: false }
+        { text: "Le sottrai nel calcolo della potenza ricevuta", correct: true },
+        { text: "Le sommi come guadagni delle antenne", correct: false },
+        { text: "Le riporti solo se il collegamento è cablato", correct: false },
+        { text: "Le usi come soglia del ricevitore", correct: false }
       ],
-      explain_correct: "Esatto! Lo spazio ristretto dell'IV a 24 bit e i difetti del cifrario RC4 rendono WEP triviale da forzare in 60 secondi con strumenti come aircrack-ng.",
-      explain_wrong: "Il WEP usa IV a 24 bit trasmessi in chiaro abbinati a RC4: la ripetizione dei vettori di inizializzazione consente a un attaccante di calcolare matematicamente la chiave statica."
+      explain_correct: "I cavi attenuano il segnale. Nel bilancio le perdite si sottraggono insieme alla perdita del percorso."
     },
     {
-      question: "Quale importante miglioramento introduce WPA3 rispetto a WPA2 per gli utenti privati (Personal)?",
+      question: "Una radio trasmette a +20 dBm. Senza guadagni di antenna, la perdita totale è 80 dB. Quanto arriva al ricevitore?",
       answers: [
-        { text: "L'eliminazione completa delle password", correct: false },
-        { text: "Il protocollo Dragonfly (SAE - Simultaneous Authentication of Equals), che impedisce attacchi offline a dizionario anche con password deboli", correct: true },
-        { text: "L'obbligo di mostrare la carta d'identità per connettersi", correct: false },
-        { text: "La riduzione della potenza dell'antenna", correct: false }
+        { text: "+100 dBm", correct: false },
+        { text: "−80 dBm", correct: false },
+        { text: "−20 dBm", correct: false },
+        { text: "−60 dBm", correct: true }
       ],
-      explain_correct: "Corretto! Con WPA2 catturando l'handshake potevi provare milioni di password al secondo offline; con WPA3 Dragonfly ogni tentativo richiede un'interazione viva con il router!",
-      explain_wrong: "WPA3 adotta l'autenticazione Dragonfly (SAE): anche se la password è una parola semplice, un malintenzionato non può più catturare l'handshake e tentare miliardi di combinazioni offline."
+      explain_correct: "Si sottrae la perdita alla potenza trasmessa. 20 − 80 = −60 dBm."
     },
     {
-      question: "In un calcolo di Link Budget, se la potenza trasmessa è +20 dBm e l'attenuazione totale è 85 dB (antenne a 0 dBi), qual è la potenza ricevuta?",
+      question: "La potenza ricevuta è −65 dBm e la soglia è −67 dBm. Qual è il margine?",
       answers: [
-        { text: "-65 dBm (+20 - 85)", correct: true },
-        { text: "+105 dBm (+20 + 85)", correct: false },
-        { text: "0 dBm", correct: false },
-        { text: "-105 dBm", correct: false }
+        { text: "−2 dB", correct: false },
+        { text: "+2 dB", correct: true },
+        { text: "+132 dB", correct: false },
+        { text: "0 dB", correct: false }
       ],
-      explain_correct: "Perfetto! P<sub>rx</sub> = P<sub>tx</sub> - Loss = +20 dBm - 85 dB = -65 dBm. Un ottimo valore di segnale!",
-      explain_wrong: "I calcoli in decibel si risolvono con semplici somme e sottrazioni: +20 dBm - 85 dB = -65 dBm."
+      explain_correct: "Il margine è la potenza ricevuta meno la soglia. −65 − (−67) = +2 dB."
     },
     {
-      question: "Quale livello di segnale RSSI è considerato la soglia standard per garantire chiamate via rete IP (VoIP, Voice over Internet Protocol) e roaming senza interruzioni?",
+      question: "Perché la lezione indica di proteggere con la cifratura i dati che viaggiano via Wi-Fi?",
       answers: [
-        { text: "-30 dBm", correct: false },
-        { text: "Circa -67 dBm", correct: true },
-        { text: "-95 dBm", correct: false },
-        { text: "0 dBm", correct: false }
+        { text: "Per spostare il segnale sulla banda dei 5 GHz", correct: false },
+        { text: "Per estendere la copertura dell’antenna", correct: false },
+        { text: "Per rendere i dati illeggibili a chi li intercetta senza la chiave", correct: true },
+        { text: "Per aumentare la potenza del segnale", correct: false }
       ],
-      explain_correct: "Bravissimo! Negli standard di progettazione Wi-Fi aziendali e scolastici (Cisco, Aruba), -67 dBm è la soglia minima richiesta al bordo della cella per roaming e voce.",
-      explain_wrong: "Lo standard industriale per un buon roaming (VoIP, streaming continuo) impone una copertura con potenza di ricezione non inferiore a -67 dBm."
+      explain_correct: "Il segnale radio si può ricevere anche fuori dall’aula. La cifratura protegge il contenuto dei dati."
     },
     {
-      question: "Perché l'uso del PIN WPS a 8 cifre è stato una grave falla di sicurezza?",
+      question: "Tra WEP, WPA2 e WPA3, quale è la generazione più recente descritta nella lezione?",
       answers: [
-        { text: "Perché il PIN veniva verificato spezzato in due metà (4 + 4 cifre), riducendo le combinazioni da 100 milioni a sole 11.000 forzabili in poche ore", correct: true },
-        { text: "Perché il PIN doveva essere scritto con un pennarello sul muro", correct: false },
-        { text: "Perché funzionava solo con numeri pari", correct: false },
-        { text: "Perché causava il cortocircuito del trasformatore del router", correct: false }
+        { text: "WEP", correct: false },
+        { text: "WPA3", correct: true },
+        { text: "WPA2", correct: false },
+        { text: "Sono stati introdotti nello stesso periodo", correct: false }
       ],
-      explain_correct: "Grandioso! Un madornale errore di progettazione: verificando prima le prime 4 cifre e poi le ultime 4, un attacco a forza bruta impiegava pochissime ore!",
-      explain_wrong: "Il WPS divideva il PIN in due tronconi: l'attaccante scopriva prima se la prima metà era esatta (10.000 tentativi) e poi la seconda (1.000 tentativi), polverizzando la sicurezza."
+      explain_correct: "La lezione mostra la successione da WEP a WPA2 e poi a WPA3."
     }
   ];
 

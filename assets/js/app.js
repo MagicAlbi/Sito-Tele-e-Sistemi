@@ -175,16 +175,18 @@ const ConfettiFx = (() => {
 
 /* ---- Progress Tracking ---- */
 const studyPath = /\/modulo1\/(?:index\.html|allenamento\.html|lezione-1-[1-6]\.html)?$/.test(location.pathname);
-if (studyPath) {
-  import(new URL('studio.js', document.currentScript.src)).then(({ StudySync }) => {
-    StudySync.showStatus();
-    window.dispatchEvent(new Event('studio-change'));
-  }).catch(() => {});
-}
+const syncedLesson = /^m1-[1-6]$/;
+const studyReady = studyPath
+  ? import(new URL('studio.js', document.currentScript.src)).then(({ StudySync }) => {
+      StudySync.showStatus();
+      window.dispatchEvent(new Event('studio-change'));
+    }).catch(() => {})
+  : null;
 
 const Progress = (() => {
   const KEY = 'tele5a-progress';
-  const quizKey = lessonId => `tele5a-quiz-finished:${lessonId}`;
+  const passedQuizzes = new Set();
+  let quizAccount;
 
   function getLocal() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
@@ -195,68 +197,49 @@ const Progress = (() => {
     const local = getLocal();
     if (!window.StudySync?.active()) return local;
     for (const lesson of Object.keys(local)) {
-      if (/^m1-[1-6]$/.test(lesson)) delete local[lesson];
+      if (syncedLesson.test(lesson)) delete local[lesson];
     }
     return { ...local, ...window.StudySync.progress() };
   }
 
-  function markDone(lessonId) {
-    if (quizPending(lessonId)) return;
-    const value = { done: true, date: new Date().toISOString() };
-    if (window.StudySync?.active() && /^m1-[1-6]$/.test(lessonId)) {
-      if (!window.StudySync.markDone(lessonId, value)) return;
+  function completeLesson(lessonId, sync) {
+    if (sync) {
+      if (isDone(lessonId)) return;
+      const value = { done: true, date: new Date().toISOString() };
+      if (!sync.markDone(lessonId, value)) return;
     } else {
-      const p = getLocal();
-      p[lessonId] = value;
-      localStorage.setItem(KEY, JSON.stringify(p));
+      const progress = getLocal();
+      const previous = progress[lessonId];
+      if (previous?.done && (previous.quizPassed || !syncedLesson.test(lessonId))) return;
+      progress[lessonId] = { date: new Date().toISOString(), ...previous, done: true, quizPassed: true };
+      localStorage.setItem(KEY, JSON.stringify(progress));
     }
-    updateUI(lessonId);
-    ConfettiFx.fire();
+    refreshUI();
   }
 
   function isDone(lessonId) {
     return !!getAll()[lessonId]?.done;
   }
 
-  function quizPending(lessonId) {
-    if (lessonId !== document.body.dataset.lessonId || !document.querySelector('[data-lesson-quiz]')) return false;
-    if (window.StudySync?.active() && /^m1-[1-6]$/.test(lessonId)) {
-      return !window.StudySync.latestQuiz(lessonId);
-    }
-    return localStorage.getItem(quizKey(lessonId)) !== 'true';
-  }
-
-  function updateQuizCompletionButton(lessonId) {
-    const btn = document.querySelector('.mark-done-btn');
-    if (!btn) return;
-
-    if (isDone(lessonId)) {
-      btn.disabled = !btn.dataset.nextLesson;
-      btn.classList.toggle('done', btn.disabled);
-      btn.innerHTML = btn.disabled
-        ? `${iconCheck()} Lezione completata!`
-        : `Prossima lezione ${iconArrowRight()}`;
-    } else if (!quizPending(lessonId)) {
-      btn.disabled = false;
-      btn.innerHTML = btn.dataset.nextLesson
-        ? `Completa e vai alla prossima lezione ${iconArrowRight()}`
-        : `${iconCheck()} Completa lezione`;
-    } else {
-      btn.disabled = true;
-      btn.classList.remove('done');
-      btn.textContent = 'Termina il quiz per completare la lezione';
-    }
-  }
-
-  function finishQuiz(container, score, total) {
+  async function finishQuiz(container, score, total) {
     const lessonId = document.body.dataset.lessonId;
     if (!lessonId || !container.hasAttribute('data-lesson-quiz')) return;
-    if (window.StudySync?.active() && /^m1-[1-6]$/.test(lessonId)) {
-      window.StudySync.quiz(lessonId, score, total);
-    } else {
-      localStorage.setItem(quizKey(lessonId), 'true');
+    const usesStudySync = syncedLesson.test(lessonId);
+    if (usesStudySync) await studyReady;
+    const sync = usesStudySync && window.StudySync?.active() ? window.StudySync : null;
+    const session = sync?.session();
+    const account = session?.account || session?.token;
+    if (account !== quizAccount) {
+      passedQuizzes.clear();
+      quizAccount = account;
     }
-    updateQuizCompletionButton(lessonId);
+    if (sync && !sync.quiz(lessonId, score, total)) return;
+    if (total <= 0 || score !== total) return;
+
+    passedQuizzes.add(container);
+    if ([...document.querySelectorAll('[data-lesson-quiz]')].every(quiz => passedQuizzes.has(quiz))) {
+      completeLesson(lessonId, sync);
+    }
   }
 
   function getModuleProgress(moduleId, totalLessons) {
@@ -270,19 +253,13 @@ const Progress = (() => {
     return Object.keys(p).filter(k => p[k].done).length;
   }
 
-  function updateUI(lessonId) {
-    const btn = document.querySelector('.mark-done-btn');
-    if (document.querySelector('[data-lesson-quiz]')) {
-      updateQuizCompletionButton(lessonId);
-    } else if (btn) {
-      btn.classList.add('done');
-      btn.innerHTML = `${iconCheck()} Completata con successo!`;
-      btn.disabled = true;
-    }
-    document.querySelectorAll(`.sidebar-nav li[data-lesson="${lessonId}"]`).forEach(li => {
-      li.classList.add('completed');
-      const chk = li.querySelector('.lesson-check');
-      if (chk) chk.innerHTML = iconCheck();
+  function refreshUI() {
+    const progress = getAll();
+    document.querySelectorAll('.sidebar-nav li[data-lesson]').forEach(item => {
+      const done = Boolean(progress[item.dataset.lesson]?.done);
+      item.classList.toggle('completed', done);
+      const check = item.querySelector('.lesson-check');
+      if (check) check.innerHTML = done ? iconCheck() : '';
     });
     refreshModuleProgress();
   }
@@ -303,54 +280,17 @@ const Progress = (() => {
     if (totalEl) totalEl.textContent = getTotalProgress();
   }
 
-  function init(currentLessonId) {
-    const btn = document.querySelector('.mark-done-btn');
-    const hasLessonQuiz = document.querySelector('[data-lesson-quiz]');
+  function init() {
     if (studyPath || document.querySelector('.study-access')) {
-      window.addEventListener('studio-change', () => {
-        const progress = getAll();
-        document.querySelectorAll('.sidebar-nav li[data-lesson^="m1-"]').forEach(item => {
-          const done = Boolean(progress[item.dataset.lesson]?.done);
-          item.classList.toggle('completed', done);
-          const check = item.querySelector('.lesson-check');
-          if (check) check.innerHTML = done ? iconCheck() : '';
-        });
-        if (currentLessonId && hasLessonQuiz) updateQuizCompletionButton(currentLessonId);
-        refreshModuleProgress();
-      });
+      window.addEventListener('studio-change', refreshUI);
     }
-    if (btn && currentLessonId && isDone(currentLessonId) && !hasLessonQuiz) {
-      btn.classList.add('done');
-      btn.innerHTML = `${iconCheck()} Lezione completata!`;
-      btn.disabled = true;
-    }
-    const p = getAll();
-    Object.keys(p).forEach(lessonId => {
-      if (p[lessonId].done) {
-        document.querySelectorAll(`.sidebar-nav li[data-lesson="${lessonId}"]`).forEach(li => {
-          li.classList.add('completed');
-          const chk = li.querySelector('.lesson-check');
-          if (chk) chk.innerHTML = iconCheck();
-        });
-      }
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) refreshUI();
     });
-    refreshModuleProgress();
-
-    if (!btn || !currentLessonId) return;
-    if (hasLessonQuiz) {
-      updateQuizCompletionButton(currentLessonId);
-      btn.addEventListener('click', () => {
-        if (!isDone(currentLessonId)) markDone(currentLessonId);
-        if (btn.dataset.nextLesson && isDone(currentLessonId)) {
-          window.location.assign(btn.dataset.nextLesson);
-        }
-      });
-    } else if (!isDone(currentLessonId)) {
-      btn.addEventListener('click', () => markDone(currentLessonId));
-    }
+    refreshUI();
   }
 
-  return { init, markDone, isDone, finishQuiz, getModuleProgress, refreshModuleProgress, getTotalProgress };
+  return { init, isDone, finishQuiz, getModuleProgress, refreshModuleProgress, getTotalProgress };
 })();
 
 /* ---- Sidebar mobile ---- */
@@ -592,9 +532,13 @@ const QuizEngine = (() => {
     let current = 0;
     let score = 0;
     let answered = false;
+    let completion;
+    const selectedAnswers = [];
     const total = questions.length;
     const lessonId = document.body.dataset.lessonId;
-    const studyQuiz = /^m1-[1-6]$/.test(lessonId || '');
+    const lessonQuiz = container.hasAttribute('data-lesson-quiz');
+    const studyQuiz = lessonQuiz && syncedLesson.test(lessonId || '');
+    const completionRule = 'Per completare la lezione, rispondi correttamente a tutte le domande.';
 
     function showLatest() {
       const label = container.querySelector('[data-last-study-score]');
@@ -606,21 +550,26 @@ const QuizEngine = (() => {
     if (studyQuiz) window.addEventListener('studio-change', showLatest);
 
     function render() {
-      if (current >= total) { showScore(); return; }
+      if (current >= total) {
+        if (lessonQuiz) void showLessonScore();
+        else showScore();
+        return;
+      }
       const q = questions[current];
       answered = false;
 
       container.innerHTML = `
         <div class="quiz-header">
-          <span class="quiz-title">⚡ Checkpoint di comprensione</span>
-          <span class="quiz-counter">${current + 1} di ${total}</span>
+          ${lessonQuiz ? '' : '<span class="quiz-title">⚡ Checkpoint di comprensione</span>'}
+          <span class="quiz-counter">${lessonQuiz ? 'Domanda ' : ''}${current + 1} di ${total}</span>
         </div>
         <div class="quiz-progress-bar">
           <div class="quiz-progress-fill" style="width:${((current)/total)*100}%"></div>
         </div>
+        ${lessonQuiz && current === 0 ? `<p class="lesson-quiz-rule">${completionRule}</p>` : ''}
         ${studyQuiz ? '<p class="quiz-score-sub" data-last-study-score hidden></p>' : ''}
         <div class="question-text">${q.question}</div>
-        <div class="answers-grid" id="answersGrid">
+        <div class="answers-grid">
           ${q.answers.map((a, i) => `
             <button class="answer-btn" data-idx="${i}">
               <span class="answer-letter">${'ABCD'[i]}</span>
@@ -628,9 +577,9 @@ const QuizEngine = (() => {
             </button>
           `).join('')}
         </div>
-        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="quiz-feedback"></div>
         <div class="quiz-nav">
-          <button class="btn btn-primary hidden" id="nextQBtn">
+          <button class="btn btn-primary hidden" data-quiz-next>
             ${current < total - 1 ? 'Prossima sfida ' + iconArrowRight() : 'Vedi punteggio ' + iconArrowRight()}
           </button>
         </div>
@@ -639,7 +588,11 @@ const QuizEngine = (() => {
       container.querySelectorAll('.answer-btn').forEach(btn => {
         btn.addEventListener('click', () => selectAnswer(btn, q));
       });
-      document.getElementById('nextQBtn').addEventListener('click', () => { current++; render(); });
+      container.querySelector('[data-quiz-next]').addEventListener('click', event => {
+        event.currentTarget.disabled = true;
+        current++;
+        render();
+      });
       if (studyQuiz) showLatest();
     }
 
@@ -648,6 +601,7 @@ const QuizEngine = (() => {
       answered = true;
       const idx = parseInt(btn.dataset.idx);
       const correct = q.answers[idx].correct;
+      if (lessonQuiz) selectedAnswers[current] = idx;
 
       container.querySelectorAll('.answer-btn').forEach((b, i) => {
         b.disabled = true;
@@ -655,7 +609,7 @@ const QuizEngine = (() => {
         else if (i === idx && !correct) b.classList.add('wrong');
       });
 
-      const feedback = document.getElementById('quizFeedback');
+      const feedback = container.querySelector('.quiz-feedback');
       feedback.classList.add('show');
       if (correct) {
         score++;
@@ -670,21 +624,92 @@ const QuizEngine = (() => {
         feedback.innerHTML = `
           <div class="feedback-icon">⚠️</div>
           <div class="feedback-text">Non proprio...</div>
-          <div class="feedback-explain">${q.explain_wrong || ''}</div>
+          <div class="feedback-explain">${q.explain_wrong || q.explain_correct || ''}</div>
         `;
       }
 
-      document.getElementById('nextQBtn').classList.remove('hidden');
-      if (current === total - 1) Progress.finishQuiz(container, score, total);
+      container.querySelector('[data-quiz-next]').classList.remove('hidden');
+      if (lessonQuiz && current === total - 1) completion = Progress.finishQuiz(container, score, total);
+    }
+
+    async function showLessonScore() {
+      await completion;
+      const perfect = score === total;
+      const percent = Math.round(score / total * 100);
+      const completed = perfect && Progress.isDone(lessonId);
+      container.innerHTML = `
+        <div class="lesson-quiz-result">
+          <div class="score-circle" aria-label="${percent}% di risposte corrette">
+            <span class="score-num">${percent}%</span>
+          </div>
+          <div class="lesson-quiz-outcome">
+            <p class="lesson-quiz-tally">${score} su ${total} risposte corrette</p>
+            <p data-lesson-result role="status" tabindex="-1">${completed ? '<strong>Lezione completata.</strong>' : completionRule}</p>
+          </div>
+        </div>
+        ${answerReview()}
+      `;
+      const message = container.querySelector('[data-lesson-result]');
+      if (!perfect) {
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'btn btn-primary';
+        retry.dataset.quizRetry = '';
+        retry.textContent = 'Riprova';
+        retry.addEventListener('click', restart);
+        message.after(retry);
+      } else if (completed) {
+        const nextItem = document.querySelector('.sidebar-nav li.active[data-lesson] + li[data-lesson]');
+        const nextLesson = nextItem?.querySelector('a');
+        const number = nextItem?.querySelector('.lesson-num');
+        if (nextLesson && number) {
+          const next = document.createElement('a');
+          next.className = 'btn btn-primary';
+          next.href = nextLesson.href;
+          next.textContent = 'Lezione ' + number.textContent.trim();
+          message.after(next);
+        }
+      }
+      message.focus();
+    }
+
+    function answerReview() {
+      return `
+        <section class="lesson-quiz-review" aria-label="Riepilogo delle risposte">
+          <h3>Riepilogo delle risposte</h3>
+          <ol>
+            ${questions.map((question, index) => {
+              const selected = question.answers[selectedAnswers[index]];
+              const correct = question.answers.find(answer => answer.correct);
+              return `
+                <li class="${selected.correct ? 'answer-review-correct' : 'answer-review-wrong'}">
+                  <div class="answer-review-heading">
+                    <strong>${index + 1}. ${question.question}</strong>
+                    <span>${selected.correct ? 'Corretta' : 'Sbagliata'}</span>
+                  </div>
+                  <p><b>La tua risposta</b> · ${selected.text}</p>
+                  ${selected.correct ? '' : `<p><b>Risposta corretta</b> · ${correct.text}</p>
+                  <p><b>Perché</b> · ${question.explain_correct}</p>`}
+                </li>
+              `;
+            }).join('')}
+          </ol>
+        </section>
+      `;
+    }
+
+    function restart() {
+      score = 0;
+      current = 0;
+      selectedAnswers.length = 0;
+      render();
+      container.querySelector('.answer-btn').focus();
     }
 
     function showScore() {
       const pct = Math.round((score / total) * 100);
-      let msg = pct >= 80 ? '🔥 Eccezionale! Hai dominato il modulo.' : pct >= 60 ? '👍 Buon risultato! Qualche dettaglio da affinare.' : '💡 Ti consiglio un rapido ripasso prima del compito.';
-      
-      if (pct >= 80) {
-        ConfettiFx.fire();
-      }
+      const msg = pct >= 80 ? '🔥 Eccezionale! Hai dominato il modulo.' : pct >= 60 ? '👍 Buon risultato! Qualche dettaglio da affinare.' : '💡 Ti consiglio un rapido ripasso prima del compito.';
+      if (pct >= 80) ConfettiFx.fire();
 
       container.innerHTML = `
         <div class="quiz-score">
@@ -695,14 +720,11 @@ const QuizEngine = (() => {
           <div class="score-title">${msg}</div>
           <div class="score-sub">${pct}% di risposte corrette</div>
           <div class="quiz-actions">
-            <button class="btn btn-ghost" id="retryQuiz">↩ Riprova</button>
-            ${container.hasAttribute('data-lesson-quiz') ? '' : `<button class="btn btn-primary" onclick="document.querySelector('.mark-done-btn')?.scrollIntoView({behavior:'smooth'})">
-              Completa lezione ${iconArrowRight()}
-            </button>`}
+            <button class="btn btn-ghost" data-quiz-retry>↩ Riprova</button>
           </div>
         </div>
       `;
-      document.getElementById('retryQuiz').addEventListener('click', () => { score = 0; current = 0; render(); });
+      container.querySelector('[data-quiz-retry]').addEventListener('click', restart);
     }
 
     render();
@@ -719,6 +741,5 @@ document.addEventListener('DOMContentLoaded', () => {
   ReadingProgressBar.init();
   ScrollReveal.init();
 
-  const lessonId = document.body.dataset.lessonId || null;
-  Progress.init(lessonId);
+  Progress.init();
 });

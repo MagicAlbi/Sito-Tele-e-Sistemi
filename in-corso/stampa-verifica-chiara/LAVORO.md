@@ -1,4 +1,6 @@
-# Proposta di stampa in tema chiaro · Modulo 1
+# Stampa in tema chiaro · Modulo 1
+
+**Fatta.** Layout approvato il 27 novembre 2026. L’anteprima PDF include il ritocco richiesto per il voto in decimi. Chiusura confermata dal docente il 1° dicembre 2026.
 
 **Base** `649de51` e [anteprima locale dell’Area docente](../anteprima-area-docente/LAVORO.md). Il riferimento grafico è la scheda che si apre selezionando una consegna nell’Archivio in tema chiaro.
 
@@ -19,5 +21,3 @@
 **Anteprima.** Nell’[Archivio locale](http://127.0.0.1:18766/docente/?vista=archivio), aprire la 5A dell’11 novembre 2026, scegliere una consegna e usare «Stampa / Salva in PDF». Il PDF di esempio aggiornato è in `output/pdf/Modulo-1-Wi-Fi-stampa-con-quadrato-voto-arrotondato.pdf`, accanto al repository.
 
 **Controlli.** [Verifica in Chrome](verifica-stampa.mjs) della stampa singola e collettiva, del formato A4 e dello stesso aspetto partendo dai due temi. Controllate visivamente tutte le pagine della stampa singola. Per avviare il collaudo, seguire la scheda dell’anteprima locale e poi eseguire `node in-corso/stampa-verifica-chiara/verifica-stampa.mjs`.
-
-**Prossimo passo.** Il docente verifica l’ultimo ritocco nel PDF. La bozza è in `in-corso/`, esclusa dal sito.

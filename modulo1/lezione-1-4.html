@@ -278,26 +278,10 @@
       <!-- ======================================
            SLIDE 4 — CHECKPOINT AUTOVALUTAZIONE
            ====================================== -->
-      <section class="slide reveal" id="slide-4" data-num="04">
-        <h2>4. Checkpoint di Autovalutazione</h2>
-        <p>
-          Verifica di aver compreso la gestione delle collisioni e il protocollo di contesa per il controllo di accesso al mezzo (MAC, Media Access Control):
-        </p>
-
-        <div class="quiz-wrap">
-          <div id="quizContainer" data-lesson-quiz>
-            <!-- Rendered by QuizEngine -->
-          </div>
-        </div>
+      <section class="lesson-checkpoint" id="slide-4" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
       </section>
-
-      <!-- COMPLETAMENTO & NAVIGAZIONE -->
-      <p class="sources">Riferimento per l’esperimento: <a href="https://inet.omnetpp.org/docs/showcases/wireless/hiddennode/doc/" target="_blank" rel="noopener noreferrer">INET · Nodo nascosto e RTS/CTS</a>.</p>
-      <div class="mark-done-wrap reveal lesson-completion">
-        <button type="button" class="mark-done-btn" data-next-lesson="lezione-1-5.html" disabled>
-          Termina il quiz per completare la lezione
-        </button>
-      </div>
 
     </div>
   </main>
@@ -489,59 +473,54 @@
 document.addEventListener('DOMContentLoaded', () => {
   const quizQuestions = [
     {
-      question: "Per quale motivo fisico fondamentale le schede Wi-Fi non possono usare il meccanismo CSMA/CD di Ethernet?",
+      question: "Perché una scheda Wi-Fi fa fatica ad accorgersi di una collisione mentre trasmette?",
       answers: [
-        { text: "Perché le schede radio Wi-Fi sono Half-Duplex: la forte potenza di trasmissione acceca il proprio ricevitore", correct: true },
-        { text: "Perché la velocità della luce nell'aria è inferiore a quella nel rame", correct: false },
-        { text: "Perché il protocollo IP (Internet Protocol) vieta il rilevamento delle collisioni", correct: false },
-        { text: "Perché l'Access Point spegne l'alimentazione durante la trasmissione", correct: false }
+        { text: "La propria trasmissione copre i segnali più deboli", correct: true },
+        { text: "Ogni dispositivo ha un canale riservato", correct: false },
+        { text: "Le onde radio si fermano quando si sovrappongono", correct: false },
+        { text: "Il ricevitore non risponde mai", correct: false }
       ],
-      explain_correct: "Esatto! La potenza del trasmettitore locale supera di milioni di volte il debole segnale che giunge da una stazione remota: è fisicamente impossibile sentire un'altra stazione mentre si trasmette.",
-      explain_wrong: "Nel mezzo radio la disparità di potenza tra trasmissione locale e ricezione remota rende impossibile accorgersi di collisioni durante la trasmissione (Half-Duplex)."
+      explain_correct: "Il segnale trasmesso dalla scheda è molto più forte dei segnali che arrivano da lontano. Per questo il Wi-Fi cerca di evitare le collisioni."
     },
     {
-      question: "In che cosa consiste il problema del 'Nodo Nascosto' (Hidden Node Problem)?",
+      question: "Due telefoni non si sentono a vicenda, ma raggiungono lo stesso punto di accesso. Che cosa può succedere se inviano insieme?",
       answers: [
-        { text: "In un hacker che si connette nascondendo il proprio indirizzo MAC", correct: false },
-        { text: "Due stazioni distanti non si sentono a vicenda, ma entrambe trasmettono allo stesso AP provocando collisioni", correct: true },
-        { text: "In un cavo di rete tagliato dietro a una parete in cartongesso", correct: false },
-        { text: "In un Access Point con l'antenna svitata", correct: false }
+        { text: "Il punto di accesso passa automaticamente alla fibra", correct: false },
+        { text: "Un telefono riceve sempre il messaggio dell’altro", correct: false },
+        { text: "Ogni telefono sceglie una frequenza diversa", correct: false },
+        { text: "I due segnali possono collidere al punto di accesso", correct: true }
       ],
-      explain_correct: "Perfetto! Le stazioni A e C non sono nel rispettivo raggio radio, quindi credono che il canale sia libero: quando parlano insieme distruggono i frame all'AP.",
-      explain_wrong: "Il problema del nodo nascosto si verifica quando due client sono fuori dal rispettivo raggio di copertura ma associati allo stesso AP: credendosi soli, trasmettono simultaneamente causando collisioni."
+      explain_correct: "Entrambi possono credere che il canale sia libero. I loro segnali arrivano però allo stesso ricevitore."
     },
     {
-      question: "Quale sequenza di frame risolve il problema del nodo nascosto nell'802.11?",
+      question: "Con RTS/CTS, quale messaggio del punto di accesso dà il via all’invio dei dati?",
       answers: [
-        { text: "PING -> PONG -> ECHO", correct: false },
-        { text: "SYN (richiesta di sincronizzazione) -> SYN-ACK (sincronizzazione con conferma) -> ACK", correct: false },
-        { text: "RTS (Request to Send) -> CTS (Clear to Send) -> DATA -> ACK", correct: true },
-        { text: "BEACON (annuncio) -> PROBE (ricerca) -> ASSOC (associazione)", correct: false }
+        { text: "RTS", correct: false },
+        { text: "CTS", correct: true },
+        { text: "ACK", correct: false },
+        { text: "Beacon", correct: false }
       ],
-      explain_correct: "Grandioso! L'handshake a 4 vie RTS/CTS riserva virtualmente il canale: il CTS dell'AP informa tutti i nodi nascosti di congelarsi (NAV attivo) durante lo scambio.",
-      explain_wrong: "La sequenza corretta per la riserva preventiva del mezzo radio è: RTS dal client, CTS dall'AP (che zittisce i nodi nascosti), trasmissione dei dati DATA e conferma finale ACK."
+      explain_correct: "RTS è la richiesta. CTS è la risposta che autorizza l’invio e avvisa chi la riceve di attendere."
     },
     {
-      question: "Che cos'è il NAV (Network Allocation Vector)?",
+      question: "Quando una stazione riceve una prenotazione del canale, che cosa le indica il NAV?",
       answers: [
-        { text: "Un timer software che indica per quanti microsecondi il mezzo radio rimarrà occupato da un'altra stazione", correct: true },
-        { text: "Il sistema di posizionamento satellitare (GPS, Global Positioning System) integrato nelle antenne direzionali", correct: false },
-        { text: "La velocità massima della scheda di rete", correct: false },
-        { text: "Un comando per navigare su Internet in incognito", correct: false }
+        { text: "La potenza del segnale", correct: false },
+        { text: "Il nome della rete", correct: false },
+        { text: "Per quanto tempo aspettare prima di usare il canale", correct: true },
+        { text: "Il numero di byte già ricevuti", correct: false }
       ],
-      explain_correct: "Corretto! Il NAV è il meccanismo di 'Carrier Sensing Virtuale': leggendo la durata dichiarata nei frame, la stazione sa esattamente fino a quando deve rimanere in silenzio.",
-      explain_wrong: "Il NAV è il timer di Carrier Sensing Virtuale: una stazione legge la durata dichiarata nell'intestazione dei frame altrui e imposta il proprio conto alla rovescia di silenzio."
+      explain_correct: "Il NAV è un conto alla rovescia che indica per quanto tempo il mezzo è riservato a un’altra trasmissione."
     },
     {
-      question: "Perché nei sistemi Wi-Fi è obbligatorio che il ricevente invii un frame di ACK per ogni pacchetto dati ricevuto correttamente?",
+      question: "Nell’esempio, un dispositivo con segnale debole invia la stessa quantità di dati di uno con segnale forte. Perché può occupare il canale più a lungo?",
       answers: [
-        { text: "Perché non potendo rilevare le collisioni durante l'invio, l'ACK è l'unico modo per il mittente di sapere che il frame è arrivato sano", correct: true },
-        { text: "Per calcolare il costo in bolletta della connessione", correct: false },
-        { text: "Per impedire il download di file torrent", correct: false },
-        { text: "Perché è richiesto dal provider telefonico per attivare la fibra", correct: false }
+        { text: "Il segnale debole impone sempre di usare due canali", correct: false },
+        { text: "Usa una modulazione più robusta e meno veloce", correct: true },
+        { text: "Invia i dati alla velocità della fibra", correct: false },
+        { text: "Riduce automaticamente la quantità di dati", correct: false }
       ],
-      explain_correct: "Bravissimo! Senza Collision Detection, chi trasmette non ha alcuna certezza: solo la ricezione dell'ACK conferma il successo. Se l'ACK non torna, la stazione ritrasmette.",
-      explain_wrong: "Poiché il mittente non può accorgersi se c'è stata una collisione nell'aria (Collision Avoidance, non Detection), l'ACK positivo è l'unica garanzia di avvenuta consegna."
+      explain_correct: "Una modulazione più robusta può trasportare meno bit al secondo. Per inviare la stessa quantità di dati serve più tempo."
     }
   ];
 

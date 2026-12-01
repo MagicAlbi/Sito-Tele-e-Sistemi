@@ -41,3 +41,5 @@ Aggiorna l’esito nel file di fase e lo stato nella tabella del piano. Per il s
 ## Approvazione del 24 novembre 2026
 
 Il docente ha chiesto di pubblicare la pagina rivista. L’indice del Modulo 1 la collega già. La banca comprende nove tracce, tre per ciascuna tipologia. Il suo ampliamento resta nella fase 23.
+
+**Riscontro del 1° dicembre 2026.** La pagina è online e propone due tracce per estrazione. Alla banca iniziale si sono aggiunti due collegamenti all’aperto con cavi e ostacoli. Il funzionamento della pagina è concluso. L’ampliamento delle quattro tipologie è nella [fase 23](../23/FASE.md).

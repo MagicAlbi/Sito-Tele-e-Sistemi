@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../assets/css/modulo2.css">
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
   <link rel="stylesheet" href="../assets/css/accesso-fibra.css">
+  <link rel="stylesheet" href="../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
 </head>
 <body class="module-two" data-lesson-id="m2-3">
 <div class="app-layout">
@@ -156,6 +158,38 @@
         <ol class="wan-flow"><li><strong>8 utenti → 300 Mbit/s ciascuno</strong></li><li><strong>16 utenti → 150 Mbit/s ciascuno</strong></li></ol>
         <div class="wan-copy"><p>Supponi che 8 utenti scarichino allo stesso tempo su un ramo da <strong>2.400 Mbit/s utili</strong> e che la capacità sia divisa in parti uguali. La quota teorica è 2.400 ÷ 8 = <strong>300 Mbit/s</strong> per utente. Con 16 utenti il modello dà <strong>150 Mbit/s</strong>.</p><p>Il calcolo è valido con domanda uguale, uso simultaneo e divisione uniforme. Una PON reale assegna capacità in base al traffico e alla configurazione. Il risultato è una stima del modello scolastico.</p></div>
       </section>
+      <aside class="slide formula-card" id="esempio-condivisione" data-study-example aria-labelledby="esempio-condivisione-titolo">
+        <h3 id="esempio-condivisione-titolo">Dividere la capacità fra gli utenti attivi</h3>
+        <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="link">
+            <h4>Condivisione PON</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Quota = Rᵤ ÷ n</p>
+            </div>
+            <p class="exercise-symbols">Rᵤ è la capacità utile del ramo e n il numero di utenti attivi.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Dividi la capacità utile del ramo in parti uguali fra gli utenti attivi.</p>
+          </article>
+        </div>
+      </div>
+      <div class="formula-worked">
+          <h4>Esempio svolto</h4>
+          <p class="formula-scenario">Otto utenti scaricano contemporaneamente su un ramo da 2.400 Mbit/s utili. Quale quota ricevono nel modello?</p>
+          <ol class="formula-steps">
+            <li><span>Dividi la capacità per otto</span><span class="formula-calculation">2.400 ÷ 8 = <strong>300 Mbit/s per utente</strong></span></li>
+          </ol>
+        </div>
+        <div class="formula-practice">
+          <h4>Prova tu</h4>
+          <p class="formula-scenario">Con la stessa capacità utile, quanti Mbit/s spettano a ciascuno se gli utenti attivi sono 12?</p>
+          <details>
+            <summary>Mostra soluzione</summary>
+            <ol class="formula-steps">
+              <li><span>Dividi per dodici</span><span class="formula-calculation">2.400 ÷ 12 = <strong>200 Mbit/s per utente</strong></span></li>
+            </ol>
+          </details>
+        </div>
+      </aside>
       <hr>
 
       <section class="slide wan-lesson-section" id="prova" data-num="07">
@@ -173,21 +207,45 @@
         <p>Il trasmettitore garantisce almeno −6 dBm e il ricevitore richiede almeno −18 dBm. La rete richiede 0,8 Gbit/s utili. Per l’esempio, le schede dei moduli compatibili dichiarano 10 km di portata e il sistema garantisce 0,9 Gbit/s utili.</p>
         <details class="wan-reveal"><summary>Confronta perdite e velocità</summary><p>Budget disponibile: −6 − (−18) = 12 dB. Perdita stimata: 6 × 0,35 + 2 × 0,15 + 2 × 0,5 = 3,4 dB. Restano 8,6 dB da confrontare con il margine richiesto. I 0,9 Gbit/s utili soddisfano la richiesta. Per apparati reali controlla anche portata alla velocità scelta, tipo di fibra e potenza massima ammessa in ricezione.</p></details>
       </section>
-
-      <section class="slide wan-lesson-section" id="checkpoint" data-num="08">
-        <h2>8. Checkpoint</h2><p class="wan-lead">Cinque decisioni. Leggi il riscontro dopo ogni risposta e riprova quando vuoi.</p>
-        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
-        <p><a href="allenamento.html">Vai al test di allenamento →</a></p>
-      </section>
-      <details class="wan-sources"><summary>Riferimenti tecnici</summary><ul><li><a href="https://www.itu.int/epublications/es/publication/itu-t-gstp-bain-2025-03-broadband-access-and-in-premises-networks">ITU-T sulle reti di accesso</a></li></ul></details>
-      <div class="mark-done-wrap">
-        <button type="button" class="mark-done-btn">Termina il quiz per completare la lezione</button>
-        <nav class="lesson-nav-btns" aria-label="Lezioni del modulo">
-          <a href="lezione-2-2.html" class="btn btn-ghost">← Lezione 2.2</a>
-          <a href="index.html" class="btn btn-ghost">Indice del modulo</a>
-          <a href="lezione-2-4.html" class="btn btn-primary">Lezione 2.4 →</a>
-        </nav>
+      <aside class="slide formula-card" id="esempio-bilancio-fibra" data-study-example aria-labelledby="esempio-bilancio-fibra-titolo">
+        <h3 id="esempio-bilancio-fibra-titolo">Calcolare la riserva di un collegamento in fibra</h3>
+        <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="link">
+            <h4>Bilancio ottico</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Margine = budget ottico − perdite</p>
+            </div>
+            <p class="exercise-symbols">Conta fibra, giunti e connessioni.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Somma le perdite della fibra, dei giunti e delle connessioni. Sottrai il totale dal budget dichiarato.</p>
+          </article>
+        </div>
       </div>
+      <div class="formula-worked">
+          <h4>Esempio svolto</h4>
+          <p class="formula-scenario">Una fibra di 6 km perde 0,35 dB/km. Ci sono due giunti da 0,15 dB e due connessioni da 0,50 dB. Il fornitore dichiara un budget ottico di 12 dB.</p>
+          <ol class="formula-steps">
+            <li><span>Calcola tutte le perdite</span><span class="formula-calculation">6 × 0,35 + 2 × 0,15 + 2 × 0,50 = <strong>3,40 dB</strong></span></li>
+            <li><span>Sottrai la perdita dal budget</span><span class="formula-calculation">12 − 3,40 = <strong>8,60 dB</strong></span></li>
+          </ol>
+        </div>
+        <div class="formula-practice">
+          <h4>Prova tu</h4>
+          <p class="formula-scenario">Una fibra da 5 km perde 0,40 dB/km. C’è un giunto da 0,20 dB e ci sono due connessioni da 0,50 dB. Quanta riserva resta con un budget da 10 dB?</p>
+          <details>
+            <summary>Mostra soluzione</summary>
+            <ol class="formula-steps">
+              <li><span>Perdita totale</span><span class="formula-calculation">5 × 0,40 + 0,20 + 2 × 0,50 = 3,20 dB</span></li>
+              <li><span>Riserva</span><span class="formula-calculation">10 − 3,20 = <strong>6,80 dB</strong></span></li>
+            </ol>
+          </details>
+        </div>
+      </aside>
+
+      <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
+      </section>
     </div>
   </main>
 </div>
@@ -262,6 +320,7 @@
       <div>
         <p class="lim-type">Esercizio</p>
         <h2>La quota di ciascun utente</h2>
+        <p data-formula-slide><span class="lim-equation">Quota = Rᵤ ÷ n</span></p>
         <p>In un modello semplificato, 2.400 Mbit/s utili in download si dividono in parti uguali fra gli utenti attivi.</p>
         <p class="lim-example"><strong>Consegna.</strong> Calcola la quota con 8 utenti e poi con 16. Spiega come cambia quando raddoppiano gli utenti.</p>
       </div>
@@ -286,6 +345,7 @@
     <div class="lim-stage">
       <div>
         <h2>Collegare due sedi in fibra</h2>
+        <p data-formula-slide><span class="lim-equation">Margine = budget ottico − perdite</span></p>
         <p>6 km × 0,35 dB/km. Due giunti da 0,15 dB. Due connessioni da 0,5 dB. Budget ottico di 12 dB.</p><p>Quanta riserva rimane?</p>
       </div>
       <div class="lim-visual">
@@ -321,119 +381,54 @@
 <script>
   QuizEngine.init('quizContainer', [
     {
-      "question": "Dall’armadio alla presa arrivano due fili in rame. A monte dell’armadio c’è fibra. Quale accesso descrive?",
-      "answers": [
-        {
-          "text": "FTTH",
-          "correct": false
-        },
-        {
-          "text": "FTTC",
-          "correct": true
-        },
-        {
-          "text": "ADSL da centrale",
-          "correct": false
-        },
-        {
-          "text": "PON fino a casa",
-          "correct": false
-        }
+      question: "La fibra arriva all’armadio stradale. Dall’armadio a casa arriva il doppino di rame. Qual è il tipo di accesso?",
+      answers: [
+        { text: "FTTH", correct: false },
+        { text: "ADSL con rame dalla centrale", correct: false },
+        { text: "FTTC", correct: true },
+        { text: "Ethernet della rete domestica", correct: false }
       ],
-      "explain_correct": "La fibra termina all’armadio.",
-      "explain_wrong": "FTTC. La fibra termina all’armadio."
+      explain_correct: "In FTTC la fibra si ferma all’armadio. Il tratto fino a casa usa il doppino."
     },
     {
-      "question": "A parità di condizioni, che effetto ha un doppino più lungo?",
-      "answers": [
-        {
-          "text": "La tratta diventa ottica",
-          "correct": false
-        },
-        {
-          "text": "Il segnale si amplifica da solo",
-          "correct": false
-        },
-        {
-          "text": "La diafonia scompare",
-          "correct": false
-        },
-        {
-          "text": "Il segnale si attenua di più",
-          "correct": true
-        }
+      question: "A parità di condizioni, come cambia il segnale su un doppino più lungo?",
+      answers: [
+        { text: "Si attenua di più", correct: true },
+        { text: "Si attenua di meno", correct: false },
+        { text: "Diventa un segnale ottico", correct: false },
+        { text: "La sua potenza non cambia mai", correct: false }
       ],
-      "explain_correct": "L’attenuazione cresce lungo il tratto.",
-      "explain_wrong": "Il segnale si attenua di più. L’attenuazione cresce lungo il tratto."
+      explain_correct: "Un percorso più lungo introduce più attenuazione. Sul doppino questo può ridurre la velocità utilizzabile."
     },
     {
-      "question": "Quale elemento della PON è passivo?",
-      "answers": [
-        {
-          "text": "Splitter ottico",
-          "correct": true
-        },
-        {
-          "text": "Router domestico",
-          "correct": false
-        },
-        {
-          "text": "OLT",
-          "correct": false
-        },
-        {
-          "text": "ONT",
-          "correct": false
-        }
+      question: "Quale componente della rete ottica divide il segnale senza essere alimentato?",
+      answers: [
+        { text: "L’ONT domestico", correct: false },
+        { text: "L’OLT in centrale", correct: false },
+        { text: "Il router di casa", correct: false },
+        { text: "Lo splitter ottico", correct: true }
       ],
-      "explain_correct": "Distribuisce il segnale senza alimentazione.",
-      "explain_wrong": "Splitter ottico. Distribuisce il segnale senza alimentazione."
+      explain_correct: "Lo splitter divide il segnale ottico verso più rami senza alimentazione elettrica. OLT e ONT sono invece alimentati."
     },
     {
-      "question": "L’ONT è collegato via Ethernet al router. Che cosa deduci sulla tratta prima della presa ottica?",
-      "answers": [
-        {
-          "text": "La presa diventa passiva e senza fibra",
-          "correct": false
-        },
-        {
-          "text": "Diventa ADSL",
-          "correct": false
-        },
-        {
-          "text": "Rimane FTTH",
-          "correct": true
-        },
-        {
-          "text": "Diventa FTTC",
-          "correct": false
-        }
+      question: "La fibra arriva alla presa ottica di casa. Dopo il terminale ottico c’è un cavo Ethernet verso il router. Qual è l’accesso?",
+      answers: [
+        { text: "FTTC perché c’è un cavo di rame in casa", correct: false },
+        { text: "FTTH perché la fibra arriva fino all’abitazione", correct: true },
+        { text: "ADSL perché il router usa Ethernet", correct: false },
+        { text: "Non si può distinguere anche conoscendo dove arriva la fibra", correct: false }
       ],
-      "explain_correct": "L’Ethernet arriva dopo il terminale ottico.",
-      "explain_wrong": "Rimane FTTH. L’Ethernet arriva dopo il terminale ottico."
+      explain_correct: "Conta il mezzo prima della presa di casa. L’Ethernet dopo il terminale ottico fa parte del collegamento domestico."
     },
     {
-      "question": "In un modello equo, sei utenti dividono 2.400 Mbit/s utili. Quanto spetta a ciascuno?",
-      "answers": [
-        {
-          "text": "2.400 Mbit/s",
-          "correct": false
-        },
-        {
-          "text": "14.400 Mbit/s",
-          "correct": false
-        },
-        {
-          "text": "384 Mbit/s",
-          "correct": false
-        },
-        {
-          "text": "400 Mbit/s",
-          "correct": true
-        }
+      question: "Quattro utenti dividono in parti uguali 2.400 Mbit/s utili. Quanto spetta a ciascuno nel modello della lezione?",
+      answers: [
+        { text: "120 Mbit/s", correct: false },
+        { text: "300 Mbit/s", correct: false },
+        { text: "600 Mbit/s", correct: true },
+        { text: "2.400 Mbit/s", correct: false }
       ],
-      "explain_correct": "2.400 diviso 6 dà 400.",
-      "explain_wrong": "400 Mbit/s. 2.400 diviso 6 dà 400."
+      explain_correct: "Nel modello ogni utente riceve la stessa quota. 2.400 ÷ 4 = 600 Mbit/s."
     }
   ]);
 </script>

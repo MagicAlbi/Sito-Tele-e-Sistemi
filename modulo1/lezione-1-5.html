@@ -316,26 +316,10 @@
         <details><summary>Controlla il tuo ragionamento</summary><p>In un cortile il segnale cala vicino a una parete metallica e migliora spostandosi di poco. La parete può riflettere il segnale. Il piccolo spostamento cambia la somma fra onda diretta e riflessa.</p></details>
       </section>
 
-      <section class="slide reveal" id="slide-3" data-num="03">
-        <h2>3. Checkpoint di Autovalutazione</h2>
-        <p>
-          Metti alla prova la tua comprensione dello strato fisico e delle tecnologie MIMO/Beamforming:
-        </p>
-
-        <div class="quiz-wrap">
-          <div id="quizContainer" data-lesson-quiz>
-            <!-- Rendered by QuizEngine -->
-          </div>
-        </div>
+      <section class="lesson-checkpoint" id="slide-3" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
       </section>
-
-      <!-- COMPLETAMENTO & NAVIGAZIONE -->
-      <p class="sources">Riferimento per l’esperimento: <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Wi-Fi_6_%28802.11ax%29_Technical_Guide" target="_blank" rel="noopener noreferrer">Cisco Meraki · Flussi spaziali e beamforming</a>.</p>
-      <div class="mark-done-wrap reveal lesson-completion">
-        <button type="button" class="mark-done-btn" data-next-lesson="lezione-1-6.html" disabled>
-          Termina il quiz per completare la lezione
-        </button>
-      </div>
 
     </div>
   </main>
@@ -511,59 +495,54 @@
 document.addEventListener('DOMContentLoaded', () => {
 const quizQuestions = [
     {
-      question: "Qual è il principio matematico fondamentale che rende l'OFDM così efficiente contro le interferenze?",
+      question: "Che cosa fa l’OFDM per trasmettere su un canale Wi-Fi?",
       answers: [
-        { text: "L'ortogonalità tra le sottoportanti: il picco di ciascuna frequenza cade esattamente sullo zero delle vicine", correct: true },
-        { text: "L'uso di cavi coassiali dorati all'interno dell'antenna", correct: false },
-        { text: "La cancellazione forzata di tutti i numeri dispari", correct: false },
-        { text: "L'innalzamento della tensione a 220 Volt", correct: false }
+        { text: "Aumenta sempre la potenza dell’antenna", correct: false },
+        { text: "Moltiplica gli indirizzi dei dispositivi", correct: false },
+        { text: "Divide il canale in molte sottoportanti", correct: true },
+        { text: "Usa una frequenza diversa per ogni byte", correct: false }
       ],
-      explain_correct: "Esatto! L'ortogonalità matematica consente alle sottoportanti di sovrapporsi nello spettro senza disturbo reciproco (Zero Inter-Carrier Interference).",
-      explain_wrong: "OFDM sfrutta l'ortogonalità matematica delle funzioni sinusoidali: i massimi di una sottoportante coincidono con i nulli delle portanti adiacenti."
+      explain_correct: "L’OFDM suddivide il canale in più sottoportanti. La loro disposizione permette di trasmettere insieme sullo stesso canale."
     },
     {
-      question: "In una configurazione MIMO 4x4 con multiplexing spaziale, cosa accade alla trasmissione dati?",
+      question: "Quando il MIMO usa più flussi spaziali, che cosa può fare?",
       answers: [
-        { text: "La portata della batteria del telefono aumenta di 4 volte", correct: false },
-        { text: "Vengono trasmessi fino a 4 flussi indipendenti di bit simultaneamente sulla stessa frequenza, quadruplicando la banda", correct: true },
-        { text: "Il router si collega contemporaneamente a 4 operatori telefonici diversi", correct: false },
-        { text: "Le frequenze radio vengono riflesse verso lo spazio", correct: false }
+        { text: "Inviare dati diversi in parallelo sullo stesso canale", correct: true },
+        { text: "Copiare obbligatoriamente ogni bit su tutte le antenne", correct: false },
+        { text: "Trasmettere solo con una singola antenna", correct: false },
+        { text: "Usare il nome della rete come frequenza", correct: false }
       ],
-      explain_correct: "Corretto! Il multiplexing spaziale del MIMO divide il flusso binario in 4 tronconi paralleli e li trasmette insieme sfruttando antenne distanziate.",
-      explain_wrong: "MIMO (Multiple Input Multiple Output) sfrutta le matrici di canale per inviare flussi di dati indipendenti (spatial streams) in parallelo, moltiplicando la capacità del link."
+      explain_correct: "I flussi spaziali possono trasportare dati diversi allo stesso tempo. Il ricevitore li distingue grazie ai diversi percorsi radio."
     },
     {
-      question: "Che cos'è il Beamforming adattativo (TxBF)?",
+      question: "Nel simulatore di beamforming, che cosa cambia spostando il client?",
       answers: [
-        { text: "Un braccio meccanico che ruota l'antenna verso l'utente", correct: false },
-        { text: "Il controllo della fase del segnale su antenne multiple per concentrare l'energia in un fascio focalizzato verso il ricevitore", correct: true },
-        { text: "Una vernice metallica da applicare sulle pareti", correct: false },
-        { text: "Il formato video ad altissima risoluzione dei router", correct: false }
+        { text: "Il nome della rete cambia con la posizione", correct: false },
+        { text: "Tutte le direzioni ricevono sempre la stessa energia", correct: false },
+        { text: "Si crea un flusso di dati nuovo a ogni spostamento", correct: false },
+        { text: "Le antenne possono favorire una direzione diversa", correct: true }
       ],
-      explain_correct: "Perfetto! Modulando opportunamente i ritardi di fase su ciascun elemento radiante, le onde si sommano costruttivamente solo nella direzione del client bersaglio.",
-      explain_wrong: "Il Beamforming non muove parti meccaniche: è uno sfasamento elettronico dei segnali emessi da più antenne per creare interferenza costruttiva verso il ricevitore."
+      explain_correct: "Il beamforming coordina i segnali delle antenne per farli sommare meglio nella direzione del dispositivo."
     },
     {
-      question: "Quanti bit di informazione trasporta un singolo simbolo modulato in 1024-QAM (Wi-Fi 6)?",
+      question: "Il trasmettitore mantiene la stessa potenza, ma spostando il ricevitore il segnale cala. Quale fenomeno descrive la lezione?",
       answers: [
-        { text: "2 bit (2<sup>2</sup> = 4)", correct: false },
-        { text: "8 bit (2<sup>8</sup> = 256)", correct: false },
-        { text: "10 bit (2<sup>10</sup> = 1024)", correct: true },
-        { text: "1024 bit interi", correct: false }
+        { text: "Il cambio di password", correct: false },
+        { text: "Il fading dovuto a percorsi diretti e riflessi", correct: true },
+        { text: "L’assegnazione di un nuovo indirizzo IP", correct: false },
+        { text: "L’aumento della potenza del trasmettitore", correct: false }
       ],
-      explain_correct: "Grandioso! Poiché 2<sup>10</sup> = 1024, ogni singolo punto della costellazione 1024-QAM codifica una stringa di 10 bit (es. 1010110011)!",
-      explain_wrong: "La regola delle modulazioni M-QAM: il numero di bit per simbolo è k = log₂(M). Per 1024-QAM si ha log₂(1024) = 10 bit per simbolo."
+      explain_correct: "Quando cambia la posizione, cambiano i percorsi delle onde. Il segnale diretto e quello riflesso possono sommarsi peggio."
     },
     {
-      question: "Cosa richiede una modulazione densa come la 4096-QAM del Wi-Fi 7 per poter funzionare senza generare errori sui bit?",
+      question: "Quando è più facile distinguere i punti di una modulazione QAM con molti simboli vicini?",
       answers: [
-        { text: "Un rapporto segnale/rumore (SNR) elevatissimo e segnale molto pulito: i punti sono così vicini che il minimo rumore altera i bit", correct: true },
-        { text: "Un abbonamento speciale a pagamento", correct: false },
-        { text: "Che tutti gli smartphone della casa siano spenti", correct: false },
-        { text: "Una temperatura ambiente inferiore a zero gradi", correct: false }
+        { text: "Quando aumenta il rumore", correct: false },
+        { text: "Quando l’antenna smette di ricevere", correct: false },
+        { text: "Quando il segnale è forte rispetto al rumore", correct: true },
+        { text: "Quando si riduce il numero di antenne a prescindere dal rumore", correct: false }
       ],
-      explain_correct: "Bravissimo! Con 4096 punti stipati nello stesso diagramma I-Q, i margini di tolleranza sono microscopici: basta un soffio di rumore per scambiare un simbolo con un altro.",
-      explain_wrong: "Con 4096 punti la distanza minima tra gli stati è minuscola: serve un SNR eccellente (linea di vista ravvicinata con l'Access Point), altrimenti il modem degrada a modulazioni inferiori."
+      explain_correct: "Con una costellazione densa, i simboli sono vicini. Un buon rapporto tra segnale e rumore riduce il rischio di confonderli."
     }
   ];
 

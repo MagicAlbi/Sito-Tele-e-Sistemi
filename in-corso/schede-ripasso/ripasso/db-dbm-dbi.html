@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dB, dBm e dBi · Schede di ripasso</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="ripasso.css">
+  <script defer src="../../../assets/js/app.js"></script>
+  <script defer src="correzione.js"></script>
+</head>
+<body>
+  <main class="review-page review-sheet">
+    <nav class="review-nav" aria-label="Percorso">
+      <a href="index.html">← Schede di ripasso</a>
+      <button class="btn btn-icon btn-ghost" type="button" data-theme-toggle aria-label="Cambia tema"></button>
+    </nav>
+    <article>
+      <header class="lesson-hero">
+        <h1 class="lesson-title-h1"><span class="unit-db">dB</span>, <span class="unit-dbm">dBm</span> e <span class="unit-dbi">dBi</span></h1>
+        <p>Un trasmettitore invia un segnale. Il cavo lo attenua e l’antenna lo concentra in alcune direzioni. Per descrivere i tre passaggi ci servono <strong>una potenza, una variazione e un guadagno d’antenna</strong>.</p>
+      </header>
+      <nav class="review-jump" aria-label="In questa scheda">
+        <a href="#scala">Scala logaritmica</a>
+        <a href="#unita">Le tre unità</a>
+        <a href="#calcoli">Conversioni e somme</a>
+        <a href="#svolti">Esempi svolti</a>
+        <a href="#esercizi">Prova tu</a>
+        <a href="#sensibilita">Sensibilità del ricevitore</a>
+      </nav>
+
+      <section id="scala">
+        <h2 class="review-section-title">Come si legge una scala in decibel?</h2>
+        <div class="box box-aggancio review-log-intro unit-db">
+          <p>Prendi <strong>2 mW come potenza di partenza</strong>. A ogni passo la potenza diventa dieci volte quella precedente. Sulla scala in dB ogni passo vale <strong>+10 dB</strong>.</p>
+          <dl class="review-scale" aria-label="Tre potenze confrontate con 2 milliwatt">
+            <div><dt>2 mW</dt><dd><strong>0 dB</strong><span>2÷2 = 1</span></dd></div>
+            <div><dt>20 mW</dt><dd><strong>+10 dB</strong><span>20÷2 = 10</span></dd></div>
+            <div><dt>200 mW</dt><dd><strong>+20 dB</strong><span>200÷2 = 100</span></dd></div>
+          </dl>
+          <p><strong>Perché si chiama logaritmica?</strong> Il logaritmo in base 10 trova l’esponente. Poiché <strong>100 = 10<sup>2</sup></strong>, il logaritmo di 100 è <strong>2</strong>. Per esprimere quel rapporto in decibel, moltiplichi il logaritmo per 10 e ottieni <strong>20 dB</strong>.</p>
+          <p>Se la potenza scende da 2 mW a 0,2 mW, il rapporto è 0,2 ÷ 2 = 0,1. Poiché <strong>0,1 = 10<sup>−1</sup></strong>, la variazione è <strong>−10 dB</strong>.</p>
+        </div>
+      </section>
+
+      <section id="unita">
+        <h2 class="review-section-title">Tre unità, tre domande</h2>
+        <div class="review-grid">
+          <div class="box review-unit unit-db">
+            <h3><span class="review-unit-name">dB</span>Quanto cambia?</h3>
+            <p>Usi i dB per dire <strong>quanto è cambiata la potenza</strong> tra un prima e un dopo.</p>
+            <div class="review-mini">
+              <h4>Un amplificatore da +10 dB</h4>
+              <p><strong>+10 dB</strong> vuol dire che in uscita hai 10 volte la potenza in ingresso.</p>
+              <p class="review-key">2 mW in ingresso → 20 mW in uscita</p>
+              <p>Con 5 mW in ingresso avresti 50 mW in uscita. Il guadagno è sempre +10 dB.</p>
+            </div>
+            <p class="review-use"><strong>Dove lo trovi</strong><br>Nelle perdite di un cavo o nel guadagno di un amplificatore.</p>
+          </div>
+          <div class="box review-unit unit-dbm">
+            <h3><span class="review-unit-name">dBm</span>Quanta potenza c’è?</h3>
+            <p>I dBm dicono <strong>quanta potenza ha il segnale</strong> in un punto. Sulla scala dei dBm, <strong>0 dBm corrisponde a 1 mW</strong>.</p>
+            <div class="review-mini">
+              <h4>Una misura in fibra</h4>
+              <p>Il misuratore all’uscita della fibra segna <strong>−10 dBm</strong>. Vuol dire che lì arriva un decimo di 1 mW.</p>
+              <p class="review-key">−10 dBm = 0,1 mW</p>
+            </div>
+            <p class="review-use"><strong>Dove lo trovi</strong><br>Nella potenza trasmessa, nel segnale Wi‑Fi ricevuto e sul misuratore ottico.</p>
+          </div>
+          <div class="box review-unit unit-dbi">
+            <h3><span class="review-unit-name">dBi</span>Quanto guadagna l’antenna?</h3>
+            <p>I dBi dicono <strong>quanto guadagna un’antenna in una direzione</strong> rispetto a un’antenna ideale. Questa antenna, detta <strong>isotropica</strong>, irradia allo stesso modo in tutte le direzioni.</p>
+            <div class="review-mini">
+              <h4>Un’antenna da +6 dBi verso il ponte</h4>
+              <p>Immagina di alimentare le due antenne con la stessa potenza. Al ponte riceveresti 1 nW con l’antenna ideale e circa 4 nW con quella da +6 dBi puntata verso il ponte.</p>
+              <p class="review-key">+6 dBi → circa 4 volte la potenza ricevuta in quella direzione</p>
+            </div>
+            <p class="review-use"><strong>Dove lo trovi</strong><br>Nella scheda tecnica o nel diagramma dell’antenna. Il valore di picco vale nella direzione di massimo guadagno.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="calcoli">
+        <h2 class="review-section-title">Conversioni e somme</h2>
+        <h3 class="review-subtitle">Stesso esempio, due direzioni di calcolo</h3>
+        <p>Per passare da un rapporto ai decibel, fai il <strong>logaritmo in base 10</strong> e moltiplica per 10. Per ritrovare il rapporto, <strong>dividi i decibel per 10</strong> e usa il risultato come esponente di 10. Sulla calcolatrice usa <strong>log</strong> all’andata e <strong>10<sup>x</sup></strong> al ritorno.</p>
+        <div class="review-conversions">
+          <div class="box review-conversion unit-db">
+            <h4>dB · Da 4 mW a 8 mW</h4>
+            <div class="review-pair">
+              <div>
+                <h5>Conosco le due potenze</h5>
+                <p>Divido l’uscita per l’ingresso, nella stessa unità. <strong>8 ÷ 4 = 2</strong>. L’uscita è il doppio dell’ingresso.</p>
+                <p class="review-math">10 × log<sub>10</sub>(2) ≈ <strong>+3,01 dB</strong></p>
+              </div>
+              <div>
+                <h5>Conosco il guadagno e l’ingresso</h5>
+                <p>Parto da <strong>+3,01 dB</strong> e ritrovo il fattore. Poi lo applico ai <strong>4 mW</strong> in ingresso.</p>
+                <p class="review-math">10<sup>3,01 ÷ 10</sup> ≈ 2<br>4 mW × 2 ≈ <strong>8 mW</strong></p>
+              </div>
+            </div>
+          </div>
+          <div class="box review-conversion unit-dbm">
+            <h4>dBm · Una potenza di 0,01 mW</h4>
+            <div class="review-pair">
+              <div>
+                <h5>Parto dai milliwatt</h5>
+                <p>Divido <strong>0,01 mW per 1 mW</strong>. Il rapporto è 0,01, cioè 10<sup>−2</sup>.</p>
+                <p class="review-math">10 × log<sub>10</sub>(0,01) = <strong>−20 dBm</strong></p>
+              </div>
+              <div>
+                <h5>Parto dai dBm</h5>
+                <p>Da <strong>−20 dBm</strong> ritrovo il rapporto con 1 mW. Il rapporto è 0,01, cioè un centesimo del milliwatt di riferimento.</p>
+                <p class="review-math">10<sup>−20 ÷ 10</sup> × 1 mW = <strong>0,01 mW</strong></p>
+              </div>
+            </div>
+          </div>
+          <div class="box review-conversion unit-dbi">
+            <h4>dBi · Quattro volte l’antenna di riferimento</h4>
+            <div class="review-pair">
+              <div>
+                <h5>Conosco il rapporto</h5>
+                <p>Verso il ponte l’antenna produce <strong>4 volte</strong> la potenza per unità di superficie dell’isotropica, a parità di distanza e potenza fornita. Il rapporto vale 4.</p>
+                <p class="review-math">10 × log<sub>10</sub>(4) ≈ <strong>+6,02 dBi</strong></p>
+              </div>
+              <div>
+                <h5>Leggo il guadagno sulla scheda tecnica</h5>
+                <p>Con <strong>+6,02 dBi</strong> ricavo quante volte la radiazione in quella direzione supera quella dell’isotropica.</p>
+                <p class="review-math">10<sup>6,02 ÷ 10</sup> ≈ <strong>4 volte</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box box-aggancio review-log">
+          <p><strong>Perché si somma?</strong> Le variazioni in dB rappresentano rapporti. Se un passaggio raddoppia la potenza e il successivo la dimezza, i rapporti si moltiplicano (2 × ½ = 1). In dB lo stesso conto diventa <strong>+3,01 + (−3,01) ≈ 0 dB</strong>. Il logaritmo trasforma i prodotti in somme.</p>
+        </div>
+        <h3 class="review-subtitle">Quali valori puoi combinare?</h3>
+        <dl class="review-rules">
+          <div class="unit-db"><dt>dB + dB → dB</dt><dd><strong>Quanta perdita fanno due cavi in fila?</strong> Somma le perdite.<span class="review-math">2 dB + 3 dB → 5 dB di perdita</span></dd></div>
+          <div class="unit-dbm"><dt>dBm ± dB → dBm</dt><dd><strong>Quanta potenza esce da un cavo?</strong> Parti dalla potenza in ingresso e togli la perdita. Con un amplificatore aggiungeresti il guadagno.<span class="review-math">15 dBm − 2 dB → 13 dBm in uscita</span></dd></div>
+          <div class="unit-db"><dt>dBm − dBm → dB</dt><dd><strong>Di quanto è cambiata la potenza?</strong> Fai livello finale meno livello iniziale. Il riferimento comune di 1 mW si elimina e resta il rapporto tra le due potenze, espresso in dB.<span class="review-math">13 dBm − 15 dBm → −2 dB di variazione</span></dd></div>
+          <div class="unit-dbi"><dt>dBm + dBi → dBm</dt><dd><strong>Quanto irradia l’antenna verso il ponte?</strong> Parti dalla potenza all’ingresso dell’antenna e applica il guadagno. Ottieni la potenza isotropica irradiata equivalente (EIRP). Se conosci EIRP e ingresso, facendo la differenza ritrovi il guadagno in dBi.<span class="review-math">13 dBm + 6 dBi → 19 dBm di EIRP</span></dd></div>
+          <div class="unit-db"><dt>dBi − dBi → dB</dt><dd><strong>Quanto guadagno passando a un’altra antenna?</strong> Confronta i guadagni nella direzione e alla frequenza considerate.<span class="review-math">9 dBi − 6 dBi → 3 dB di guadagno in più</span></dd></div>
+        </dl>
+        <div class="box box-warning review-log">
+          <p><strong>Sommi due potenze?</strong> Converti entrambe in mW, somma i mW e riconverti. Due potenze da 0 dBm valgono 1 mW ciascuna. In totale fanno <strong>2 mW ≈ +3 dBm</strong>.</p>
+          <p><strong>Hai solo il valore in dBi?</strong> Puoi ricavare il rapporto con l’isotropica. Per arrivare a una potenza in dBm ti serve anche una potenza di partenza.</p>
+        </div>
+      </section>
+
+      <section id="svolti">
+        <h2 class="review-section-title">Esempi svolti</h2>
+        <div class="review-worked">
+          <div class="box review-example unit-dbm">
+            <h3>Wi‑Fi · Quanto vale il segnale in nanowatt?</h3>
+            <p class="review-data"><span>Segnale ricevuto <strong>−67 dBm</strong></span></p>
+            <ol class="review-calc">
+              <li><span>Converti in milliwatt</span><strong>10<sup>−67 ÷ 10</sup> mW</strong></li>
+              <li><span>Passa ai nanowatt</span><strong>10<sup>−6,7</sup> × 1 000 000 nW</strong></li>
+            </ol>
+            <p class="review-result"><span>Potenza ricevuta</span><strong>≈ 0,20 nW</strong></p>
+          </div>
+          <div class="box review-example unit-dbi">
+            <h3>Antenna · Quanto irradi nella direzione del ponte radio?</h3>
+            <p class="review-data"><span>Radio <strong class="unit-dbm">15 dBm</strong></span><span>Perdita del cavo <strong class="unit-db">2 dB</strong></span><span>Guadagno <strong>6 dBi</strong></span></p>
+            <ol class="review-calc">
+              <li><span>Togli la perdita del cavo</span><strong class="unit-dbm">15 − 2 = 13 dBm</strong></li>
+              <li><span>Applica il guadagno nella direzione scelta</span><strong class="unit-dbm">13 + 6 = 19 dBm</strong></li>
+            </ol>
+            <p class="review-result"><span>Potenza equivalente (EIRP)</span><strong class="unit-dbm">19 dBm</strong></p>
+            <p class="review-use">Un’antenna isotropica avrebbe bisogno di 19 dBm per produrre lo stesso effetto in quella direzione. <a href="https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/23231-powervalues-23231.html">Guida Cisco su dB, antenne ed EIRP</a></p>
+          </div>
+          <div class="box review-example unit-db">
+            <h3>Fibra · Quanta potenza arriva in fondo al cavo?</h3>
+            <p class="review-data"><span>Trasmettitore <strong class="unit-dbm">−6 dBm</strong></span><span>Fibra <strong>8 km</strong></span><span>Attenuazione <strong>0,25 dB/km</strong></span><span>Connettori e giunzioni <strong>1 dB</strong></span></p>
+            <ol class="review-calc">
+              <li><span>Somma le perdite</span><strong>8 × 0,25 + 1 = 3 dB</strong></li>
+              <li><span>Togli la perdita alla potenza di partenza</span><strong class="unit-dbm">−6 − 3 = −9 dBm</strong></li>
+            </ol>
+            <p class="review-result"><span>Potenza in arrivo</span><strong class="unit-dbm">−9 dBm</strong></p>
+            <p class="review-use"><a href="https://www.foa.org/tech/lossbudg.htm">Fiber Optic Association · Bilancio delle perdite in fibra</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="esercizi">
+        <h2 class="review-section-title">Prova tu</h2>
+        <p class="review-instructions">Inserisci solo il numero, con virgola o punto. Con <strong>Controlla</strong> compaiono l’esito e il procedimento.</p>
+        <noscript><p>Per usare la correzione interattiva, attiva JavaScript nel browser.</p></noscript>
+        <div class="review-exercise-group unit-dbm">
+          <h3>Potenza e variazioni</h3>
+          <div class="review-practice">
+            <form class="review-question" data-expected="-20">
+              <h4>Dal milliwatt al dBm</h4>
+              <p>Un misuratore ottico rileva <strong>0,01 mW</strong>. Converti in dBm.</p>
+              <label for="answer-1">Risultato in dBm</label>
+              <div class="review-answer-row">
+                <input id="answer-1" type="text" autocomplete="off" required>
+                <button class="review-check" type="submit">Controlla</button>
+              </div>
+              <p class="review-status" role="status"></p>
+              <p class="review-solution" hidden>0,01 mW è un centesimo del riferimento. <strong>10 × log<sub>10</sub>(0,01) = −20 dBm</strong>.</p>
+            </form>
+            <form class="review-question" data-expected="3.01" data-tolerance="0.05">
+              <h4>Potenza raddoppiata</h4>
+              <p>Un amplificatore passa da <strong>4 mW</strong> a <strong>8 mW</strong>. Calcola il guadagno a due decimali.</p>
+              <label for="answer-2">Guadagno in dB</label>
+              <p id="hint-2" class="review-hint">Tolleranza ±0,05 dB</p>
+              <div class="review-answer-row">
+                <input id="answer-2" type="text" autocomplete="off" required aria-describedby="hint-2">
+                <button class="review-check" type="submit">Controlla</button>
+              </div>
+              <p class="review-status" role="status"></p>
+              <p class="review-solution" hidden>Il rapporto è 8 ÷ 4 = 2. <strong>10 × log<sub>10</sub>(2) ≈ +3,01 dB</strong>.</p>
+            </form>
+            <form class="review-question" data-expected="0.32" data-tolerance="0.02">
+              <h4>Dal dBm al nanowatt</h4>
+              <p>In corridoio il Wi‑Fi arriva a <strong>−65 dBm</strong>. Calcola la potenza in nW a due decimali.</p>
+              <label for="answer-3">Potenza in nW</label>
+              <p id="hint-3" class="review-hint">Tolleranza ±0,02 nW</p>
+              <div class="review-answer-row">
+                <input id="answer-3" type="text" autocomplete="off" required aria-describedby="hint-3">
+                <button class="review-check" type="submit">Controlla</button>
+              </div>
+              <p class="review-status" role="status"></p>
+              <p class="review-solution" hidden>Converti in mW e moltiplica per un milione. <strong>10<sup>−6,5</sup> × 1 000 000 ≈ 0,32 nW</strong>.</p>
+            </form>
+            <form class="review-question" data-expected="-4">
+              <h4>Dietro la parete</h4>
+              <p>Prima della parete il Wi‑Fi vale <strong>−78 dBm</strong>. Dopo vale <strong>−82 dBm</strong>. Calcola la variazione con il suo segno.</p>
+              <label for="answer-4">Variazione in dB</label>
+              <div class="review-answer-row">
+                <input id="answer-4" type="text" autocomplete="off" required>
+                <button class="review-check" type="submit">Controlla</button>
+              </div>
+              <p class="review-status" role="status"></p>
+              <p class="review-solution" hidden>Fai livello finale meno livello iniziale. <strong>−82 − (−78) = −4 dB</strong>. Il livello è sceso di 4 dB.</p>
+            </form>
+          </div>
+        </div>
+        <div class="review-exercise-group unit-dbi">
+          <h3>Antenne</h3>
+          <div class="review-practice">
+            <form class="review-question" data-expected="22">
+              <h4>Punta l’antenna</h4>
+              <p class="review-data"><span>Radio <strong class="unit-dbm">17 dBm</strong></span><span>Perdita del cavo <strong class="unit-db">3 dB</strong></span><span>Guadagno verso il ponte <strong>8 dBi</strong></span></p>
+              <label for="answer-5">EIRP verso il ponte in dBm</label>
+              <div class="review-answer-row">
+                <input id="answer-5" type="text" autocomplete="off" required>
+                <button class="review-check" type="submit">Controlla</button>
+              </div>
+              <p class="review-status" role="status"></p>
+              <p class="review-solution" hidden>All’antenna arrivano 17 − 3 = 14 dBm. Con il guadagno ottieni <strong>14 + 8 = 22 dBm</strong>.</p>
+            </form>
+            <form class="review-question" data-expected="7">
+              <h4>Risali al guadagno</h4>
+              <p class="review-data"><span>Ingresso dell’antenna <strong class="unit-dbm">11 dBm</strong></span><span>EIRP nella direzione considerata <strong class="unit-dbm">18 dBm</strong></span></p>
+              <label for="answer-6">Guadagno in dBi</label>
+              <div class="review-answer-row">
+                <input id="answer-6" type="text" autocomplete="off" required>
+                <button class="review-check" type="submit">Controlla</button>
+              </div>
+              <p class="review-status" role="status"></p>
+              <p class="review-solution" hidden>Parti dall’EIRP e togli la potenza all’ingresso. Il guadagno rispetto all’isotropica è <strong>18 − 11 = 7 dBi</strong>.</p>
+            </form>
+          </div>
+        </div>
+        <div class="review-exercise-group unit-db">
+          <h3>Fibra ottica</h3>
+          <form class="review-question" data-expected="-11.375">
+            <h4>Quanto arriva al ricevitore?</h4>
+            <p class="review-data"><span>Trasmettitore <strong class="unit-dbm">−7 dBm</strong></span><span>Fibra <strong>7,5 km</strong></span><span>Attenuazione <strong>0,35 dB/km</strong></span><span>Connettori e giunzioni <strong>1,75 dB</strong></span></p>
+            <label for="answer-7">Potenza in arrivo in dBm, senza arrotondare</label>
+            <div class="review-answer-row">
+              <input id="answer-7" type="text" autocomplete="off" required>
+              <button class="review-check" type="submit">Controlla</button>
+            </div>
+            <p class="review-status" role="status"></p>
+            <p class="review-solution" hidden>La perdita è 7,5 × 0,35 + 1,75 = 4,375 dB. La potenza in arrivo è <strong>−7 − 4,375 = −11,375 dBm</strong>.</p>
+          </form>
+        </div>
+      </section>
+
+      <section id="sensibilita">
+        <h2 class="review-section-title">Sensibilità del ricevitore</h2>
+        <div class="box box-aggancio review-sensitivity">
+          <h3>Quando un segnale è abbastanza forte?</h3>
+          <p>Il segnale arriva attenuato e il rumore rende più difficile leggere i dati. La <strong>sensibilità</strong> è la minima potenza in ingresso che permette al ricevitore di leggere i dati entro il limite di errori previsto. La scheda tecnica indica a quale modalità di trasmissione si riferisce la soglia.</p>
+          <div class="review-sensitivity-sign">
+            <p class="review-result unit-dbm"><span>Sensibilità d’esempio</span><strong>−75 dBm ≈ 0,032 nW</strong></p>
+            <div>
+              <h4>Perché compare il meno?</h4>
+              <p>Sotto <strong>1 mW</strong> il rapporto con il riferimento è inferiore a 1 e il suo logaritmo è negativo. La potenza in nanowatt resta positiva.</p>
+            </div>
+          </div>
+          <p class="review-sensitivity-compare">A parità di condizioni, un ricevitore da <strong>−85 dBm</strong> riesce a leggere un segnale più debole di uno da <strong>−75 dBm</strong>.</p>
+          <h3>Confronta il segnale con la soglia</h3>
+          <p class="review-math unit-db">Margine (dB) = potenza ricevuta (dBm) − sensibilità (dBm)</p>
+          <div class="review-threshold">
+            <div class="margin-low"><strong>−80 dBm</strong><span>−5 dB · Sotto soglia</span><small>Mancano 5 dB.</small></div>
+            <div class="margin-edge"><strong>−75 dBm</strong><span>0 dB · Sulla soglia</span><small>La riserva è zero.</small></div>
+            <div class="margin-high"><strong>−67 dBm</strong><span>+8 dB · Sopra soglia</span><small>−67 − (−75) = +8 dB.</small></div>
+          </div>
+          <p class="review-use">In fibra si fa lo stesso confronto. Nell’esempio svolto arrivano <strong>−9 dBm</strong>. Con una sensibilità di <strong>−18 dBm</strong>, il margine è <strong>+9 dB</strong>.</p>
+          <p class="review-use"><a href="https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/datasheet-c78-741988.html">Cisco Catalyst 9115 · Esempi di sensibilità per diverse modalità Wi‑Fi</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -174,8 +174,11 @@ function localRecords() {
   return lessons.flatMap(lesson => {
     const stored = read(annotationsKey + lesson, []);
     const entries = Array.isArray(stored) ? stored : [];
+    const completed = progress[lesson];
     return [
-      ...(progress[lesson]?.done ? [{ kind: 'lesson', key: lesson, value: progress[lesson] }] : []),
+      ...(completed?.done && completed.quizPassed
+        ? [{ kind: 'lesson', key: lesson, value: { done: true, date: completed.date } }]
+        : []),
       ...entries.filter(entry => entry?.id && entry?.anchor)
         .map(entry => ({ kind: entry.color ? 'highlight' : 'note', key: lesson + ':' + entry.id, value: entry })),
     ];

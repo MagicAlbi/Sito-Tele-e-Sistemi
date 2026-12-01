@@ -1,6 +1,6 @@
 # Bozza delle presentazioni dei moduli 1 e 2
 
-**Da completare · 26 novembre 2026.** Bozza da rivedere con il docente. Apri [l’anteprima](index.html), seleziona una lezione e premi «Presenta» o «Presenta sulla LIM».
+**Prima bozza · 26 novembre 2026.** Per il lavoro del 1° dicembre su formule, esempi svolti e annotazioni, apri la [scheda aggiornata](../formule-esempi-moduli-1-2/LAVORO.md). L’[anteprima di questa prima bozza](index.html) resta disponibile.
 
 ## Base e file
 
@@ -20,6 +20,4 @@ Base Git `af5f066`. Le 11 copie partono da `modulo1/lezione-1-1.html`–`lezione
 
 ## Prossimo passo
 
-Alla ripresa, discutere se mantenere la situazione attuale o affiancare a qualche formula delle pagine di studio un esempio svolto e un breve «Prova tu». Le formule e gli esercizi lampo aggiunti finora sono nelle slide. Le pagine di studio restano come sono fino a quella discussione.
-
-Dopo l’approvazione del docente, trasferire solo le modifiche approvate nelle 11 lezioni, negli stili condivisi e nelle istruzioni. Ripetere le prove sulla versione da pubblicare. `_config.yml` esclude `in-corso/` dal sito degli studenti. Salvando su GitHub, la bozza diventa consultabile nel repository pubblico. Le modifiche alle verifiche sono conservate nella loro cartella di lavoro.
+Il 1° dicembre il docente ha scelto di aggiungere esempi svolti e alcuni «Prova tu» nelle pagine di studio, con formule ed esempi da mostrare sulla LIM. Le nuove anteprime e i controlli sulle annotazioni sono nella [scheda aggiornata](../formule-esempi-moduli-1-2/LAVORO.md).

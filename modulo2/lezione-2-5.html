@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/modulo2.css">
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
 </head>
 <body class="module-two" data-lesson-id="m2-5">
 <div class="app-layout">
@@ -114,6 +116,77 @@
         <figure class="wan-visual"><svg class="wan-drawing" viewBox="0 0 520 226" role="img" aria-label="Per 10.20.30.8 tutte le tre righe corrispondono, ma 10.20.30.0/24 ha il più lungo prefisso e vince."><text class="ink" x="27" y="38" font-size="24">Destinazione 10.20.30.8</text><rect class="segment" x="27" y="56" width="468" height="44" rx="9"/><text class="teal" x="44" y="84" font-size="18">/24</text><text class="ink" x="121" y="84" font-size="19">10.20.30.0/24</text><text class="teal" x="354" y="84" font-size="17">Scelta</text><rect class="outline" x="27" y="111" width="468" height="44" rx="9"/><text class="muted" x="44" y="139" font-size="18">/16</text><text class="ink" x="121" y="139" font-size="19">10.20.0.0/16</text><text class="muted" x="354" y="139" font-size="17">Compatibile</text><rect class="outline" x="27" y="166" width="468" height="44" rx="9"/><text class="muted" x="44" y="194" font-size="18">/0</text><text class="ink" x="121" y="194" font-size="19">0.0.0.0/0</text><text class="muted" x="354" y="194" font-size="17">Compatibile</text></svg><figcaption>Fra le righe compatibili, la più specifica è la /24.</figcaption></figure>
         <div class="wan-copy"><p><code>10.20.30.8</code> corrisponde a <code>10.20.0.0/16</code>, <code>10.20.30.0/24</code> e <code>0.0.0.0/0</code>. Il prefisso <code>/24</code> è il più lungo. Il prossimo salto è <code>172.16.1.2</code>, uscita WAN B. Per <code>10.20.80.8</code> il <code>/24</code> non coincide: vince il <code>/16</code>. Per <code>203.0.113.8</code> vince la predefinita.</p><p>Per prefissi non allineati agli ottetti, applica la maschera. Con <code>/26</code> gli intervalli cominciano a 0, 64, 128 e 192 nell’ultimo ottetto. <code>192.168.10.77/26</code> appartiene a <code>192.168.10.64/26</code>, intervallo 64–127. La maschera <code>255.255.255.192</code> tiene i primi 26 bit. La dimensione del blocco è <strong>2<sup>32 − p</sup></strong>, dove <em>p</em> è il numero di bit del prefisso. Nel caso /26 il primo indirizzo del blocco, <code>.64</code>, è l’indirizzo di rete. L’ultimo, <code>.127</code>, è il broadcast, usato per raggiungere tutti i dispositivi del segmento.</p></div>
       </section>
+      <aside class="slide formula-card" id="esempio-prefissi" data-study-example aria-labelledby="esempio-prefissi-titolo">
+        <h3 id="esempio-prefissi-titolo">Calcolare gli indirizzi disponibili in una sottorete IPv4</h3>
+        <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="time">
+            <h4>Indirizzi IPv4 utilizzabili</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Indirizzi utilizzabili = 2^(32 − p) − 2</p>
+            </div>
+            <p class="exercise-symbols">p è il prefisso di una LAN IPv4 tradizionale.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Eleva due al numero di bit che restano dopo il prefisso. Togli rete e broadcast.</p>
+          </article>
+        </div>
+      </div>
+      <div class="formula-worked">
+          <h4>Esempio svolto</h4>
+          <p class="formula-scenario">Una LAN usa una sottorete /26. Quanti indirizzi contiene e quanti sono assegnabili?</p>
+          <ol class="formula-steps">
+            <li><span>Trova i bit che restano</span><span class="formula-calculation">32 − 26 = 6</span></li>
+            <li><span>Calcola gli indirizzi totali</span><span class="formula-calculation">2<sup>6</sup> = <strong>64 indirizzi</strong></span></li>
+            <li><span>Togli rete e broadcast</span><span class="formula-calculation">64 − 2 = <strong>62 indirizzi assegnabili</strong></span></li>
+          </ol>
+        </div>
+        <div class="formula-practice">
+          <h4>Prova tu</h4>
+          <p class="formula-scenario">Qual è il blocco più piccolo fra /28 e /27 che può ospitare 15 dispositivi?</p>
+          <details>
+            <summary>Mostra soluzione</summary>
+            <ol class="formula-steps">
+              <li><span>Prova il /28</span><span class="formula-calculation">2<sup>4</sup> − 2 = 14 indirizzi assegnabili</span></li>
+              <li><span>Prova il /27</span><span class="formula-calculation">2<sup>5</sup> − 2 = 30 indirizzi assegnabili. Serve il <strong>/27</strong>.</span></li>
+            </ol>
+          </details>
+        </div>
+      </aside>
+      <aside class="slide formula-card" id="esempio-confini-sottorete" data-study-example aria-labelledby="esempio-confini-sottorete-titolo">
+      <h3 id="esempio-confini-sottorete-titolo">Trovare rete e broadcast</h3>
+      <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="time">
+            <h4>Blocchi IPv4</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Dimensione = 2^(32 − p)</p>
+              <p>Fine del blocco = inizio + dimensione − 1</p>
+            </div>
+            <p class="exercise-symbols">p è il prefisso. Per /25–/30 i blocchi ricadono tutti nell’ultimo ottetto.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Trova la dimensione del blocco. Il broadcast è l’ultimo indirizzo, cioè l’inizio più la dimensione meno uno.</p>
+          </article>
+        </div>
+      </div>
+      <div class="formula-worked">
+        <h4>Esempio svolto</h4>
+        <p class="formula-scenario">Il dispositivo ha indirizzo 192.168.10.77/26. Trova l’ultimo ottetto di rete e quello di broadcast.</p>
+        <ol class="formula-steps">
+          <li><span>Dimensione del blocco</span><span class="formula-calculation">2<sup>32 − 26</sup> = <strong>64 indirizzi</strong></span></li>
+          <li><span>Inizio del blocco</span><span class="formula-calculation">64 è il più grande multiplo di 64 che non supera 77. Rete: <strong>192.168.10.64</strong>.</span></li>
+          <li><span>Fine del blocco</span><span class="formula-calculation">64 + 64 − 1 = 127. Broadcast: <strong>192.168.10.127</strong>.</span></li>
+        </ol>
+      </div>
+      <div class="formula-practice">
+        <h4>Prova tu</h4>
+        <p class="formula-scenario">Ripeti con 192.168.10.146/27.</p>
+        <details>
+          <summary>Mostra soluzione</summary>
+          <ol class="formula-steps">
+          <li><span>Dimensione del blocco</span><span class="formula-calculation">2<sup>32 − 27</sup> = 32 indirizzi</span></li>
+          <li><span>Inizio e fine</span><span class="formula-calculation">128 è il più grande multiplo di 32 che non supera 146. 128 + 32 − 1 = 159. Rete <strong>192.168.10.128</strong>, broadcast <strong>192.168.10.159</strong>.</span></li>
+        </ol>
+        </details>
+      </div>
+    </aside>
       <hr>
 
       <section class="slide wan-lesson-section" id="inoltro" data-num="04">
@@ -156,20 +229,10 @@
         <p><a href="https://www.rfc-editor.org/rfc/rfc2453">RFC 2453 · RIP</a> · <a href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328 · OSPF</a></p>
       </section>
 
-      <section class="slide wan-lesson-section" id="checkpoint" data-num="07">
-        <h2>7. Checkpoint</h2><p class="wan-lead">Cinque decisioni. Leggi il riscontro dopo ogni risposta e riprova quando vuoi.</p>
+      <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
         <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
-        <p><a href="allenamento.html">Vai al test di allenamento →</a></p>
       </section>
-      <details class="wan-sources"><summary>Riferimenti tecnici</summary><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1812#section-5.2.4.3">RFC 1812 · inoltro IPv4 e prefisso più lungo</a></li></ul></details>
-      <div class="mark-done-wrap">
-        <button type="button" class="mark-done-btn">Termina il quiz per completare la lezione</button>
-        <nav class="lesson-nav-btns" aria-label="Lezioni del modulo">
-          <a href="lezione-2-4.html" class="btn btn-ghost">← Lezione 2.4</a>
-          <a href="index.html" class="btn btn-ghost">Indice del modulo</a>
-          <a href="lab-routing.html" class="btn btn-primary">Laboratorio routing →</a>
-        </nav>
-      </div>
     </div>
   </main>
 </div>
@@ -221,6 +284,7 @@
       <div>
         <p class="lim-type">Esempio guidato</p>
         <h2>Leggi un /26</h2>
+        <p data-formula-slide><span class="lim-equation">Dimensione = 2^(32 − p) · Fine del blocco = inizio + dimensione − 1</span></p>
         <p>Il <strong>/26</strong> fissa i primi 26 bit e ne lascia 6 per gli indirizzi del blocco. Ogni blocco contiene quindi 2⁶ = 64 indirizzi.</p>
         <p class="lim-example"><strong>Consegna.</strong> Trova il blocco che contiene 192.168.10.77. Il 77 cade fra 64 e 127, quindi l’indirizzo di rete è <strong>192.168.10.64/26</strong>, il primo del blocco.</p>
       </div>
@@ -278,6 +342,7 @@
     <div class="lim-stage">
       <div>
         <h2>Quanti indirizzi servono?</h2>
+        <p data-formula-slide><span class="lim-equation">Indirizzi utilizzabili = 2^(32 − p) − 2</span></p>
         <p>13 concentratori, 1 router, 1 apparato di gestione sulla stessa LAN. In quale blocco entrano?</p>
       </div>
       <div class="lim-visual">
@@ -313,119 +378,54 @@
 <script>
   QuizEngine.init('quizContainer', [
     {
-      "question": "PC 192.168.10.21/24, destinazione 192.168.10.40. A chi consegna la trama?",
-      "answers": [
-        {
-          "text": "Al gateway predefinito",
-          "correct": false
-        },
-        {
-          "text": "Al destinatario locale",
-          "correct": true
-        },
-        {
-          "text": "Al server dell’operatore",
-          "correct": false
-        },
-        {
-          "text": "Al modem di una sede remota",
-          "correct": false
-        }
+      question: "Il PC 192.168.10.21/24 deve raggiungere 192.168.10.40 sulla stessa rete. A chi indirizza la trama Ethernet?",
+      answers: [
+        { text: "Al gateway predefinito", correct: false },
+        { text: "Al router dell’operatore", correct: false },
+        { text: "Direttamente al PC destinatario", correct: true },
+        { text: "A tutti i router del percorso", correct: false }
       ],
-      "explain_correct": "Entrambi appartengono alla stessa rete /24.",
-      "explain_wrong": "Al destinatario locale. Entrambi appartengono alla stessa rete /24."
+      explain_correct: "I due indirizzi appartengono alla stessa rete /24. Il PC cerca l’indirizzo fisico del destinatario e gli consegna la trama direttamente."
     },
     {
-      "question": "Per trasmettere un pacchetto su Ethernet a un vicino della LAN, che cosa fa ARP?",
-      "answers": [
-        {
-          "text": "Modifica il TTL",
-          "correct": false
-        },
-        {
-          "text": "Seleziona il prefisso più lungo",
-          "correct": false
-        },
-        {
-          "text": "Configura il collegamento PPP",
-          "correct": false
-        },
-        {
-          "text": "Trova il suo indirizzo fisico a partire dall’IPv4",
-          "correct": true
-        }
+      question: "A che cosa serve ARP quando il PC deve inviare una trama a un vicino sulla rete Ethernet?",
+      answers: [
+        { text: "A trovare l’indirizzo fisico associato all’IP del vicino", correct: true },
+        { text: "A calcolare la lunghezza del file", correct: false },
+        { text: "A scegliere la rotta fra reti lontane", correct: false },
+        { text: "A cambiare l’IP di destinazione del pacchetto", correct: false }
       ],
-      "explain_correct": "Serve a costruire la trama del tratto locale.",
-      "explain_wrong": "Trova il suo indirizzo fisico a partire dall’IPv4. Serve a costruire la trama del tratto locale."
+      explain_correct: "ARP permette di risalire dall’indirizzo IP all’indirizzo fisico usato per la trama sulla rete locale."
     },
     {
-      "question": "Per 10.20.30.8 coincidono /16, /24 e /0. Quale scegli?",
-      "answers": [
-        {
-          "text": "10.20.30.0/24",
-          "correct": true
-        },
-        {
-          "text": "Nessuna",
-          "correct": false
-        },
-        {
-          "text": "10.20.0.0/16",
-          "correct": false
-        },
-        {
-          "text": "0.0.0.0/0",
-          "correct": false
-        }
+      question: "Per la stessa destinazione corrispondono i prefissi /16, /24 e /0. Quale rotta sceglie il router?",
+      answers: [
+        { text: "/0", correct: false },
+        { text: "/16", correct: false },
+        { text: "Tutte e tre", correct: false },
+        { text: "/24", correct: true }
       ],
-      "explain_correct": "Ha più bit significativi fra le rotte compatibili.",
-      "explain_wrong": "10.20.30.0/24. Ha più bit significativi fra le rotte compatibili."
+      explain_correct: "Tra i prefissi compatibili vince il più lungo. /24 è più specifico di /16 e /0."
     },
     {
-      "question": "Qual è il prefisso di rete di 192.168.10.130/26?",
-      "answers": [
-        {
-          "text": "192.168.10.192/26",
-          "correct": false
-        },
-        {
-          "text": "192.168.10.64/26",
-          "correct": false
-        },
-        {
-          "text": "192.168.10.128/26",
-          "correct": true
-        },
-        {
-          "text": "192.168.10.0/26",
-          "correct": false
-        }
+      question: "Con una maschera /26 i blocchi dell’ultimo numero iniziano a 0, 64, 128 e 192. Dove cade 192.168.10.130?",
+      answers: [
+        { text: "192.168.10.64/26", correct: false },
+        { text: "192.168.10.128/26", correct: true },
+        { text: "192.168.10.192/26", correct: false },
+        { text: "192.168.10.0/26", correct: false }
       ],
-      "explain_correct": "130 cade nel blocco 128–191.",
-      "explain_wrong": "192.168.10.128/26. 130 cade nel blocco 128–191."
+      explain_correct: "Il valore 130 è tra 128 e 191. Il blocco parte quindi da 128."
     },
     {
-      "question": "Disattivi la predefinita e nessun altro prefisso corrisponde. Come agisce il router?",
-      "answers": [
-        {
-          "text": "Sceglie la prima rotta",
-          "correct": false
-        },
-        {
-          "text": "Invia il pacchetto su tutte le porte",
-          "correct": false
-        },
-        {
-          "text": "Sceglie il prefisso più lungo in assoluto",
-          "correct": false
-        },
-        {
-          "text": "Scarta il pacchetto",
-          "correct": true
-        }
+      question: "Il router non trova una rotta applicabile e la rotta predefinita è disattivata. Che cosa fa del pacchetto?",
+      answers: [
+        { text: "Lo inoltra a una porta qualsiasi", correct: false },
+        { text: "Lo rimanda sempre al mittente come pacchetto dati", correct: false },
+        { text: "Lo scarta", correct: true },
+        { text: "Aumenta il numero di salti disponibili", correct: false }
       ],
-      "explain_correct": "Non ha un’uscita applicabile.",
-      "explain_wrong": "Scarta il pacchetto. Non ha un’uscita applicabile."
+      explain_correct: "Senza una rotta applicabile il router non ha un prossimo salto valido. Scarta il pacchetto."
     }
   ]);
 </script>

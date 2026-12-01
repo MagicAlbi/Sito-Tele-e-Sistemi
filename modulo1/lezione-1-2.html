@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="../assets/css/esperimenti.css">
   <link rel="stylesheet" href="../assets/css/annotazioni.css">
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
 </head>
 <body class="module-one" data-lesson-id="m1-2">
 
@@ -345,6 +347,51 @@
           </div>
         </div>
       </section>
+      <aside class="slide formula-card" id="esempio-slide-2" data-study-example aria-labelledby="esempio-slide-2-titolo">
+        <h3 id="esempio-slide-2-titolo">Stimare la velocità utile e il tempo di invio</h3>
+        <div class="numerical-exercises formula-reference">
+        <div class="exercise-formulas">
+          <article class="exercise-formula" data-tone="speed">
+            <h4>Velocità utile</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>Rᵤ = Rₙ × η</p>
+            </div>
+            <p class="exercise-symbols">Rₙ è la velocità nominale, Rᵤ quella utile (entrambe in Mbps) e η la quota utile espressa come numero decimale.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Moltiplica la velocità nominale per la quota di velocità disponibile per i dati.</p>
+          </article>
+          <article class="exercise-formula" data-tone="time">
+            <h4>Tempo di trasferimento</h4>
+            <div class="exercise-equations" aria-label="Formula con i simboli">
+              <p>t = D ÷ Rᵤ</p>
+              <p>1 MB = 8 Mbit</p>
+            </div>
+            <p class="exercise-symbols">D è la dimensione del file in Mbit, Rᵤ la velocità utile in Mbps e t il tempo in secondi.</p>
+            <p class="exercise-use"><strong>In parole.</strong> Esprimi la quantità in megabit, poi dividila per la velocità utile.</p>
+          </article>
+        </div>
+      </div>
+      <div class="formula-worked">
+          <h4>Esempio svolto</h4>
+          <p class="formula-scenario">Un collegamento da 400 Mbit/s nominali rende disponibile il 60% della velocità ai dati. Quanto impiega a inviare un video da 60 MB a velocità costante?</p>
+          <ol class="formula-steps">
+            <li><span>Calcola la velocità utile</span><span class="formula-calculation">400 × 0,60 = <strong>240 Mbit/s</strong></span></li>
+            <li><span>Converti la dimensione del video</span><span class="formula-calculation">60 × 8 = <strong>480 Mbit</strong></span></li>
+            <li><span>Calcola il tempo</span><span class="formula-calculation">480 ÷ 240 = <strong>2 s</strong></span></li>
+          </ol>
+        </div>
+        <div class="formula-practice">
+          <h4>Prova tu</h4>
+          <p class="formula-scenario">A 300 Mbit/s nominali con una quota utile del 50%, quanto impiega un file da 75 MB?</p>
+          <details>
+            <summary>Mostra soluzione</summary>
+            <ol class="formula-steps">
+              <li><span>Velocità utile</span><span class="formula-calculation">300 × 0,50 = 150 Mbit/s</span></li>
+              <li><span>Dimensione del file</span><span class="formula-calculation">75 × 8 = 600 Mbit</span></li>
+              <li><span>Tempo di invio</span><span class="formula-calculation">600 ÷ 150 = <strong>4 s</strong></span></li>
+            </ol>
+          </details>
+        </div>
+      </aside>
 
       <hr>
 
@@ -381,26 +428,10 @@
       <!-- ======================================
            SLIDE 4 — CHECKPOINT AUTOVALUTAZIONE
            ====================================== -->
-      <section class="slide reveal" id="slide-4" data-num="04">
-        <h2>4. Checkpoint di Autovalutazione</h2>
-        <p>
-          Verifica di aver padroneggiato le differenze tra generazioni Wi-Fi prima di addentrarci nello spettro delle frequenze nella Lezione 1.3:
-        </p>
-
-        <div class="quiz-wrap">
-          <div id="quizContainer" data-lesson-quiz>
-            <!-- Rendered by QuizEngine -->
-          </div>
-        </div>
+      <section class="lesson-checkpoint" id="slide-4" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
       </section>
-
-      <!-- COMPLETAMENTO & NAVIGAZIONE -->
-      <p class="sources">Riferimento per l’esperimento: <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Wi-Fi_6_%28802.11ax%29_Technical_Guide" target="_blank" rel="noopener noreferrer">Cisco Meraki · OFDMA e Resource Unit</a>.</p>
-      <div class="mark-done-wrap reveal lesson-completion">
-        <button type="button" class="mark-done-btn" data-next-lesson="lezione-1-3.html" disabled>
-          Termina il quiz per completare la lezione
-        </button>
-      </div>
 
     </div>
   </main>
@@ -496,6 +527,7 @@
     <div class="lim-stage">
       <div>
         <h2>Perché lo speed test mostra un numero più basso</h2>
+        <p data-formula-slide><span class="lim-equation">Rᵤ = Rₙ × η</span></p>
         <p>La velocità nominale misura il collegamento radio in certe condizioni. Parte del tempo serve ad aspettare il turno, inviare messaggi di servizio e ritrasmettere dati.</p>
         <p>Il risultato dello speed test dipende anche dalla linea Internet e dal traffico. L’esempio usa un rendimento ipotetico del <strong>55%</strong>.</p>
       </div>
@@ -503,6 +535,7 @@
         <ul class="lim-diagram" role="list">
           <li><strong>600 megabit al secondo.</strong> Velocità nominale dell’esempio.</li>
           <li><strong>600 × 0,55 = 330.</strong> Megabit al secondo di dati utili nell’ipotesi scelta.</li>
+          <li data-formula-slide><span class="lim-equation">t = D ÷ Rᵤ · 1 MB = 8 Mbit</span> <span>660 Mbit ÷ 330 Mbit/s = 2 s.</span></li>
         </ul>
       </div>
     </div>
@@ -607,59 +640,54 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const quizQuestions = [
     {
-      question: "Quale combinazione di tecnologie ha reso possibile il salto di velocità introdotto da Wi-Fi 4 (802.11n)?",
+      question: "Nella tabella, quali novità compaiono insieme con il Wi-Fi 4?",
       answers: [
-        { text: "L'uso esclusivo della banda a 60 GHz", correct: false },
-        { text: "L'introduzione della tecnologia MIMO e l'estensione del canale a 40 MHz", correct: true },
-        { text: "L'eliminazione dei controlli di sicurezza WPA (Wi-Fi Protected Access)", correct: false },
-        { text: "Il passaggio dalla modulazione digitale a quella analogica FM (modulazione di frequenza)", correct: false }
+        { text: "La banda dei 6 GHz e l’OFDMA", correct: false },
+        { text: "Solo la banda dei 5 GHz e canali larghi 160 MHz", correct: false },
+        { text: "Il MIMO e i canali da 40 MHz", correct: true },
+        { text: "La banda dei 6 GHz e i canali da 320 MHz", correct: false }
       ],
-      explain_correct: "Esatto! 802.11n è stato rivoluzionario perché ha introdotto il MIMO (più flussi radio paralleli con più antenne) e canali da 40MHz.",
-      explain_wrong: "Wi-Fi 4 (802.11n) ha raggiunto i 600 Mbps grazie all'accoppiamento di canali (channel bonding a 40 MHz) e al MIMO (fino a 4 antenne simultanee)."
+      explain_correct: "Con il Wi-Fi 4 la tabella indica il MIMO, che usa più antenne, e la possibilità di usare canali larghi 40 MHz."
     },
     {
-      question: "Su quale frequenza lavora in via esclusiva il Wi-Fi 5 (802.11ac)?",
+      question: "Su quale banda lavora lo standard Wi-Fi 5 della tabella?",
       answers: [
-        { text: "Solo su frequenza 2.4 GHz", correct: false },
-        { text: "Solo su frequenza 5 GHz", correct: true },
-        { text: "Sia a 2.4 GHz che a 5 GHz indifferentemente", correct: false },
-        { text: "Sulle frequenze audio a 20 kHz (kilohertz)", correct: false }
+        { text: "5 GHz", correct: true },
+        { text: "2,4 GHz", correct: false },
+        { text: "6 GHz", correct: false },
+        { text: "2,4 e 6 GHz", correct: false }
       ],
-      explain_correct: "Corretto! Lo standard 802.11ac è stato progettato per operare ESCLUSIVAMENTE sulla banda a 5 GHz, meno congestionata e più ampia.",
-      explain_wrong: "Attenzione: 802.11ac NON opera a 2.4 GHz! Se un router Wi-Fi 5 trasmette a 2.4 GHz, per quella banda usa il vecchio standard 802.11n."
+      explain_correct: "Lo standard Wi-Fi 5, identificato come 802.11ac, lavora nella banda dei 5 GHz. Un apparato può supportare altri standard su altre bande."
     },
     {
-      question: "Per quale motivo la velocità effettiva di download (throughput reale) è pari a circa il 50-60% della velocità nominale Wi-Fi?",
+      question: "Perché nello Speedtest la velocità utile è inferiore a quella nominale?",
       answers: [
-        { text: "Perché l'operatore telefonico dimezza sempre la banda a scopo di risparmio", correct: false },
-        { text: "Per via dell'overhead di protocollo: intestazioni, tempi di backoff CSMA/CA, frame ACK e ritrasmissioni", correct: true },
-        { text: "Perché le schede madri dei computer non leggono più di 100 Mbps", correct: false },
-        { text: "Per colpa della polvere che entra nelle antenne del router", correct: false }
+        { text: "Perché lo Speedtest misura sempre la metà", correct: false },
+        { text: "Perché il Wi-Fi usa sempre una sola antenna", correct: false },
+        { text: "Perché i dati hanno bisogno della banda dei 6 GHz", correct: false },
+        { text: "Perché una parte del tempo è usata per attese, intestazioni e conferme", correct: true }
       ],
-      explain_correct: "Bravissimo! Il Wi-Fi deve condividere l'aria: attese per evitare collisioni, invio di ACK per ogni pacchetto e crittografia riducono il throughput netto dei dati utili.",
-      explain_wrong: "La differenza tra velocità grezza dello strato fisico (PHY, Physical Layer) e dati utili applicativi (goodput) è dovuta all'overhead dei protocolli di Livello 2 e all'accesso condiviso CSMA/CA."
+      explain_correct: "Intestazioni, attese e conferme occupano risorse del collegamento. Solo una parte serve a trasferire i dati del file."
     },
     {
-      question: "Che cos'è l'OFDMA introdotto con il Wi-Fi 6 (802.11ax)?",
+      question: "Nell’animazione del Wi-Fi 6, come fa l’OFDMA a servire più dispositivi nello stesso intervallo?",
       answers: [
-        { text: "Una tecnologia che suddivide il canale in sotto-canali (Resource Units) per trasmettere a più utenti nello stesso istante", correct: true },
-        { text: "Un nuovo cavo ottico da collegare allo smartphone", correct: false },
-        { text: "Un sistema per spegnere il Wi-Fi durante le ore notturne", correct: false },
-        { text: "Un tipo di antenna satellitare montata sui tetti", correct: false }
+        { text: "Raddoppia la potenza del router", correct: false },
+        { text: "Assegna a ciascuno un gruppo di sottoportanti del canale", correct: true },
+        { text: "Invia lo stesso file a tutti i dispositivi", correct: false },
+        { text: "Sposta tutti i dispositivi a 6 GHz", correct: false }
       ],
-      explain_correct: "Fantastico! OFDMA divide il canale in sottoportanti dedicate a client diversi: addio code e lag anche in aule scolastiche strapiene di smartphone!",
-      explain_wrong: "OFDMA (Orthogonal Frequency Division Multiple Access) è la killer feature di Wi-Fi 6: permette a un solo frame radio di trasportare dati per più client contemporaneamente."
+      explain_correct: "Il punto di accesso può suddividere il canale in gruppi di sottoportanti, chiamati RU, e assegnarli a dispositivi diversi."
     },
     {
-      question: "Quale banda radio aggiuntiva è stata introdotta specificamente con lo standard Wi-Fi 6E?",
+      question: "Quale banda aggiunge il Wi-Fi 6E rispetto al Wi-Fi 6?",
       answers: [
-        { text: "La banda dei 900 MHz", correct: false },
-        { text: "La banda dei 6 GHz (senza interferenze storiche da vecchi dispositivi)", correct: true },
-        { text: "La banda delle onde corte (HF, High Frequency)", correct: false },
-        { text: "La frequenza dei raggi X", correct: false }
+        { text: "2,4 GHz", correct: false },
+        { text: "5 GHz", correct: false },
+        { text: "6 GHz", correct: true },
+        { text: "40 GHz", correct: false }
       ],
-      explain_correct: "Perfetto! La 'E' di Wi-Fi 6E sta per 'Extended' e apre l'autostrada pulita della banda a 6 GHz (5.925 - 7.125 GHz) libera da vecchi apparati legacy.",
-      explain_wrong: "Wi-Fi 6E estende il Wi-Fi 6 sulla nuovissima e pulitissima banda a 6 GHz, garantendo canali da 160 MHz liberi da qualsiasi congestione precedente."
+      explain_correct: "Wi-Fi 6E estende il Wi-Fi 6 alla banda dei 6 GHz."
     }
   ];
 
