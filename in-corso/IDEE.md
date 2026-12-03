@@ -1,9 +1,5 @@
 # Idee · Tele e Sistemi
 
-## Completamento dei sottomoduli
-
-**Approvato e integrato · 1° dicembre 2026.** Il sottomodulo si completa automaticamente dopo tutte le risposte corrette nei quiz di autovalutazione. I completamenti già registrati nel profilo restano validi. Il checkpoint è separato dalla spiegazione e mostra la percentuale del tentativo e il riepilogo con le spiegazioni. I 55 quesiti sono stati rivisti a partire dalle lezioni e provati in Chrome dai file definitivi. Resta il salvataggio con MagicAlbi Sync. [Scheda di lavoro](completamento-automatico/LAVORO.md).
-
 ## Testata e tema dell’Area docente
 
 **Pubblicato e verificato · 27 novembre 2026.** Titolo «Telecomunicazioni», antenna con onde radio nel riquadro sfumato, sole e luna del sito e tema docente impostato all’apertura. Verificati il login e il pannello con un accesso reale. [Scheda di lavoro](tema-docente-e-testata/LAVORO.md).
@@ -28,14 +24,16 @@
 
 ## Schede di approfondimento e ripasso
 
-**Da esplorare · 25 novembre 2026.** Creare una sezione del sito da ampliare nel tempo con schede brevi da consultare quando serve un ripasso. La prima scheda distingue dB, dBm e dBi. Con un esempio Wi-Fi mostra perché −67 dBm indica una potenza inferiore al riferimento di 1 mW, come si esprime in dB il margine rispetto alla soglia e perché può essere negativo. Spiega il dBi come guadagno dell’antenna rispetto a un’antenna ideale che irradia allo stesso modo in tutte le direzioni. Idea separata dalla verifica di fine modulo.
-
-**Approvata e integrata in locale · 1° dicembre 2026.** La home apre la raccolta con la prima scheda. La scheda distingue per colore le unità, mostra le conversioni nei due sensi e include sette esercizi con correzione. Collegamenti e correzione provati dai percorsi definitivi. Resta il salvataggio con MagicAlbi Sync. [Scheda di lavoro](schede-ripasso/LAVORO.md).
+**Da esplorare · 25 novembre 2026.** Aggiungere nel tempo altre schede brevi alla raccolta di ripasso, da consultare quando serve.
 
 ## Uscita automatica dall’Area docente
 
 **Pubblicata · 26 novembre 2026.** La sessione scade dopo 10 minuti di inattività. [Scheda di lavoro](logout-area-docente/LAVORO.md).
 
-## Presentazioni dei moduli 1 e 2
+## Accesso alle verifiche e gestione docente
 
-**Approvato e integrato · 1° dicembre 2026.** Nelle sette lezioni collegate ai formulari degli esercizi numerici, le stesse formule sono spiegate con esempi svolti e «Prova tu». Le slide riprendono le formule degli eserciziari in riquadri ambrati. Resta il salvataggio con MagicAlbi Sync. [Scheda di lavoro](formule-esempi-moduli-1-2/LAVORO.md).
+**Approvato e integrato · 3 dicembre 2026.** Il riquadro «Verifica» apre la pagina personale. Il selettore compare con più sessioni; «Inizia verifica» e «Riprendi verifica» aprono la compilazione in una pagina separata. Collaudati i file definitivi. Servizio Cloudflare pubblicato e verificato anche dopo l’accesso docente. Resta il salvataggio delle pagine su GitHub. [Scheda di lavoro e anteprime](accesso-verifiche/LAVORO.md).
+
+## Sigle nei quiz di allenamento
+
+**Approvata e integrata in locale · 3 dicembre 2026.** Le sigle dei quiz dei moduli 1 e 2 hanno una riga ciascuna, in riquadri con titoli colorati nel bordo. Lo stile comune vale anche per i quiz futuri che seguono lo stesso schema. Resta il salvataggio con MagicAlbi Sync. [Scheda di lavoro](sigle-quiz/LAVORO.md).

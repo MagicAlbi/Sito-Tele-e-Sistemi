@@ -2,6 +2,8 @@
 
 Il [piano](piani/telecomunicazioni-5a/PIANO.md#priorità) indica stato e prossimo passo. Per una bozza da riprendere, apri il suo `LAVORO.md` in `in-corso/`. Per le prossime presentazioni alla classe, segui la struttura dei Moduli 1 e 2 indicata nei [criteri comuni](piani/telecomunicazioni-5a/fasi/12/FASE.md#criteri-comuni).
 
+- **Accesso alle verifiche** Il percorso approvato è nei file definitivi dei Moduli 1 e 2. Chrome ha confermato il passaggio dalla home, il blocco dopo la consegna e la compilazione su una pagina separata. Cloudflare serve la versione 593d92f3, verificata sulle schermate pubbliche e dopo l’accesso in Verifiche e Archivio. L’archivio online risulta vuoto. Resta il salvataggio delle pagine su GitHub da parte del docente. [Scheda di lavoro e verifiche](in-corso/accesso-verifiche/LAVORO.md).
+
 - **Schede di ripasso** La [raccolta](ripasso/index.html) e la [prima scheda su dB, dBm e dBi](ripasso/db-dbm-dbi.html) sono approvate e integrate nella versione locale, con un riquadro in home. Verificati in Chrome i percorsi definitivi e i sette esercizi. Resta il salvataggio con MagicAlbi Sync. [Scheda di lavoro](in-corso/schede-ripasso/LAVORO.md).
 
 - **Completamento dei sottomoduli** Gli 11 checkpoint approvati sono nei file del sito. Il completamento è automatico con tutte le risposte corrette, con percentuale e riepilogo delle risposte. Ricollaudati in Chrome. Resta il salvataggio con MagicAlbi Sync. [Scheda di lavoro](in-corso/completamento-automatico/LAVORO.md).

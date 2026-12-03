@@ -144,9 +144,11 @@ export async function apiDocente(request, env, azione, leggiNome) {
   const dati = await corpo(request);
   if (!dati) return errore('Richiesta non valida.');
   if (azione === 'archivio') {
-    const storico = await righe(db, 'SELECT * FROM verifiche_edizioni WHERE prima_data IS NOT NULL ORDER BY prima_data DESC, creata DESC');
+    const storico = await righe(db, 'SELECT e.*, (SELECT count(*) FROM verifiche_elaborati a ' +
+      "WHERE a.edizione_id = e.id AND json_extract(a.stato, '$.consegnata') IS NOT NULL) consegne " +
+      "FROM verifiche_edizioni e ORDER BY (e.stato = 'aperta') DESC, e.creata DESC");
     return json({ anni: [...new Set([annoCorrente(), ...storico.map(p => p.anno)])].sort().reverse(),
-      classi: [...new Set(storico.map(p => p.classe))], verifiche: storico.map(nomeEdizione) });
+      classi: [...new Set(storico.map(p => p.classe))], verifiche: storico.map(row => ({ ...nomeEdizione(row), consegne: row.consegne })) });
   }
   const edizione = dati.id ? await uno(db, 'SELECT * FROM verifiche_edizioni WHERE id = ?', dati.id) : null;
   if (dati.id && !edizione) return errore('Verifica non trovata.', 404);
@@ -225,8 +227,15 @@ async function identita(db, profilo, leggiNome) {
     WHERE e.classe_id = ?2 AND (a.profilo_id IS NOT NULL OR (e.stato = 'aperta' AND
       EXISTS (SELECT 1 FROM json_each(e.presenze) WHERE key = ?1 AND value = 'presente')))
     ORDER BY e.creata DESC`, profilo.id, profilo.classe_id);
-  return { id: profilo.id, nome: nome.first ?? ('Posto ' + profilo.position), edizioni: edizioni.map(row =>
-    ({ ...nomeEdizione(row), consegnata: Boolean(JSON.parse(row.elaborato ?? '{}').consegnata) })) };
+  return { id: profilo.id, nome: nome.first ?? ('Posto ' + profilo.position), edizioni: edizioni.map(row => {
+      const consegnata = Boolean(JSON.parse(row.elaborato ?? '{}').consegnata);
+      const abilitata = JSON.parse(row.presenze)[profilo.id] === 'presente';
+      let disponibilita = 'nonAccessibile';
+      if (consegnata) disponibilita = 'consegnata';
+      else if (row.stato === 'chiusa' && row.elaborato) disponibilita = 'chiusa';
+      else if (row.stato === 'aperta' && abilitata) disponibilita = row.elaborato ? 'riprendibile' : 'disponibile';
+      return { ...nomeEdizione(row), minuti: row.minuti, consegnata, disponibilita };
+    }) };
 }
 
 async function rispostaAlunno(env, prova) {
@@ -243,7 +252,11 @@ export async function accessoDalSito(request, env, sito) {
   const testo = await request.text();
   const token = testo.length <= 128 ? new URLSearchParams(testo).get('token') : null;
   const profilo = await profiloAttivo(env.DB, token);
-  const headers = { Location: '/prova/', 'Cache-Control': 'private, no-store' };
+  const query = new URL(request.url).searchParams;
+  const destinazione = new URL('/prova/', request.url);
+  if (['wifi', 'wan'].includes(query.get('modulo'))) destinazione.searchParams.set('modulo', query.get('modulo'));
+  if (['light', 'dark'].includes(query.get('tema'))) destinazione.searchParams.set('tema', query.get('tema'));
+  const headers = { Location: destinazione.pathname + destinazione.search, 'Cache-Control': 'private, no-store' };
   headers['Set-Cookie'] = profilo ? cookieAlunno(token, profilo.expires_at) : cookieAlunno('', 0);
   return new Response(null, { status: 303, headers });
 }
@@ -287,8 +300,8 @@ export async function apiAlunno(request, env, azione, leggiNome) {
     return json({});
   }
   if (!['avvia', 'salva', 'consegna'].includes(azione)) return errore('Comando non disponibile.', 404);
-  if (!riga && piano.stato !== 'aperta') return errore('La verifica è chiusa.', 403);
   if (riga && azione === 'avvia' && JSON.parse(riga.stato).consegnata) return rispostaAlunno(env, JSON.parse(riga.stato));
+  if (piano.stato !== 'aperta') return errore('La verifica è chiusa.', 403);
   if (JSON.parse(piano.presenze)[profilo.id] !== 'presente') return errore('Il docente non ti ha ancora autorizzato.', 403);
   if (!riga && azione === 'avvia') {
     const nominativo = await leggiNome({ ...profilo, profile_id: profilo.id });

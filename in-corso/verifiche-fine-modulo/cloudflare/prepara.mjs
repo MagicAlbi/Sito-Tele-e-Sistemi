@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { banca, correzioniAperte } from '../leggi-banca-verifica.mjs';
+import { aggiornaRisorse } from './accesso-alunno.mjs';
 
-const leggi = nome => readFile(new URL(nome, import.meta.url), 'utf8');
+const leggi = async nome => (await readFile(new URL(nome, import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
 const destinazione = new URL('../../../.local/verifica-wifi/cloudflare/', import.meta.url);
 const scrivi = (nome, contenuto) => writeFile(new URL(nome, destinazione), contenuto, 'utf8');
 const risorse = {};
@@ -49,6 +50,7 @@ for (const percorso of [docente, prova]) {
   }
 }
 risorsa(prova + 'verifica-tema.js', js, await leggi('../verifica-tema.js'));
+await aggiornaRisorse(risorse);
 
 let worker = await leggi('../../logout-area-docente/docente.mjs');
 function cambia(prima, dopo) {
@@ -86,6 +88,12 @@ function nomiVerifiche(env) {
 
 export default {`.trimStart());
 cambia("      if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) {", `
+      if (request.method === 'GET' && path === '/prova/stato-accesso') {
+        return Response.json({ paginaPersonale: true }, { headers: {
+          'Access-Control-Allow-Origin': new URL(SITE).origin,
+          'Cache-Control': 'no-store'
+        } });
+      }
       if (path === '/prova/accesso-sito') return await accessoDalSito(request, env, SITE);
       if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) {`.slice(1));
 cambia("      const now = Math.floor(Date.now() / 1000);", `
@@ -103,19 +111,12 @@ cambia("      const nextExpiry = now + sessionLength;", `
       }
       const nextExpiry = now + sessionLength;`.slice(1));
 
-const ingresso = '<p><a class="btn btn-primary" id="verifica-docente" href="https://tele5a-docente.alberto-pignato.workers.dev/prova/">Apri la verifica del docente</a></p>';
-const paginaModulo = (await leggi('../../../modulo1/verifica.html'))
-  .replace('<main class="main-content">', '<main class="main-content">\n    ' + ingresso)
-  .replace('</body>', '<script type="module">\n' + await leggi('accesso-prova.js') + '\n</script>\n</body>');
-if (!paginaModulo.includes(ingresso)) throw new Error('Aggiornare il punto di ingresso nella pagina del Modulo 1.');
-
 await mkdir(destinazione, { recursive: true });
 await Promise.all([
   scrivi('docente.mjs', worker),
   scrivi('verifiche.mjs', await leggi('verifiche.mjs')),
   scrivi('contenuti-verifica.mjs', await leggi('../contenuti-verifica.mjs')),
   scrivi('schema-verifiche.sql', await leggi('schema-verifiche.sql')),
-  scrivi('modulo1-verifica.html', paginaModulo),
   scrivi('banca.mjs', 'export const banca = ' + JSON.stringify(banca) + ';\nexport const correzioniAperte = ' + JSON.stringify(correzioniAperte) + ';\n'),
   scrivi('risorse.mjs', 'export const risorse = ' + JSON.stringify(risorse) + ';\n')
 ]);

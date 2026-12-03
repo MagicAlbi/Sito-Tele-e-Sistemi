@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash, randomBytes } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
@@ -113,6 +113,13 @@ test('Riusa password, codici e sessioni esistenti e conserva prove, recuperi e a
   const fetch = (path, options) => runtime.docente(richiesta(path, options));
   const protetta = '/docente/verifiche/api/';
   const prova = '/prova/api/';
+  const statoAccesso = await fetch('/prova/stato-accesso');
+  assert.equal(statoAccesso.headers.get('Access-Control-Allow-Origin'), sito);
+  assert.deepEqual(await statoAccesso.json(), { paginaPersonale: true });
+  const paginaAlunno = await (await fetch('/prova/?modulo=wan')).text();
+  assert.match(paginaAlunno, /Codice personale/);
+  assert.doesNotMatch(paginaAlunno, /Apri la verifica del docente|Domande chiuse|Trasferimento di un file/);
+  assert.deepEqual(await (await fetch(prova + 'sessione')).json(), {});
 
   assert.match(await (await fetch('/docente/')).text(), /Password personale/);
   assert.equal((await fetch(protetta + 'sessione')).status, 403);
@@ -154,7 +161,7 @@ test('Riusa password, codici e sessioni esistenti e conserva prove, recuperi e a
   assert.equal((await apri(id)).status, 200);
   assert.equal((await apri(id)).status, 200);
   assert.equal((await db.prepare('SELECT count(*) totale FROM verifiche_edizioni').first()).totale, 1);
-  assert.equal((await (await auth('archivio', {})).json()).verifiche.length, 0);
+  assert.equal((await (await auth('archivio', {})).json()).verifiche.length, 1);
 
   const origineStudente = await runtime.studio(new Request('https://studio.example.test/session', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: codici[0] })
@@ -164,16 +171,24 @@ test('Riusa password, codici e sessioni esistenti e conserva prove, recuperi e a
   assert.equal((await fetch('/prova/accesso-sito', { form: { token }, origin: 'https://altro.example.test' })).status, 403);
   const passa = await fetch('/prova/accesso-sito', { form: { token }, origin: sito });
   assert.equal(passa.status, 303);
+  const daModulo = await fetch('/prova/accesso-sito?modulo=wan&tema=dark', { form: { token }, origin: sito });
+  assert.equal(daModulo.headers.get('Location'), '/prova/?modulo=wan&tema=dark');
   const cookieAlunno = fakeCookie(passa.headers.get('Set-Cookie'));
   assert.match(passa.headers.get('Set-Cookie'), /HttpOnly/);
   assert.equal((await (await fetch(prova + 'sessione', { cookie: cookieAlunno })).json()).edizioni[0].id, id);
+  const sessione = async (cookie = cookieAlunno) => (await fetch(prova + 'sessione', { cookie })).json();
+  const statoProva = async (provaId, cookie) => (await sessione(cookie)).edizioni.find(voce => voce.id === provaId)?.disponibilita;
+  assert.equal(await statoProva(id), 'disponibile');
+  assert.equal((await sessione()).edizioni[0].chiuse, undefined);
   const assente = await fetch(prova + 'accesso', { dati: { codice: codici[1] } });
   assert.equal(assente.status, 200);
   const cookieAssente = fakeCookie(assente.headers.get('Set-Cookie'));
+  assert.equal(await statoProva(id, cookieAssente), undefined);
   assert.equal((await fetch(prova + 'avvia', { cookie: cookieAssente, dati: { id } })).status, 403);
   const alunno = (azione, dati) => fetch(prova + azione, { cookie: cookieAlunno, dati });
   const foglio = await (await alunno('avvia', { id })).json();
   assert.equal(foglio.chiuse.length, 20);
+  assert.equal(await statoProva(id), 'riprendibile');
   assert.equal(foglio.residuo, 35 * 60000);
   assert.equal(foglio.anagrafica.nome, 'Livia');
   assert.ok(foglio.chiuse.every(item => !Object.hasOwn(item, 'soluzione')));
@@ -193,13 +208,20 @@ test('Riusa password, codici e sessioni esistenti e conserva prove, recuperi e a
   const receipt = await (await alunno('avvia', { id })).json();
   assert.ok(receipt.consegnata);
   assert.equal(receipt.chiuse, undefined);
+  assert.equal(await statoProva(id), 'consegnata');
+  assert.equal(await statoProva(altra), 'disponibile');
+  assert.equal((await (await auth('archivio', {})).json()).verifiche.find(voce => voce.id === id).consegne, 1);
+  assert.equal((await alunno('avvia', { id: altra })).status, 200);
+  assert.equal((await auth('configura', { id: altra, azione: 'chiudi' })).status, 200);
+  assert.equal(await statoProva(altra), 'chiusa');
+  assert.equal((await alunno('avvia', { id: altra })).status, 403);
   const consultata = await (await auth('classe', { id })).json();
   assert.equal(consultata.edizione.data, foglio.anagrafica.data);
   assert.equal(consultata.alunni[1].stato, 'Assente');
   assert.equal(consultata.consegne[0].origine, 'recupero');
   assert.equal(consultata.consegne[0].risposte.aperte[foglio.aperte[0].id], 'Risposta fittizia da recuperare');
   assert.equal(await (await alunno('salva', { id, residuo: 1000, revisione: receipt.revisione, risposte: foglio.risposte })).status, 409);
-  assert.equal((await (await auth('archivio', {})).json()).verifiche.length, 1);
+  assert.equal((await (await auth('archivio', {})).json()).verifiche.length, 2);
   assert.equal((await auth('configura', { id, azione: 'chiudi' })).status, 200);
   presenze[elenco[1].profile_id] = 'presente';
   assert.equal((await auth('configura', { id, presenze, azione: 'apri' })).status, 200);
@@ -207,14 +229,19 @@ test('Riusa password, codici e sessioni esistenti e conserva prove, recuperi e a
   assert.equal(recupero.chiuse.length, 20);
   assert.ok((await (await fetch(prova + 'consegna', { cookie: cookieAssente,
     dati: { id, residuo: 0, revisione: 0, risposte: recupero.risposte } })).json()).consegnata);
+  assert.equal(await statoProva(id, cookieAssente), 'consegnata');
   await db.prepare('UPDATE profiles SET code_version = code_version + 1 WHERE id = ?').bind(elenco[0].profile_id).run();
   assert.equal((await alunno('avvia', { id })).status, 401);
   assert.equal((await db.prepare('SELECT count(*) totale FROM profiles').first()).totale, 3);
 
-  if (process.env.VERIFICA_BROWSER === '1') await provaInterfaccia(runtime, cookie, t);
+  if (process.env.VERIFICA_BROWSER === '1') {
+  const browserId = crypto.randomUUID();
+  await auth('configura', { ...scelta, presenze: { [elenco[2].profile_id]: 'presente' }, azione: 'crea', minuti: 35, operazione: browserId });
+  await provaInterfaccia(runtime, cookie, t, codici[2]);
+}
 });
 
-async function provaInterfaccia(runtime, cookie, t) {
+async function provaInterfaccia(runtime, cookie, t, codice) {
   const require = createRequire(import.meta.url);
   const { chromium } = require(join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
   const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
@@ -238,7 +265,7 @@ async function provaInterfaccia(runtime, cookie, t) {
   await pagina.goto(origine + '/docente/');
   await pagina.locator('.docente-verifiche').click({ timeout: 6000 });
   await pagina.getByRole('button', { name: 'Archivio', exact: true }).click();
-  await pagina.getByRole('button', { name: /5X.*Prima somministrazione/ }).click();
+  await pagina.getByRole('button', { name: /Wi-Fi.*5X.*2 consegne/ }).click();
   await pagina.getByText(/Consegne ricevute: 2/, { exact: false }).waitFor({ timeout: 6000 });
   await pagina.getByLabel('Consegna').selectOption({ label: 'Bruni Livia · Recuperata da file' });
   await pagina.getByText('Risposta fittizia da recuperare', { exact: true }).waitFor();
@@ -249,5 +276,92 @@ async function provaInterfaccia(runtime, cookie, t) {
   await pagina.pdf({ path: fileURLToPath(new URL('stampa-prova.pdf', pacchetto)), preferCSSPageSize: true });
   await pagina.getByRole('button', { name: 'Esci', exact: true }).click();
   await pagina.getByLabel('Password personale').waitFor({ timeout: 6000 });
+  await pagina.goto(origine + '/prova/?modulo=wan&tema=dark');
+  await mkdir(new URL('../../../.local/accesso-verifiche/', import.meta.url), { recursive: true });
+  await pagina.setViewportSize({ width: 390, height: 844 });
+  await pagina.getByLabel('Codice personale').waitFor({ timeout: 6000 });
+  await pagina.screenshot({ path: fileURLToPath(new URL('../../../.local/accesso-verifiche/01-accesso.png', import.meta.url)), fullPage: true });
+  await pagina.getByLabel('Codice personale').fill(codice);
+  await pagina.getByRole('button', { name: 'Accedi', exact: true }).click();
+  await pagina.getByRole('heading', { name: 'La verifica non è ancora accessibile.' }).waitFor({ timeout: 6000 });
+  assert.equal(await pagina.locator('html').getAttribute('data-theme'), 'dark');
+  assert.equal(await pagina.locator('#compilazione').innerText(), '');
+  assert.equal(await pagina.getByRole('button', { name: 'Inizia verifica' }).count(), 0);
+  await pagina.goto(origine + '/prova/?modulo=wifi&tema=light');
+  await pagina.getByRole('button', { name: 'Inizia verifica' }).waitFor({ timeout: 6000 });
+  assert.equal(await pagina.locator('html').getAttribute('data-theme'), 'light');
+  assert.equal(await pagina.locator('#compilazione').innerText(), '');
+  await pagina.screenshot({ path: fileURLToPath(new URL('../../../.local/accesso-verifiche/02-inizia.png', import.meta.url)), fullPage: true });
+  await pagina.getByRole('button', { name: 'Inizia verifica' }).press('Enter');
+  await pagina.getByRole('heading', { name: 'Domande chiuse' }).waitFor({ timeout: 6000 });
+  const urlCompilazione = new URL(pagina.url());
+  assert.ok(urlCompilazione.searchParams.get('compila'));
+  await pagina.getByRole('link', { name: 'Torna al riepilogo' }).waitFor({ timeout: 6000 });
+  await pagina.locator('#compilazione textarea').first().fill('Risposta di prova');
+  await pagina.waitForFunction(() => document.querySelector('#salvataggio').textContent === 'Salvato');
+  await pagina.reload();
+  await pagina.getByRole('button', { name: 'Riprendi verifica' }).waitFor({ timeout: 6000 });
+  assert.equal(await pagina.locator('#compilazione').innerText(), '');
+  await pagina.screenshot({ path: fileURLToPath(new URL('../../../.local/accesso-verifiche/03-riprendi.png', import.meta.url)), fullPage: true });
+  await pagina.getByRole('button', { name: 'Riprendi verifica' }).click();
+  await pagina.getByRole('heading', { name: 'Domande chiuse' }).waitFor({ timeout: 6000 });
+  assert.equal(new URL(pagina.url()).searchParams.get('compila'), urlCompilazione.searchParams.get('compila'));
+  assert.equal(await pagina.locator('#compilazione textarea').first().inputValue(), 'Risposta di prova');
+  pagina.once('dialog', dialog => dialog.accept());
+  await pagina.getByRole('button', { name: 'Consegna verifica' }).click();
+  await pagina.waitForFunction(() => document.querySelector('#salvataggio').textContent === 'Consegnata');
+  await pagina.reload();
+  await pagina.getByRole('heading', { name: 'La verifica è già stata consegnata.' }).waitFor({ timeout: 6000 });
+  await pagina.screenshot({ path: fileURLToPath(new URL('../../../.local/accesso-verifiche/04-consegnata.png', import.meta.url)), fullPage: true });
+  await pagina.goto(urlCompilazione.href);
+  await pagina.getByRole('heading', { name: 'La verifica è già stata consegnata.' }).waitFor({ timeout: 6000 });
+  assert.equal(new URL(pagina.url()).searchParams.has('compila'), false);
+  assert.equal(await pagina.locator('#compilazione').innerText(), '');
+  const modulePage = '/Sito-Tele-e-Sistemi/modulo1/verifica.html';
+  const index = await leggi(new URL('../../../modulo1/index.html', import.meta.url));
+  assert.match(index, /href="verifica\.html"[\s\S]*?<h3>Verifica Wi-Fi<\/h3>/);
+  const fromHome = await runtime.studio(new Request('https://studio.example.test/session', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: codice })
+  }));
+  const homeSession = await fromHome.json();
+  assert.match(homeSession.token, /^[a-f0-9]{64}$/);
+  await context.route(sito + modulePage, async route => route.fulfill({ contentType: 'text/html',
+    body: await leggi(new URL('../../../modulo1/verifica.html', import.meta.url)) }));
+  await context.route(sito + '/Sito-Tele-e-Sistemi/assets/js/accesso-verifica.js', async route => route.fulfill({
+    contentType: 'text/javascript', body: await leggi(new URL('../../../assets/js/accesso-verifica.js', import.meta.url))
+  }));
+  await context.route(sito + '/Sito-Tele-e-Sistemi/assets/js/studio.js', route => route.fulfill({
+    contentType: 'text/javascript', body: 'export const StudySync = { session: () => (' + JSON.stringify(homeSession) + ') };'
+  }));
+  const origineProva = 'https://tele5a-docente.alberto-pignato.workers.dev';
+  let accessoPost = false; let redirect = null;
+  await context.route(origineProva + '/**', async route => {
+    const req = route.request();
+    if (new URL(req.url()).pathname === '/prova/accesso-sito') accessoPost = req.method() === 'POST';
+    const risposta = await runtime.docente(new Request(req.url(), {
+      method: req.method(), headers: await req.allHeaders(), body: req.postData() ?? undefined
+    }));
+    if (new URL(req.url()).pathname === '/prova/accesso-sito') {
+      redirect = risposta.headers.get('Location');
+      const cookieVerifica = risposta.headers.get('Set-Cookie');
+      return route.fulfill({ status: 200, headers: cookieVerifica ? { 'Set-Cookie': cookieVerifica } : {}, body: '' });
+    }
+    return route.fulfill({ status: risposta.status, headers: Object.fromEntries(risposta.headers),
+      body: Buffer.from(await risposta.arrayBuffer()) });
+  });
+  const trasferimento = pagina.waitForResponse(r => r.url().startsWith(origineProva + '/prova/accesso-sito?'), { timeout: 6000 });
+  await pagina.goto(sito + modulePage);
+  await trasferimento;
+  await pagina.waitForURL(origineProva + '/prova/accesso-sito?modulo=wifi', { waitUntil: 'load' });
+  assert.equal(redirect, '/prova/?modulo=wifi');
+  await pagina.goto(origineProva + redirect);
+  await pagina.getByRole('heading', { name: 'La verifica è già stata consegnata.' }).waitFor({ timeout: 6000 });
+  assert.equal(accessoPost, true);
+  assert.equal(new URL(pagina.url()).searchParams.get('modulo'), 'wifi');
+
+  await context.route(origineProva + '/prova/stato-accesso', route => route.fulfill({ status: 404, body: '' }));
+  await pagina.goto(sito + modulePage);
+  await pagina.getByText('La verifica non è accessibile al momento. Riprova tra poco.').waitFor({ timeout: 6000 });
+  assert.equal(pagina.url(), sito + modulePage);
   assert.deepEqual(errori, []);
 }

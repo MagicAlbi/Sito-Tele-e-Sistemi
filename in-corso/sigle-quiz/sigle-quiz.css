@@ -1,0 +1,102 @@
+/* Glossario dei quiz di allenamento */
+.training-terms {
+  --terms-blue: #7dd3fc;
+  --terms-green: #6ee7c3;
+  --terms-violet: #c4b5fd;
+  --terms-amber: #fcd38a;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+}
+
+[data-theme="light"] .training-terms {
+  --terms-blue: #075985;
+  --terms-green: #006455;
+  --terms-violet: #6333a7;
+  --terms-amber: #854700;
+}
+
+.training-terms summary {
+  padding: .8rem 1rem;
+  border-radius: var(--r-md);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.training-terms summary:hover { background: var(--surface-2); }
+
+.training-terms summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.training-terms-groups {
+  display: grid;
+  gap: 1.45rem;
+  padding: 1.25rem 1rem 1.25rem;
+}
+
+/* Bordo superiore e sfondo riprendono i riquadri del formulario. */
+.training-terms-group {
+  --terms-color: var(--terms-blue);
+  --terms-tint: color-mix(in srgb, var(--terms-color) 6%, var(--surface));
+  min-width: 0;
+  border: 1px solid var(--border-2);
+  border-top: 2px solid transparent;
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(145deg, var(--terms-tint), var(--surface) 68%) padding-box,
+    linear-gradient(100deg, color-mix(in srgb, var(--terms-color) 42%, var(--border-2)), var(--border-2) 85%) border-box;
+}
+
+.training-terms-group[data-color="green"] { --terms-color: var(--terms-green); }
+.training-terms-group[data-color="violet"] { --terms-color: var(--terms-violet); }
+.training-terms-group[data-color="amber"] { --terms-color: var(--terms-amber); }
+
+.training-terms-group h2 {
+  width: fit-content;
+  max-width: calc(100% - 1rem);
+  margin: 0 .5rem;
+  padding: .08rem .35rem;
+  transform: translateY(calc(-50% - 1px));
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: color-mix(in srgb, var(--terms-color) 60%, var(--text-muted));
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.training-terms-group ul {
+  display: grid;
+  gap: .28rem;
+  margin: 0;
+  padding: .65rem .85rem .75rem;
+  list-style: none;
+}
+
+.training-terms-group li {
+  display: grid;
+  grid-template-columns: minmax(0, 3.75rem) minmax(0, 1fr);
+  column-gap: .65rem;
+  align-items: baseline;
+  font-size: .95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.training-terms-label {
+  justify-self: start;
+  max-width: 100%;
+  width: 3.6rem;
+  padding: .04em .2em;
+  text-align: center;
+  border-radius: 1em;
+  background: color-mix(in srgb, var(--terms-color) 14%, var(--surface));
+  color: var(--terms-color);
+  font-size: .79rem;
+  font-weight: 700;
+}
