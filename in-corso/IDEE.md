@@ -18,7 +18,21 @@
 
 **Da rivedere con calma · Modulo 2.** Il docente vuole rivedere le tracce della sezione [Esercizi](../modulo2/esercizi.html), che comprende 66 esercizi in 9 categorie.
 
+**Proposta da discutere.** Ridurre l’eserciziario a tre tipi in preparazione alla maturità: collegamento in fibra, messaggi dei sensori e piano di indirizzamento IP. Integrare nei tre casi la verifica della capacità utile, il conteggio dei bit di servizio e i confini delle sottoreti. Togliere dall’eserciziario le serie autonome su seriale 8N1, E1 e condivisione PON. Il riferimento è la [mappa delle tracce 2025](preparazione-esame-2025/MAPPA.md), con riscontro sul piano IP dell’ordinaria 2026.
+
+**Proposta da discutere · Percorso del Modulo 2.** Aprire la 2.1 con un esempio di comunicazione tra due sedi e riprenderlo fino al laboratorio. Spostare la console seriale 8N1 e i dettagli delle interfacce in un approfondimento facoltativo. Nella 2.2 dare priorità al percorso dei pacchetti e al collo di bottiglia. Nella 2.3 tenere un confronto essenziale rame/fibra e il dimensionamento in fibra. Nella 2.4 partire dal messaggio di un sensore e introdurre i campi di servizio quando servono. Nella 2.5 introdurre il compito del router e far progettare gli indirizzi in laboratorio. Dopo l’approvazione riallineare presentazioni, esercizi, quiz e verifica al percorso essenziale.
+
+**Criterio per rivedere la proposta.** Partire dal macroargomento 2 della programmazione annuale di Telecomunicazioni 5A: DTE/DCE, accessi commutati e dedicati, xDSL e FTTx, protocolli di linea. Conservare tutte queste voci. Per le applicazioni, usare il livello di richiesta effettivo delle prove d’esame: leggere una trama, valutarne l’occupazione del canale, progettare un messaggio e un piano IP, dimensionare la fibra e motivare il percorso dei dati. Coordinare fibra e indirizzamento con Sistemi e Reti. La programmazione colloca seriale sincrona e asincrona nel macroargomento 3, senza prescrivere il formato 8N1. La semplificazione del Modulo 2 resta da approvare.
+
+**Scaletta e testo della 2.1 approvati dal docente.** Cinque lezioni collegate dallo stesso caso, fibra come ripasso applicato e un laboratorio finale. Alla ripresa si prepara l’anteprima della 2.1. Resta in revisione la proposta di usare il riquadro AIS nella 2.4. [Scaletta e bozze del Modulo 2](modulo2-scaletta/LAVORO.md).
+
+## Modulazioni radio di quarta
+
+**Da svolgere da zero in un blocco dedicato, con collocazione da decidere.** Il docente conferma che l’argomento non è stato svolto l’anno scorso. Ha escluso la collocazione fra i Moduli 2 e 3 prevista dal calendario precedente. La nuova collocazione va studiata insieme prima di aggiornare il calendario. La programmazione di quarta prevede AM, DSB-SC, SSB, FM, confronto AM/FM e modulatori e demodulatori di ampiezza e frequenza. Partire da portante e segnale da trasmettere, usare forme d’onda e schemi a blocchi e prevedere una prova breve. Nel Modulo 3, eventuali cenni ad AM/FM e GMSK si spiegano senza dare per svolto il blocco. [Calendario da rivedere](../piani/telecomunicazioni-5a/fasi/01/FASE.md#recupero-amfm--8-ore).
+
 ## Riassunto personale da note ed evidenziazioni
+
+**Calendario didattico da rivedere.** A dicembre si chiude il Modulo 1. La [proposta di calendario da gennaio a marzo](calendario-5a-gennaio-marzo/LAVORO.md) conserva i Moduli 2–5 in aula e propone per le modulazioni radio due incontri autonomi di laboratorio, da concordare.
 
 **Da discutere · 24 novembre 2026.** Valutare come aiutare ogni studente a ricavare un riassunto per ripassare, partendo dalle note che ha scritto e dai passaggi che ha evidenziato nelle lezioni.
 
