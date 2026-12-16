@@ -51,3 +51,11 @@
 ## Sigle nei quiz di allenamento
 
 **Approvata e integrata in locale · 3 dicembre 2026.** Le sigle dei quiz dei moduli 1 e 2 hanno una riga ciascuna, in riquadri con titoli colorati nel bordo. Lo stile comune vale anche per i quiz futuri che seguono lo stesso schema. Resta il salvataggio con MagicAlbi Sync. [Scheda di lavoro](sigle-quiz/LAVORO.md).
+
+## Confronto del beamforming 3D
+
+**Approvata e integrata in locale · 16 dicembre 2026.** Usare una scala comune per il fascio e il riferimento e aprire il simulatore da poco sopra il piano. [Scheda di lavoro e anteprime](beamforming-3d/LAVORO.md).
+
+## Formula unica per il bilancio di collegamento
+
+**Approvata e integrata in locale · 16 dicembre 2026.** Usare la formula completa con le perdite dei cavi nel ripasso, nella lezione e in presentazione. Spiegare il caso delle antenne integrate. [Scheda di lavoro e bozze](modulo1-formula-bilancio/LAVORO.md).

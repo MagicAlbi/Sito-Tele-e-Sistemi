@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come arriva una misura da una sede all’altra? | Telecomunicazioni 5A</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/modulo2.css">
+  <link rel="stylesheet" href="../../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="../../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../../assets/css/formule-lezioni.css">
+  <style>
+    .wan-lesson-section { scroll-margin-top: calc(var(--header-h) + 1rem); }
+    #modelli .viaggio-compiti { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #modelli .viaggio-compiti > div { padding: .8rem 1rem; border: 1px solid var(--wan-line); border-radius: var(--r-md); background: var(--wan-panel); }
+    #modelli .viaggio-compiti > div:nth-child(even) dt { color: var(--wan-contrast); }
+    #confronto .confronto-panel {
+      padding: clamp(.85rem, 3vw, 1.65rem);
+      border: 1px solid var(--wan-line);
+      border-radius: var(--r-lg);
+      background: color-mix(in srgb, var(--wan-accent) 6%, var(--surface));
+    }
+    .confronto-figura, .diagnosi-indizi, .palestra-casi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+      margin: .85rem 0 1.25rem;
+    }
+    .confronto-modello, .diagnosi-indizi > div, .palestra-caso {
+      --pannello-accento: var(--wan-accent);
+      padding: .85rem 1rem;
+      border: 1px solid color-mix(in srgb, var(--pannello-accento) 35%, var(--border));
+      border-radius: var(--r-md);
+      background: color-mix(in srgb, var(--pannello-accento) 9%, var(--surface));
+    }
+    .confronto-modello:nth-child(2), .diagnosi-indizi > div:nth-child(2), .palestra-caso:nth-child(2) { --pannello-accento: var(--wan-contrast); }
+    .confronto-modello strong, .diagnosi-indizi dt, .palestra-caso h3 { color: var(--pannello-accento); }
+    .confronto-modello strong { display: block; font-size: 1.15rem; }
+    .confronto-modello span { color: var(--text-muted); }
+    .confronto-modello svg { display: block; width: min(100%, 10rem); height: 2rem; margin-top: .5rem; color: var(--pannello-accento); }
+    #confronto .osi-table th:nth-child(1) { color: var(--wan-accent); }
+    #confronto .osi-table th:nth-child(2) { color: var(--wan-contrast); }
+    #confronto .osi-table tbody td:first-child { background: color-mix(in srgb, var(--wan-accent) 7%, var(--surface)); }
+    #confronto .osi-table tbody th { background: color-mix(in srgb, var(--wan-contrast) 8%, var(--surface)); }
+    #diagnosi-misura .wan-choices { grid-template-columns: minmax(0, 1fr); }
+    #diagnosi-misura .wan-choices label { justify-content: flex-start; }
+    #diagnosi-misura [data-caso-titolo] { margin-top: 1rem; }
+    .diagnosi-indizi dt { margin-bottom: .35rem; font-weight: 750; }
+    .diagnosi-indizi dd { margin: 0; }
+    #diagnosi-misura fieldset { border-top: 1px solid var(--wan-line); padding-top: .65rem; }
+    #diagnosi-misura legend { padding-right: .55rem; }
+    #diagnosi-misura [data-caso-procedura] { border-color: var(--wan-contrast); }
+    #diagnosi-misura [data-caso-procedura] h4 { color: var(--wan-contrast); }
+    #diagnosi-misura [data-caso-procedura] li + li { margin-top: .5rem; }
+    .palestra-caso h3 { font-size: 1.12rem; margin: .35rem 0 .45rem; }
+    .palestra-caso p { margin: 0; }
+    .palestra-caso strong, .palestra-caso .palestra-momento { color: var(--pannello-accento); }
+    .palestra-caso .palestra-momento { font-size: .85rem; font-weight: 750; }
+    .palestra-consegna { border-color: var(--wan-line); }
+    .palestra-consegna h3 { color: var(--wan-accent); margin-bottom: .45rem; }
+    #viaggio-misura figure, #prova-finale .palestra-schema { margin-inline: auto; }
+    #viaggio-misura figure { max-width: 36rem; }
+    #viaggio-misura figure svg { max-height: 13.5rem; }
+    #ruoli-linea .osi-table { font-size: .96rem; }
+    #ruoli-linea .osi-table th { font-size: .77rem; }
+    #prova-finale .palestra-schema { max-width: 32rem; }
+    #prova-finale .palestra-schema svg { max-height: 12rem; }
+    #ruoli-linea .box-curiosity { margin-top: 2rem; }
+    .palestra-soluzione { margin-top: 1.25rem; }
+    .palestra-soluzione > summary { cursor: pointer; color: var(--wan-contrast); }
+    .palestra-soluzione[open] > summary { margin-bottom: .85rem; }
+    .palestra-soluzione dl { margin: 0; }
+    .palestra-soluzione dl > div + div { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--wan-line); }
+    .palestra-soluzione dt { color: var(--wan-contrast); font-weight: 750; }
+    .palestra-soluzione dd { margin: .25rem 0 0; }
+    #riepilogo { margin-block: 0; padding-block: .8rem; }
+    #riepilogo .lim-stage { min-height: 0; padding: 1.2rem 1.35rem; gap: .9rem; }
+    #riepilogo h2 { border: 0; padding: 0; font-size: 1.6rem; }
+    #riepilogo .lim-summary { --lim-blue: var(--m1); margin: 0; gap: .65rem; }
+    #riepilogo .lim-summary li { padding: .75rem .9rem; font-size: 1.075rem; line-height: 1.4; }
+    #riepilogo .lim-summary strong { margin-bottom: .25rem; font-size: 1.15rem; }
+    @media (max-width: 650px) {
+      #modelli .viaggio-compiti { grid-template-columns: minmax(0, 1fr); }
+      .diagnosi-indizi, .palestra-casi { grid-template-columns: minmax(0, 1fr); }
+      .confronto-modello { padding: .7rem; }
+    }
+  </style>
+</head>
+<body class="module-two" data-lesson-id="m2-1">
+<div class="app-layout">
+  <header class="site-header">
+    <a href="../../index.html" class="logo-link">
+      <span class="logo-icon" aria-hidden="true"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#10213a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="1.8"/><path d="M8.5 6.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13m13-13a9 9 0 0 1 0 13M11.3 12l-3.2 8h7.8l-3.2-8"/></svg></span>
+      <span class="logo-text"><span class="logo-title text-gradient">Telecomunicazioni</span><span class="logo-sub">IIS J.C. Maxwell</span></span>
+    </a>
+    <nav class="header-breadcrumb" aria-label="Percorso">
+      <a href="../../index.html">Home</a><span aria-hidden="true">›</span>
+      <a href="../../modulo2/index.html">Modulo 2</a><span aria-hidden="true">›</span>
+      <span class="current" aria-current="page">Lezione 2.1</span>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn btn-present" data-present>Presenta <span class="wan-present-lim">sulla LIM</span></button>
+      <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle aria-label="Cambia tema"></button>
+      <button type="button" class="btn btn-icon btn-ghost btn-hamburger" aria-label="Percorso del modulo" aria-controls="wan-sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="sidebar" id="wan-sidebar" aria-label="Percorso del Modulo 2">
+    <div class="sidebar-module-badge">
+      <span class="module-dot" aria-hidden="true"></span>
+      <a class="module-label" href="../../modulo2/index.html">Modulo 2 · Reti WAN</a>
+    </div>
+    <span class="sidebar-section-title">Percorso guidato</span>
+    <ul class="sidebar-nav">
+      <li data-lesson="m2-1" class="active">
+        <a href="anteprima-2-1.html" aria-current="page"><span class="lesson-num">2.1</span><span class="lesson-title">Come arriva una misura da una sede all’altra?</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-2">
+        <a href="../../modulo2/lezione-2-2.html"><span class="lesson-num">2.2</span><span class="lesson-title">Accesso remoto e interconnessione WAN</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-3">
+        <a href="../../modulo2/lezione-2-3.html"><span class="lesson-num">2.3</span><span class="lesson-title">Accesso in rame e in fibra</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-4">
+        <a href="../../modulo2/lezione-2-4.html"><span class="lesson-num">2.4</span><span class="lesson-title">Protocolli di linea</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-5">
+        <a href="../../modulo2/lezione-2-5.html"><span class="lesson-num">2.5</span><span class="lesson-title">Primo routing</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+    <span class="sidebar-section-title">Pratica e verifiche</span>
+    <ul class="sidebar-nav">
+      <li>
+        <a href="../../modulo2/lab-routing.html"><span class="lesson-num" aria-hidden="true">🔬</span><span class="lesson-title">Laboratorio di routing</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/allenamento.html"><span class="lesson-num" aria-hidden="true">🎯</span><span class="lesson-title">Test di allenamento</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/esercizi.html"><span class="lesson-num" aria-hidden="true">🧮</span><span class="lesson-title">Esercizi numerici</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/verifica.html"><span class="lesson-num" aria-hidden="true">📋</span><span class="lesson-title">Verifica reti WAN</span></a>
+      </li>
+    </ul>
+    <div class="sidebar-progress" data-module-progress="m2" data-total="5">
+      <div class="progress-label"><span>Lezioni completate</span><span><span data-progress-done>0</span>/5</span></div>
+      <div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+  </nav>
+  <main class="main-content wan-study wan-lesson">
+    <div class="content-wrap">
+      <header class="lesson-intro-hero">
+        <div>
+          <div class="lesson-intro-meta"><p class="lesson-intro-topic">Lezione 2.1 · Reti WAN</p></div>
+          <h1 class="lesson-title-h1">Come arriva una misura da una sede all’altra?</h1>
+          <p class="lesson-subtitle">Il sensore del magazzino misura <strong>18&nbsp;°C</strong>. Come fa il computer della sede centrale a leggere quel valore?</p>
+        </div>
+        <img src="../../assets/img/indice-nodi-wan.svg" alt="" width="200" height="252">
+      </header>
+      <div class="lesson-prereq lesson-intro-prereq">
+        <span class="lesson-prereq-icon" aria-hidden="true">🧠</span>
+        <div><strong>Cosa diamo già per scontato.</strong> Una rete locale collega i dispositivi di una sede. Il router inoltra i dati verso altre reti.</div>
+      </div>
+      <section class="lesson-summary" aria-labelledby="obiettivo">
+        <h2 id="obiettivo">In questa lezione</h2>
+        <ul>
+          <li><span aria-hidden="true">🔌</span><p><strong>Dal sensore alla sede.</strong> Segui una misura e una richiesta sullo stesso collegamento.</p></li>
+          <li><span aria-hidden="true">🧭</span><p><strong>Una rete, diversi compiti.</strong> Riconosci DTE e DCE e confronta ISO/OSI e TCP/IP.</p></li>
+          <li><span aria-hidden="true">🎯</span><p><strong>Trova il problema.</strong> Leggi gli indizi e decidi da dove cominciare la diagnosi.</p></li>
+        </ul>
+      </section>
+      <hr>
+
+      <section class="slide wan-lesson-section" id="ruoli" data-num="01">
+        <header><h2>Una misura, due reti locali</h2></header>
+        <div class="wan-copy">
+          <p>Il sensore misura <strong>18&nbsp;°C</strong>. Nel magazzino può consegnare il dato ai dispositivi della sua <strong>LAN</strong>, la rete locale. Il computer della sede centrale è su un’altra LAN. Per raggiungerlo serve una <strong>WAN</strong>, una rete che collega sedi lontane.</p>
+          <p>Il <strong>router</strong> decide dove inoltrare i dati. Nel nostro collegamento li passa a un <strong>modem</strong>, che li adatta al segnale della linea. All’altra estremità, il modem ricava i dati dal segnale e il router li inoltra al computer dell’ufficio.</p>
+        </div>
+        <div class="wan-demo" id="viaggio-misura">
+          <h3 id="titolo-viaggio">Sul percorso dei 18&nbsp;°C</h3>
+          <p>Prima di partire, prevedi quale apparato incontrerai dopo il router. Poi controlla il percorso una tappa alla volta.</p>
+          <figure class="wan-visual">
+          <svg class="wan-drawing" viewBox="0 0 450 195" role="img" aria-label="Magazzino: sensore, router DTE, modem DCE. La linea collega i due modem. Sede centrale: modem DCE, router DTE, computer.">
+            <text class="ink" x="10" y="21" font-size="17">Magazzino</text>
+            <text class="ink" x="10" y="131" font-size="17">Sede centrale</text>
+            <g data-verso="andata" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke="var(--wan-accent)" d="M132 56H151m-5-4 5 4-5 4m131-4h19m-5-4 5 4-5 4M297 165h-20m5-4-5 4 5 4m-130-4h-20m5-4-5 4 5 4"/>
+              <path stroke="var(--wan-contrast)" d="M360 82v56m-4-6 4 6 4-6"/>
+            </g>
+            <g data-verso="ritorno" hidden fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke="var(--wan-accent)" d="M151 56h-19m5-4-5 4 5 4m159-4h-19m5-4-5 4 5 4M132 165h20m-5-4 5 4-5 4m125-4h20m-5-4 5 4-5 4"/>
+              <path stroke="var(--wan-contrast)" d="M360 138V82m-4 6 4-6 4 6"/>
+            </g>
+            <text class="teal" x="349" y="115" text-anchor="end" font-size="15">Linea tra le sedi</text>
+            <g><rect class="segment" x="10" y="32" width="119" height="47" rx="8"/><text class="ink" x="69.5" y="51" text-anchor="middle" font-size="18">Sensore</text><text class="teal" x="69.5" y="69" text-anchor="middle" font-size="15">18&nbsp;°C</text></g>
+            <g><rect class="segment" x="155" y="32" width="119" height="47" rx="8"/><text class="ink" x="214.5" y="51" text-anchor="middle" font-size="18">Router</text><text class="teal" x="214.5" y="69" text-anchor="middle" font-size="15">DTE</text></g>
+            <g><rect class="segment" x="300" y="32" width="119" height="47" rx="8"/><text class="ink" x="359.5" y="51" text-anchor="middle" font-size="18">Modem</text><text class="teal" x="359.5" y="69" text-anchor="middle" font-size="15">DCE</text></g>
+            <g><rect class="segment" x="300" y="142" width="119" height="47" rx="8"/><text class="ink" x="359.5" y="161" text-anchor="middle" font-size="18">Modem</text><text class="teal" x="359.5" y="179" text-anchor="middle" font-size="15">DCE</text></g>
+            <g><rect class="segment" x="155" y="142" width="119" height="47" rx="8"/><text class="ink" x="214.5" y="161" text-anchor="middle" font-size="18">Router</text><text class="teal" x="214.5" y="179" text-anchor="middle" font-size="15">DTE</text></g>
+            <g><rect class="segment" x="10" y="142" width="119" height="47" rx="8"/><text class="ink" x="69.5" y="161" text-anchor="middle" font-size="18">Computer</text><text class="teal" x="69.5" y="179" text-anchor="middle" font-size="15">18&nbsp;°C</text></g>
+            <g data-indicatore hidden aria-hidden="true"><rect width="126" height="54" rx="10" fill="none" stroke="var(--wan-contrast)" stroke-width="2.5"/><circle cx="126" cy="0" r="4" fill="var(--wan-contrast)"/></g>
+          </svg>
+            <figcaption data-percorso-didascalia>Dal sensore del magazzino al computer della sede centrale.</figcaption>
+          </figure>
+          <div class="wan-demo-actions" role="group" aria-labelledby="titolo-viaggio">
+            <button type="button" class="btn btn-primary" data-direzione="andata" aria-pressed="true">Invia la misura</button>
+            <button type="button" class="btn btn-ghost" data-direzione="ritorno" aria-pressed="false">Chiedi una nuova misura</button>
+          </div>
+          <p class="wan-feedback" role="status" data-percorso-stato>Tappa 1 di 6. Il sensore registra la temperatura.</p>
+          <div class="wan-demo-actions">
+            <button type="button" class="btn btn-ghost" data-percorso-indietro disabled>Indietro</button>
+            <button type="button" class="btn btn-primary" data-percorso-avanti>Prossima tappa</button>
+          </div>
+        </div>
+      </section>
+      <hr>
+
+      <section class="slide wan-lesson-section" id="ruoli-linea" data-num="02">
+        <header><h2 id="titolo-ruoli">Perché servono router e modem?</h2></header>
+        <p class="wan-copy">Sulla tratta tra le sedi ci sono due decisioni diverse. Il router sceglie <strong>dove mandare i dati</strong>. Il modem si occupa di <strong>come farli passare sulla linea</strong>. DTE e DCE indicano questi due ruoli sul collegamento router–modem del nostro esempio.</p>
+        <table class="osi-table" aria-labelledby="titolo-ruoli">
+          <thead><tr><th scope="col">Ruolo</th><th scope="col">Apparato nell’esempio</th><th scope="col">Compito</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DTE</th><td><strong>Router</strong><br>Apparato terminale dei dati</td><td>Consegna i dati al modem oppure li riceve da lui.</td></tr>
+            <tr><th scope="row">DCE</th><td><strong>Modem</strong><br>Apparato di terminazione del circuito dati</td><td>Adatta i dati al segnale della linea. In ricezione ricava i dati dal segnale.</td></tr>
+          </tbody>
+        </table>
+        <details class="wan-reveal">
+          <summary>Prova di ragionamento · Se invertiamo il verso, chi diventa DTE?</summary>
+          <p>Il router di ciascuna sede resta il DTE. Quando l’ufficio chiede una nuova lettura, router e modem iniziano a lavorare dal lato opposto. Il modem dell’ufficio prepara il segnale e quello del magazzino lo riceve. I ruoli della coppia restano gli stessi.</p>
+        </details>
+
+        <aside class="box-curiosity" aria-labelledby="curiosita-lan">
+          <h3 class="box-curiosity-title" id="curiosita-lan">Curiosità · Il collegamento cade. Dove si vedono ancora i dati?</h3>
+          <div class="box-curiosity-content">
+            <p>Il magazzino ha un programma locale che registra le temperature. Il collegamento alla sede si interrompe, ma la rete locale funziona. Chi può vedere la prossima misura?</p>
+            <details class="wan-reveal">
+              <summary>Mostra risposta</summary>
+              <p>Chi è collegato al programma sulla LAN del magazzino può ancora vedere la misura. La sede centrale dipende dalla WAN e resta all’ultima lettura ricevuta, se il suo programma la conserva. Una temperatura sullo schermo può essere corretta e arrivare da una misura ormai vecchia.</p>
+            </details>
+          </div>
+        </aside>
+      </section>
+      <hr>
+
+      <section class="slide wan-lesson-section" id="modelli" data-num="03">
+        <header><h2 id="titolo-modelli">I quattro compiti nel viaggio della misura</h2></header>
+        <p class="wan-copy">Il programma dell’ufficio deve ricevere <strong>il valore giusto, dal sensore giusto</strong>. Per ottenere quel risultato, il lavoro viene diviso in livelli. Ogni livello si occupa di un problema preciso.</p>
+        <dl class="wan-definitions viaggio-compiti">
+          <div><dt>Applicazione · Dare un significato</dt><dd>Il programma prepara un messaggio con il nome del sensore, l’ora, il valore e l’unità. Il programma dell’ufficio legge quei campi e mostra la temperatura.</dd></div>
+          <div><dt>Trasporto · Consegnare i dati</dt><dd>Nell’esempio usiamo TCP. Se una parte si perde, TCP permette di ritrasmetterla e consegna al programma i dati nell’ordine previsto.</dd></div>
+          <div><dt>Internet · Raggiungere l’indirizzo</dt><dd>Il pacchetto contiene l’indirizzo IP di destinazione. Ogni router legge l’indirizzo e sceglie a chi inoltrare il pacchetto.</dd></div>
+          <div><dt>Accesso alla rete · Percorrere un tratto</dt><dd>Il pacchetto viene inserito in una <strong>trama</strong>, il blocco usato sul singolo tratto. I bit della trama viaggiano sotto forma di segnale.</dd></div>
+        </dl>
+
+      </section>
+      <hr>
+
+      <section class="slide wan-lesson-section" id="confronto" data-num="04" aria-labelledby="titolo-confronto">
+        <header><h2 id="titolo-confronto">ISO/OSI e TCP/IP a confronto</h2></header>
+        <p class="wan-copy">Hai visto che cosa succede alla misura durante il viaggio. Ora guarda dove ritroviamo ciascun compito nei due schemi.</p>
+        <div class="confronto-panel">
+          <div class="confronto-figura">
+            <div class="confronto-modello">
+              <strong>ISO/OSI · 7 livelli</strong>
+              <span>Modello di riferimento</span>
+              <svg viewBox="0 0 116 22" aria-hidden="true" focusable="false">
+                <path d="M5 11h8m8 0h8m8 0h8m8 0h8m8 0h8m8 0h8m8 0h8" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="confronto-modello">
+              <strong>TCP/IP · 4 livelli</strong>
+              <span>Protocolli usati in Internet</span>
+              <svg viewBox="0 0 116 22" aria-hidden="true" focusable="false">
+                <path d="M5 11h20m10 0h20m10 0h20m10 0h16" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <p class="wan-copy">Nella rappresentazione a quattro livelli di TCP/IP, alcune funzioni che ISO/OSI descrive in livelli distinti sono raggruppate. Leggi ogni riga della tabella da sinistra a destra.</p>
+        <table class="osi-table" aria-labelledby="titolo-confronto">
+          <thead><tr><th scope="col">ISO/OSI</th><th scope="col">TCP/IP</th><th scope="col">Nel nostro esempio</th></tr></thead>
+          <tbody>
+            <tr><td>7 Applicazione<br>6 Presentazione<br>5 Sessione</td><th scope="row">Applicazione</th><td>Scambiare il messaggio e leggerne valore e unità.</td></tr>
+            <tr><td>4 Trasporto</td><th scope="row">Trasporto</th><td>Consegnare i dati in ordine con TCP.</td></tr>
+            <tr><td>3 Rete</td><th scope="row">Internet</th><td>Inoltrare il pacchetto usando l’indirizzo IP.</td></tr>
+            <tr><td>2 Collegamento dati<br>1 Fisico</td><th scope="row">Accesso alla rete</th><td>Preparare la trama e trasmettere il segnale sul tratto.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+      <hr>
+
+      <section class="slide wan-lesson-section" id="livelli" data-num="05">
+        <header><h2 id="titolo-diagnosi">Banco prova · Trova il guasto</h2></header>
+        <p class="wan-copy">Parti da ciò che riesci a verificare. Per ogni guasto confronta due osservazioni, scegli una prova e controlla che cosa ti permette di concludere.</p>
+        <div class="wan-demo" id="diagnosi-misura" aria-labelledby="titolo-diagnosi">
+          <div class="wan-demo-actions" role="group" aria-label="Scegli un caso">
+            <button type="button" class="btn btn-primary" data-caso="linea" aria-pressed="true">Linea</button>
+            <button type="button" class="btn btn-ghost" data-caso="rotta" aria-pressed="false">Percorso</button>
+            <button type="button" class="btn btn-ghost" data-caso="dati" aria-pressed="false">Consegna</button>
+            <button type="button" class="btn btn-ghost" data-caso="schermo" aria-pressed="false">Schermo</button>
+          </div>
+          <h3 id="titolo-indizio" tabindex="-1" data-caso-titolo>La sede ha smesso di ricevere misure</h3>
+          <dl class="diagnosi-indizi">
+            <div><dt>Che cosa funziona</dt><dd data-caso-osservazione>Dal magazzino il programma locale mostra una misura appena registrata.</dd></div>
+            <div><dt>L’indizio da seguire</dt><dd data-caso-indizio>Il modem è acceso, ma nel pannello indica «Segnale di linea assente».</dd></div>
+          </dl>
+          <form data-caso-form>
+            <fieldset>
+              <legend>Quale controllo fai per primo?</legend>
+              <div class="wan-choices">
+                <label><input type="radio" name="controllo" value="0" required><span>Controllo il formato della temperatura nel programma della sede.</span></label>
+                <label><input type="radio" name="controllo" value="1"><span>Controllo il cavo di linea e confronto lo stato dei due modem.</span></label>
+                <label><input type="radio" name="controllo" value="2"><span>Cambio l’indirizzo IP del computer della sede e provo di nuovo.</span></label>
+              </div>
+            </fieldset>
+            <button class="btn btn-primary" type="submit">Verifica la scelta</button>
+            <p class="wan-feedback" role="status" data-caso-riscontro></p>
+          </form>
+          <div class="wan-visual wan-copy" data-caso-procedura hidden>
+            <h4 data-caso-livello></h4>
+            <ol>
+              <li><strong>Controllo.</strong> <span data-caso-verifica></span></li>
+              <li><strong>Che cosa trovi.</strong> <span data-caso-esito></span></li>
+              <li><strong>Come confermi.</strong> <span data-caso-riprova></span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <hr>
+
+      <section class="slide wan-lesson-section" id="prova-finale" data-num="06">
+        <header><h2>Esercizio pratico · La centralina della palestra</h2></header>
+        <p class="wan-copy">Una centralina invia l’umidità alla segreteria. Arrivano due segnalazioni, la seconda dopo che la rete è stata ripristinata. Segui lo schema per capire dove intervenire.</p>
+        <figure class="wan-visual palestra-schema">
+          <svg class="wan-drawing" viewBox="0 0 380 155" role="img" aria-label="Palestra: centralina collegata al router A, quindi al modem A. La WAN unisce il modem A al modem B della segreteria. Da qui si passa per il router B e si arriva al computer.">
+            <rect class="outline" x="5" y="5" width="125" height="144" rx="8"/>
+            <rect class="outline" x="250" y="5" width="125" height="144" rx="8"/>
+            <g text-anchor="middle" font-size="15" class="ink">
+              <text x="67.5" y="25" class="violet">Palestra</text>
+              <text x="312.5" y="25" class="violet">Segreteria</text>
+              <text x="67.5" y="53">Centralina</text>
+              <text x="67.5" y="88">Router A</text>
+              <text x="67.5" y="128">Modem A</text>
+              <text x="312.5" y="53">Computer</text>
+              <text x="312.5" y="88">Router B</text>
+              <text x="312.5" y="128">Modem B</text>
+              <text x="190" y="110" class="teal">Linea WAN</text>
+            </g>
+            <path fill="none" stroke="var(--wan-accent)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"
+              d="M67.5 58v15m-3-4 3 4 3-4m-3 25v17m-3-4 3 4 3-4M312.5 111V94m-3 4 3-4 3 4m-3-25V58m-3 4 3-4 3 4"/>
+            <path fill="none" stroke="var(--wan-contrast)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"
+              d="M111 123H267m-5-4 5 4-5 4"/>
+          </svg>
+          <figcaption>La linea WAN collega i modem delle due sedi.</figcaption>
+        </figure>
+        <div class="palestra-casi">
+          <article class="palestra-caso">
+            <p class="palestra-momento">Prima segnalazione</p>
+            <h3>Nessuna misura nuova</h3>
+            <p>La centralina è raggiungibile in palestra. I modem rilevano il segnale. Il router A indica <strong>«Nessuna rotta per la rete della segreteria»</strong>.</p>
+          </article>
+          <article class="palestra-caso">
+            <p class="palestra-momento">Dopo il ripristino</p>
+            <h3>Unità sbagliata</h3>
+            <p>La misura arriva. Il registro indica <strong>umidità 58%</strong>. Lo schermo mostra <strong>58&nbsp;°C</strong>.</p>
+          </article>
+        </div>
+        <div class="wan-visual palestra-consegna">
+          <h3>La consegna</h3>
+          <ol class="wan-copy">
+            <li>Per ogni segnalazione, indica l’indizio decisivo, l’apparato o il programma su cui partiresti e il primo controllo da fare.</li>
+            <li>Colloca i due problemi nei livelli ISO/OSI e TCP/IP. Sullo schema identifica anche DTE e DCE.</li>
+          </ol>
+        </div>
+
+        <details class="wan-visual palestra-soluzione">
+          <summary>Mostra soluzione</summary>
+          <dl class="wan-copy">
+            <div>
+              <dt>Prima segnalazione · Router A</dt>
+              <dd>Il segnale è presente. Il router non trova la strada verso la rete della segreteria. Controllo l’indirizzo di destinazione e cerco la rete nella tabella delle rotte. Il compito ricade nel livello Rete di ISO/OSI e Internet di TCP/IP.</dd>
+            </div>
+            <div>
+              <dt>Dopo il ripristino · Programma della segreteria</dt>
+              <dd>Il registro mostra il valore e l’unità corretti. Verifico se la schermata usa un’etichetta fissa in gradi invece dell’unità ricevuta. Il compito ricade nel livello Applicazione in entrambi i modelli.</dd>
+            </div>
+            <div>
+              <dt>Ruoli sullo schema</dt>
+              <dd>Router A e Router B sono i DTE. Modem A e Modem B sono i DCE.</dd>
+            </div>
+          </dl>
+        </details>
+
+        <details class="wan-reveal wan-sources">
+          <summary>Quesito collegato · ISO/OSI e TCP/IP</summary>
+          <p>Durante uno stage ti chiedono di spiegare ai dipendenti di un’azienda come funziona il modello ISO/OSI e di confrontarlo con la suite TCP/IP.</p>
+          <p><small>Quesito 2 della prova ordinaria 2025, riformulato.</small></p>
+          <details class="wan-reveal wan-visual">
+            <summary>Mostra una possibile risposta al quesito</summary>
+            <p class="wan-copy"><strong>ISO/OSI</strong> è un modello di riferimento a sette livelli. Dal basso verso l’alto sono fisico, collegamento dati, rete, trasporto, sessione, presentazione e applicazione. Ogni livello svolge un compito nella comunicazione.</p>
+            <p class="wan-copy"><strong>TCP/IP</strong> è la suite di protocolli usata su Internet. Nel modello a quattro livelli, l’accesso alla rete comprende le funzioni del fisico e del collegamento dati. Internet corrisponde al livello rete, il trasporto ha un suo livello e l’applicazione raccoglie le funzioni dei tre livelli superiori di ISO/OSI.</p>
+            <p class="wan-copy">Per esempio, nell’invio della misura l’applicazione prepara il messaggio, TCP consegna i dati in ordine, IP indica la destinazione e l’accesso alla rete permette ai bit di percorrere il singolo collegamento.</p>
+          </details>
+        </details>
+      </section>
+      <hr>
+
+      <section class="slide wan-lesson-section lim-slide lim-recap" id="riepilogo" aria-labelledby="titolo-riepilogo">
+        <div class="lim-stage lim-stage-summary">
+          <h2 id="titolo-riepilogo">Da ricordare</h2>
+          <ul class="lim-summary" role="list">
+            <li><strong>Dove va?</strong> Il router (DTE) sceglie la strada.</li>
+            <li><strong>Come passa?</strong> Il modem (DCE) adatta il segnale.</li>
+            <li><strong>Dove si ferma?</strong> Parti dall’indizio per scegliere il livello.</li>
+          </ul>
+        </div>
+      </section>
+      <hr>
+
+      <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
+      </section>
+    </div>
+  </main>
+</div>
+<template data-presentation data-presentation-title="Come arriva una misura da una sede all’altra?">
+  <section class="presenter-slide lim-slide lim-opening" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div>
+        <p class="lim-type">Lezione 2.1</p>
+        <h2>Come arriva una misura da una sede all’altra?</h2>
+        <p>Un sensore nel magazzino misura <strong>18&nbsp;°C</strong>. Seguiamo la misura fino al computer dell’ufficio.</p>
+      </div>
+      <figure class="lim-visual wan-visual">
+          <svg class="wan-drawing" viewBox="0 0 450 195" role="img" aria-label="Magazzino: sensore, router DTE, modem DCE. La linea collega i due modem. Sede centrale: modem DCE, router DTE, computer.">
+            <text class="ink" x="10" y="21" font-size="17">Magazzino</text>
+            <text class="ink" x="10" y="131" font-size="17">Sede centrale</text>
+            <path fill="none" stroke="var(--wan-accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+              d="M132 56H151m-5-4 5 4-5 4m131-4h19m-5-4 5 4-5 4M297 165h-20m5-4-5 4 5 4m-130-4h-20m5-4-5 4 5 4"/>
+            <path fill="none" stroke="var(--wan-contrast)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+              d="M360 82v56m-4-6 4 6 4-6"/>
+            <text class="teal" x="349" y="115" text-anchor="end" font-size="15">Linea tra le sedi</text>
+            <g><rect class="segment" x="10" y="32" width="119" height="47" rx="8"/><text class="ink" x="69.5" y="51" text-anchor="middle" font-size="18">Sensore</text><text class="teal" x="69.5" y="69" text-anchor="middle" font-size="15">18&nbsp;°C</text></g>
+            <g><rect class="segment" x="155" y="32" width="119" height="47" rx="8"/><text class="ink" x="214.5" y="51" text-anchor="middle" font-size="18">Router</text><text class="teal" x="214.5" y="69" text-anchor="middle" font-size="15">DTE</text></g>
+            <g><rect class="segment" x="300" y="32" width="119" height="47" rx="8"/><text class="ink" x="359.5" y="51" text-anchor="middle" font-size="18">Modem</text><text class="teal" x="359.5" y="69" text-anchor="middle" font-size="15">DCE</text></g>
+            <g><rect class="segment" x="300" y="142" width="119" height="47" rx="8"/><text class="ink" x="359.5" y="161" text-anchor="middle" font-size="18">Modem</text><text class="teal" x="359.5" y="179" text-anchor="middle" font-size="15">DCE</text></g>
+            <g><rect class="segment" x="155" y="142" width="119" height="47" rx="8"/><text class="ink" x="214.5" y="161" text-anchor="middle" font-size="18">Router</text><text class="teal" x="214.5" y="179" text-anchor="middle" font-size="15">DTE</text></g>
+            <g><rect class="segment" x="10" y="142" width="119" height="47" rx="8"/><text class="ink" x="69.5" y="161" text-anchor="middle" font-size="18">Computer</text><text class="teal" x="69.5" y="179" text-anchor="middle" font-size="15">18&nbsp;°C</text></g>
+          </svg>
+          
+        </figure>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div>
+        
+        <h2>DTE e DCE</h2>
+        <p>Su questo collegamento il router e il modem svolgono due compiti diversi.</p>
+      </div>
+      <div class="lim-visual"><ol class="lim-diagram"><li><strong>DTE</strong><span> · router, scambia i dati</span></li><li><strong>DCE</strong><span> · modem, adatta il segnale</span></li></ol></div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide lim-curiosity" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div>
+        <p class="lim-curiosity-label">Curiosità</p>
+        <h2>Il collegamento cade. Dove si vedono ancora i dati?</h2>
+        <p class="lim-example">Il sensore registra una nuova misura mentre la WAN è interrotta. Il programma nel magazzino funziona. Chi può leggere la nuova misura?</p>
+      </div>
+      <div class="lim-visual">
+        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-curiosita-2-1">Mostra soluzione</button>
+        <div class="lim-solution" id="lim-curiosita-2-1" hidden><p>Il programma del magazzino può mostrare la nuova misura grazie alla LAN. La sede centrale deve aspettare che torni il collegamento WAN.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div>
+        
+        <h2>Seguiamo ancora quei 18&nbsp;°C</h2>
+        <p>Il programma prepara il messaggio. Ogni livello svolge un compito durante il viaggio.</p>
+      </div>
+      <div class="lim-visual"><ol class="lim-diagram"><li><strong>Applicazione</strong><span> · interpreta la misura</span></li><li><strong>Trasporto</strong><span> · TCP consegna i dati in ordine</span></li><li><strong>Internet</strong><span> · IP indica la destinazione</span></li><li><strong>Accesso alla rete</strong><span> · la trama e il segnale portano i dati sul tratto</span></li></ol></div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div>
+        
+        <h2>ISO/OSI e TCP/IP</h2>
+        <p>ISO/OSI è un modello di riferimento a sette livelli. La suite TCP/IP si può descrivere in quattro livelli.</p>
+      </div>
+      <div class="lim-visual"><ol class="lim-diagram"><li><strong>Applicazione</strong><span> · applicazione, presentazione e sessione</span></li><li><strong>Trasporto</strong><span> · trasporto</span></li><li><strong>Internet</strong><span> · rete</span></li><li><strong>Accesso alla rete</strong><span> · collegamento dati e fisico</span></li></ol></div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide lim-challenge" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div>
+        
+        <h2>Sfida alla classe</h2>
+        <p><strong>Prima segnalazione.</strong> Il modem rileva il segnale, ma il router indica che non ha una rotta.</p>
+        <p><strong>Dopo il ripristino.</strong> Il messaggio di umidità arriva corretto, ma sullo schermo compare in gradi. Dove interverreste nei due casi? Citate l’indizio decisivo.</p>
+      </div>
+      <div class="lim-visual">
+        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-soluzione-esame">Mostra soluzione</button>
+        <div class="lim-solution" id="lim-soluzione-esame" hidden><h3>Soluzione guidata</h3><p>Nel primo caso controllate l’indirizzo e la tabella del router. Il problema è al livello <strong>Rete</strong> di ISO/OSI, <strong>Internet</strong> in TCP/IP. Nel secondo confrontate il dato ricevuto con l’etichetta della schermata. Il problema è nell’<strong>Applicazione</strong> in entrambi i modelli.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide lim-recap" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary">
+      <h2>Da ricordare</h2>
+      <ul class="lim-summary" role="list">
+        <li><strong>DTE e DCE</strong>Dove va il dato? Il router sceglie la strada. Come passa sulla linea? Il modem adatta il segnale.</li>
+        <li><strong>Due modelli</strong>Lo stesso compito si ritrova nei sette livelli ISO/OSI e nei quattro gruppi TCP/IP.</li>
+        <li><strong>Prima l’indizio</strong>Segnale → collegamento. Indirizzo → rete. Consegna → trasporto. Schermo → applicazione.</li>
+      </ul>
+    </div>
+  </section>
+</template>
+<script src="../../assets/js/app.js"></script>
+<script>
+  function mostraSceltaAttiva(pulsanti, attivo) {
+    pulsanti.forEach(button => {
+      const selezionato = button === attivo;
+      button.setAttribute('aria-pressed', String(selezionato));
+      button.classList.toggle('btn-primary', selezionato);
+      button.classList.toggle('btn-ghost', !selezionato);
+    });
+  }
+
+  {
+    const viaggio = document.querySelector('#viaggio-misura');
+    const stato = viaggio.querySelector('[data-percorso-stato]');
+    const indicatore = viaggio.querySelector('[data-indicatore]');
+    const didascalia = viaggio.querySelector('[data-percorso-didascalia]');
+    const avanti = viaggio.querySelector('[data-percorso-avanti]');
+    const indietro = viaggio.querySelector('[data-percorso-indietro]');
+    const direzioni = viaggio.querySelectorAll('[data-direzione]');
+    const frecce = viaggio.querySelectorAll('[data-verso]');
+    const posizioni = [[7, 29], [152, 29], [297, 29], [297, 139], [152, 139], [7, 139]];
+
+    const percorsi = {
+      andata: {
+        descrizione: 'Dal sensore del magazzino al computer della sede centrale.',
+        tappe: [
+          'Il sensore registra la temperatura.',
+          'Il router del magazzino, DTE, consegna i dati al modem.',
+          'Il modem del magazzino, DCE, adatta i dati al segnale della linea.',
+          'Il modem della sede, DCE, ricava i dati dal segnale.',
+          'Il router della sede, DTE, inoltra i dati al computer.',
+          'Il computer dell’ufficio mostra la temperatura del magazzino.'
+        ]
+      },
+      ritorno: {
+        descrizione: 'Dal computer della sede centrale al sensore del magazzino.',
+        tappe: [
+          'Il programma dell’ufficio chiede una misura più recente.',
+          'Il router della sede, DTE, passa la richiesta al modem.',
+          'Il modem della sede, DCE, trasmette la richiesta sulla linea.',
+          'Il modem del magazzino, DCE, ricava la richiesta dal segnale.',
+          'Il router del magazzino, DTE, inoltra la richiesta nella rete locale.',
+          'La richiesta raggiunge il sensore. Il verso è cambiato e i ruoli DTE e DCE sono gli stessi.'
+        ]
+      }
+    };
+    let verso = 'andata';
+    let passo = 0;
+
+    function aggiornaPercorso() {
+      const percorso = percorsi[verso];
+      const indice = verso === 'andata' ? passo : posizioni.length - 1 - passo;
+      const [x, y] = posizioni[indice];
+      indicatore.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+      indicatore.removeAttribute('hidden');
+      stato.textContent = 'Tappa ' + (passo + 1) + ' di ' + posizioni.length + '. ' + percorso.tappe[passo];
+      didascalia.textContent = percorso.descrizione;
+      frecce.forEach(gruppo => gruppo.toggleAttribute('hidden', gruppo.dataset.verso !== verso));
+      mostraSceltaAttiva(direzioni, viaggio.querySelector('[data-direzione="' + verso + '"]'));
+      indietro.disabled = passo === 0;
+      avanti.textContent = passo === posizioni.length - 1 ? 'Ricomincia' : 'Prossima tappa';
+    }
+
+    direzioni.forEach(button => button.addEventListener('click', () => {
+      verso = button.dataset.direzione;
+      passo = 0;
+      aggiornaPercorso();
+    }));
+    avanti.addEventListener('click', () => {
+      passo = (passo + 1) % posizioni.length;
+      aggiornaPercorso();
+    });
+    indietro.addEventListener('click', () => {
+      passo--;
+      aggiornaPercorso();
+      if (indietro.disabled) avanti.focus();
+    });
+    aggiornaPercorso();
+  }
+
+  {
+    const diagnosi = document.querySelector('#diagnosi-misura');
+    const casi = {
+      linea: {
+        titolo: 'La sede ha smesso di ricevere misure',
+        osservazione: 'Dal magazzino il programma locale mostra una misura appena registrata.',
+        indizio: 'Il modem è acceso, ma nel pannello indica «Segnale di linea assente».',
+        opzioni: [
+          { azione: 'Controllo il formato della temperatura nel programma della sede.', aiuto: 'L’unità conta quando una nuova misura arriva. Qui manca già il segnale sul collegamento.' },
+          { azione: 'Controllo il cavo di linea e confronto lo stato dei due modem.' },
+          { azione: 'Cambio l’indirizzo IP del computer della sede e provo di nuovo.', aiuto: 'Un nuovo indirizzo IP non ripristina il segnale della linea. Parti dall’avviso del modem.' }
+        ],
+        corretta: 1,
+        livello: 'Accesso alla rete · Fisico in ISO/OSI',
+        verifica: 'Apri lo stato della porta di linea su entrambi i modem. Distingui la spia di alimentazione da quella che indica la presenza del segnale.',
+        esito: 'Nel banco prova il cavo di linea risulta scollegato al modem della sede. La LAN del magazzino funziona perché il guasto è sul tratto fra le sedi.',
+        riprova: 'Ripristina il collegamento nel banco prova. Verifica prima che torni il segnale, poi che arrivi una misura con un orario più recente.'
+      },
+      rotta: {
+        titolo: 'La linea funziona, la rete di destinazione non compare',
+        osservazione: 'I due modem rilevano il segnale e il router del magazzino riceve i pacchetti della centralina.',
+        indizio: 'Nel registro del router compare «Nessuna rotta per la rete della sede».',
+        opzioni: [
+          { azione: 'Verifico l’indirizzo di destinazione e cerco la rete della sede nella tabella delle rotte.' },
+          { azione: 'Scambio i cavi dei modem anche se la linea è attiva.', aiuto: 'Il router ha già ricevuto il pacchetto e spiega perché lo scarta. Parti da quell’avviso.' },
+          { azione: 'Provo a cambiare l’unità della misura nel programma.', aiuto: 'Il pacchetto viene scartato prima di raggiungere il programma. Cerca la rete di destinazione.' }
+        ],
+        corretta: 0,
+        livello: 'Internet · Rete in ISO/OSI',
+        verifica: 'Confronta l’indirizzo IP del destinatario con quello previsto. Sul router, cerca la rete a cui appartiene e l’uscita indicata.',
+        esito: 'Nel banco prova l’indirizzo è corretto. La tabella contiene la rete locale del magazzino, ma nessuna rotta applicabile verso la sede.',
+        riprova: 'Dopo aver ripristinato la rotta prevista, invia un nuovo messaggio. Controlla che il router lo inoltri e che il destinatario lo riceva.'
+      },
+      dati: {
+        titolo: 'Il programma si aggiorna a scatti',
+        osservazione: 'Le due sedi comunicano e il programma mostra misure corrette, ma alcune compaiono dopo una pausa.',
+        indizio: 'Nel registro della connessione, fra l’invio di una parte dei dati e la sua conferma passano diversi istanti.',
+        opzioni: [
+          { azione: 'Cambio il formato con cui il programma mostra la temperatura.', aiuto: 'I valori che arrivano sono giusti. Cerca che cosa succede durante l’attesa.' },
+          { azione: 'Cambio l’indirizzo di destinazione anche se i messaggi arrivano.', aiuto: 'Abbiamo già conferma che i dati raggiungono il destinatario. Confronta gli orari delle operazioni durante la pausa.' },
+          { azione: 'Confronto gli orari di invio, ritrasmissione e conferma della stessa parte dei dati.' }
+        ],
+        corretta: 2,
+        livello: 'Trasporto · TCP',
+        verifica: 'Prendi una singola parte dei dati nel registro e confronta i suoi orari di invio, di eventuale ritrasmissione e di conferma.',
+        esito: 'Nel banco prova il blocco B parte alle 10:00:02. TCP lo reinvia alle 10:00:03, poi riceve la conferma. La misura compare dopo il reinvio.',
+        riprova: 'Invia altre misure e confronta le pause con le ritrasmissioni. La coincidenza spiega il ritardo osservato, mentre la causa della perdita richiede un controllo del percorso.'
+      },
+      schermo: {
+        titolo: 'La temperatura compare con l’unità sbagliata',
+        osservazione: 'La sede riceve il nuovo messaggio. Nel registro dei dati il valore è 18 e l’unità è °C.',
+        indizio: 'Sul computer dell’ufficio compare 18 °F alla stessa ora.',
+        opzioni: [
+          { azione: 'Confronto i campi del messaggio ricevuto con l’etichetta mostrata sullo schermo.' },
+          { azione: 'Rimetto il cavo di linea perché l’unità è cambiata durante l’invio.', aiuto: 'Nel messaggio ricevuto è ancora presente °C. Cerca il passaggio successivo alla ricezione.' },
+          { azione: 'Cerco una nuova rotta perché il messaggio è arrivato con l’unità sbagliata.', aiuto: 'Il registro dimostra che il messaggio giusto ha già raggiunto la sede.' }
+        ],
+        corretta: 0,
+        livello: 'Applicazione',
+        verifica: 'Apri il registro del messaggio e confronta valore, unità e orario con gli stessi campi nella schermata.',
+        esito: 'Nel banco prova la schermata aggiunge sempre la scritta °F. Il messaggio ricevuto contiene già °C, quindi il problema è nella presentazione del dato da parte del programma.',
+        riprova: 'Usa l’unità del messaggio nella schermata. Invia una nuova lettura e verifica che coincidano valore, unità e orario.'
+      }
+    };
+    const pulsanti = diagnosi.querySelectorAll('[data-caso]');
+    const titolo = diagnosi.querySelector('[data-caso-titolo]');
+    const osservazione = diagnosi.querySelector('[data-caso-osservazione]');
+    const indizio = diagnosi.querySelector('[data-caso-indizio]');
+    const form = diagnosi.querySelector('[data-caso-form]');
+    const etichette = form.querySelectorAll('label span');
+    const riscontro = diagnosi.querySelector('[data-caso-riscontro]');
+    const procedura = diagnosi.querySelector('[data-caso-procedura]');
+    let caso = casi.linea;
+
+    pulsanti.forEach(button => button.addEventListener('click', () => {
+      caso = casi[button.dataset.caso];
+      titolo.textContent = caso.titolo;
+      osservazione.textContent = caso.osservazione;
+      indizio.textContent = caso.indizio;
+      caso.opzioni.forEach((opzione, indice) => { etichette[indice].textContent = opzione.azione; });
+      form.reset();
+      riscontro.textContent = '';
+      riscontro.removeAttribute('data-result');
+      procedura.hidden = true;
+      mostraSceltaAttiva(pulsanti, button);
+      titolo.focus();
+    }));
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const indice = Number(new FormData(form).get('controllo'));
+      const corretta = indice === caso.corretta;
+      riscontro.dataset.result = corretta ? 'success' : 'retry';
+      riscontro.textContent = corretta ? 'Controllo utile. Ecco come proseguire nel banco prova.' : 'Riprova. ' + caso.opzioni[indice].aiuto;
+      procedura.hidden = !corretta;
+      if (!corretta) return;
+      procedura.querySelector('[data-caso-livello]').textContent = caso.livello;
+      procedura.querySelector('[data-caso-verifica]').textContent = caso.verifica;
+      procedura.querySelector('[data-caso-esito]').textContent = caso.esito;
+      procedura.querySelector('[data-caso-riprova]').textContent = caso.riprova;
+    });
+  }
+
+  QuizEngine.init('quizContainer', [
+  {
+    "question": "Nel collegamento tra le due sedi, che cosa fa il modem?",
+    "answers": [
+      {
+        "text": "Sceglie la rotta IP",
+        "correct": false
+      },
+      {
+        "text": "Adatta i dati al segnale della linea",
+        "correct": true
+      },
+      {
+        "text": "Misura la temperatura",
+        "correct": false
+      },
+      {
+        "text": "Mostra i 18&nbsp;°C in ufficio",
+        "correct": false
+      }
+    ],
+    "explain_correct": "Il modem svolge il ruolo di DCE. Adatta i dati al mezzo fisico e li ricava dal segnale in arrivo.",
+    "explain_wrong": "Il modem svolge il ruolo di DCE. Adatta i dati al mezzo fisico e li ricava dal segnale in arrivo."
+  },
+  {
+    "question": "L’ufficio invia una richiesta verso il magazzino. Qual è il DTE nella coppia dell’ufficio?",
+    "answers": [
+      {
+        "text": "Il modem",
+        "correct": false
+      },
+      {
+        "text": "Il computer del magazzino",
+        "correct": false
+      },
+      {
+        "text": "Il router",
+        "correct": true
+      },
+      {
+        "text": "La linea",
+        "correct": false
+      }
+    ],
+    "explain_correct": "Nella coppia router–modem dell’ufficio, il router rimane il DTE anche quando cambia il verso dei dati.",
+    "explain_wrong": "Nella coppia router–modem dell’ufficio, il router rimane il DTE anche quando cambia il verso dei dati."
+  },
+  {
+    "question": "Quale informazione usa il router per inoltrare il pacchetto?",
+    "answers": [
+      {
+        "text": "La misura di 18&nbsp;°C",
+        "correct": false
+      },
+      {
+        "text": "L’indirizzo IP di destinazione",
+        "correct": true
+      },
+      {
+        "text": "L’unità di misura",
+        "correct": false
+      },
+      {
+        "text": "Il nome del sensore",
+        "correct": false
+      }
+    ],
+    "explain_correct": "Il router legge la destinazione IP. Il programma dell’ufficio interpreta i 18&nbsp;°C.",
+    "explain_wrong": "Il router legge la destinazione IP. Il programma dell’ufficio interpreta i 18&nbsp;°C."
+  },
+  {
+    "question": "Quale livello contiene le funzioni che, nel nostro esempio, TCP usa per consegnare i dati in ordine?",
+    "answers": [
+      {
+        "text": "Fisico",
+        "correct": false
+      },
+      {
+        "text": "Applicazione",
+        "correct": false
+      },
+      {
+        "text": "Trasporto",
+        "correct": true
+      },
+      {
+        "text": "Internet",
+        "correct": false
+      }
+    ],
+    "explain_correct": "TCP lavora al livello Trasporto e consegna al programma i dati nell’ordine corretto.",
+    "explain_wrong": "TCP lavora al livello Trasporto e consegna al programma i dati nell’ordine corretto."
+  },
+  {
+    "question": "Dove collochiamo il segnale che porta i bit sulla linea?",
+    "answers": [
+      {
+        "text": "Nell’Applicazione in entrambi i modelli",
+        "correct": false
+      },
+      {
+        "text": "Nel Trasporto in entrambi i modelli",
+        "correct": false
+      },
+      {
+        "text": "Nel Fisico di ISO/OSI, compreso nell’Accesso alla rete di TCP/IP",
+        "correct": true
+      },
+      {
+        "text": "Nel livello Internet di TCP/IP",
+        "correct": false
+      }
+    ],
+    "explain_correct": "Nel confronto usato qui, Accesso alla rete raggruppa le funzioni di Collegamento dati e Fisico.",
+    "explain_wrong": "Nel confronto usato qui, Accesso alla rete raggruppa le funzioni di Collegamento dati e Fisico."
+  }
+]);
+</script>
+</body>
+</html>

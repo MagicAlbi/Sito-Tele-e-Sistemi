@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulatore dei pacchetti e della coda | Telecomunicazioni 5A</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/modulo2.css">
+  <link rel="stylesheet" href="../../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="../../assets/css/accesso-fibra.css">
+  <link rel="stylesheet" href="../../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../../assets/css/formule-lezioni.css">
+  <link rel="stylesheet" href="simulatore-coda.css">
+</head>
+<body class="module-two" data-lesson-id="m2-2">
+<div class="app-layout">
+  <header class="site-header">
+    <a href="../../index.html" class="logo-link">
+      <span class="logo-icon" aria-hidden="true"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#10213a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="1.8"/><path d="M8.5 6.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13m13-13a9 9 0 0 1 0 13M11.3 12l-3.2 8h7.8l-3.2-8"/></svg></span>
+      <span class="logo-text"><span class="logo-title text-gradient">Telecomunicazioni</span><span class="logo-sub">IIS J.C. Maxwell</span></span>
+    </a>
+    <nav class="header-breadcrumb" aria-label="Percorso">
+      <a href="../../index.html">Home</a><span aria-hidden="true">›</span>
+      <a href="../../modulo2/index.html">Modulo 2</a><span aria-hidden="true">›</span>
+      <span class="current" aria-current="page">Lezione 2.2</span>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle aria-label="Cambia tema"></button>
+      <button type="button" class="btn btn-icon btn-ghost btn-hamburger" aria-label="Percorso del modulo" aria-controls="wan-sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="sidebar" id="wan-sidebar" aria-label="Percorso del Modulo 2">
+    <div class="sidebar-module-badge">
+      <span class="module-dot" aria-hidden="true"></span>
+      <a class="module-label" href="../../modulo2/index.html">Modulo 2 · Reti WAN</a>
+    </div>
+    <span class="sidebar-section-title">Percorso guidato</span>
+    <ul class="sidebar-nav">
+      <li data-lesson="m2-1">
+        <a href="../../modulo2/lezione-2-1.html"><span class="lesson-num">2.1</span><span class="lesson-title">Dalla rete locale al canale fisico</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-2" class="active">
+        <a href="anteprima-2-2.html" aria-current="page"><span class="lesson-num">2.2</span><span class="lesson-title">Accesso remoto e interconnessione WAN</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-3">
+        <a href="../../modulo2/lezione-2-3.html"><span class="lesson-num">2.3</span><span class="lesson-title">Accesso in rame e in fibra</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-4">
+        <a href="../../modulo2/lezione-2-4.html"><span class="lesson-num">2.4</span><span class="lesson-title">Protocolli di linea</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-5">
+        <a href="../../modulo2/lezione-2-5.html"><span class="lesson-num">2.5</span><span class="lesson-title">Primo routing</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+    <span class="sidebar-section-title">Pratica e verifiche</span>
+    <ul class="sidebar-nav">
+      <li>
+        <a href="../../modulo2/lab-routing.html"><span class="lesson-num" aria-hidden="true">🔬</span><span class="lesson-title">Laboratorio di routing</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/allenamento.html"><span class="lesson-num" aria-hidden="true">🎯</span><span class="lesson-title">Test di allenamento</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/esercizi.html"><span class="lesson-num" aria-hidden="true">🧮</span><span class="lesson-title">Esercizi numerici</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/verifica.html"><span class="lesson-num" aria-hidden="true">📋</span><span class="lesson-title">Verifica reti WAN</span></a>
+      </li>
+    </ul>
+    <div class="sidebar-progress" data-module-progress="m2" data-total="5">
+      <div class="progress-label"><span>Lezioni completate</span><span><span data-progress-done>0</span>/5</span></div>
+      <div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+  </nav>
+  <main class="main-content wan-study wan-lesson">
+    <div class="content-wrap">
+      <header class="lesson-intro-hero">
+        <div>
+          <div class="lesson-intro-meta"><p class="lesson-intro-topic">Lezione 2.2 · Anteprima del simulatore</p></div>
+          <h1 class="lesson-title-h1">Dove si fermano i pacchetti?</h1>
+          <p class="lesson-subtitle">La rete del magazzino invia più dati di quanti il collegamento verso la sede riesca a portare. Mettiti al comando del router e scopri dove si accumulano.</p>
+        </div>
+        <img src="../../assets/img/wan-geografia-coda.svg" alt="" width="210" height="180">
+      </header>
+
+      <section class="slide wan-lesson-section queue-lab" id="simulatore" aria-labelledby="titolo-simulatore">
+        <header><h2 id="titolo-simulatore">Banco prova · La coda del router</h2></header>
+        <div class="queue-console" id="coda-live">
+          <div class="queue-console-head">
+            <div class="queue-state" data-state="grows"><span aria-hidden="true"></span><strong id="queue-status">La coda cresce</strong></div>
+            <span id="queue-turn" class="queue-turn">Turno 1</span>
+          </div>
+          <svg id="queue-scene" class="queue-scene" viewBox="0 0 760 278" role="img" aria-labelledby="queue-svg-title queue-svg-desc">
+            <title id="queue-svg-title">Percorso dei pacchetti dal magazzino alla sede</title>
+            <desc id="queue-svg-desc">I pacchetti entrano a sinistra. Al centro ci sono otto posti di attesa. I pacchetti trasmessi escono a destra. Quelli che non trovano posto scendono nella zona degli scarti.</desc>
+            <defs>
+              <linearGradient id="queue-floor"><stop stop-color="#6350a7" stop-opacity=".28"/><stop offset="1" stop-color="#13a9ad" stop-opacity=".12"/></linearGradient>
+              <linearGradient id="queue-rack" x2="0" y2="1"><stop stop-color="#334469"/><stop offset="1" stop-color="#18263e"/></linearGradient>
+              <marker id="queue-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="#87e9e1"/></marker>
+            </defs>
+            <path d="M20 155 630 155 741 228 136 228Z" fill="url(#queue-floor)" stroke="#756aaf" stroke-opacity=".6"/>
+            <path d="M20 155 136 228h605v11H136L20 166Z" fill="#15243d" stroke="#394a70"/>
+            <path d="M104 155l112 73m-29-73 112 73m-29-73 112 73m-29-73 112 73m-29-73 112 73m-29-73 112 73m-29-73 112 73" fill="none" stroke="#6b79aa" stroke-opacity=".26"/>
+            <g fill="url(#queue-rack)" stroke="#8f80c3" stroke-width="1.25">
+              <path d="M35 83h54l17 11H52Z" fill="#4a507c"/><path d="M35 83v64l17 12V94Z" fill="#1c2a48"/><path d="M52 94h54v65H52Z"/>
+              <path d="M645 83h54l17 11h-54Z" fill="#4a507c"/><path d="M645 83v64l17 12V94Z" fill="#1c2a48"/><path d="M662 94h54v65h-54Z"/>
+            </g>
+            <g fill="#88e8db"><circle cx="65" cy="111" r="3"/><circle cx="76" cy="111" r="3"/><circle cx="675" cy="111" r="3"/><circle cx="686" cy="111" r="3"/></g>
+            <g stroke="#607398" stroke-width="2"><path d="M62 124h34m-34 11h34m576-11h34m-34 11h34"/></g>
+            <path d="M108 143h44m420 0h69" fill="none" stroke="#87e9e1" stroke-width="2" marker-end="url(#queue-arrow)"/>
+            <path d="M558 157q3 52 63 64" fill="none" stroke="#ef9aa2" stroke-width="2" stroke-dasharray="5 6"/>
+            <rect x="145" y="106" width="424" height="69" rx="9" fill="#102037" stroke="#7d69ba"/>
+            <g id="queue-slots"></g>
+            <path d="M617 220h87l22 16h-88Z" fill="#61334c" stroke="#e78b9d"/>
+            <path d="M638 236h88v13h-88Z" fill="#3c223b" stroke="#e78b9d"/>
+            <g stroke="#bafaf5" stroke-width="2" id="queue-gates"></g>
+            <g id="queue-flight" aria-hidden="true"></g>
+            <g text-anchor="middle" fill="#edf1ff" font-family="system-ui,sans-serif" font-weight="700" font-size="18">
+              <text x="78" y="55">Magazzino</text><text x="689" y="55">Sede</text>
+              <text x="357" y="67">Coda del router</text><text x="666" y="272" fill="#ffc0c8">Scarti</text>
+            </g>
+            <g text-anchor="middle" fill="#a9bade" font-family="system-ui,sans-serif" font-size="15">
+              <text x="357" y="89" id="queue-svg-fill">3 posti occupati su 8</text>
+              <text x="357" y="210">I pacchetti escono da destra</text>
+            </g>
+          </svg>
+
+          <div class="queue-controls">
+            <label for="queue-in"><span>Traffico in ingresso <output id="queue-in-value" for="queue-in">7</output></span><input id="queue-in" type="range" min="0" max="10" value="7" step="1"><small>Pacchetti che arrivano per turno</small></label>
+            <label for="queue-out"><span>Capacità della linea <output id="queue-out-value" for="queue-out">4</output></span><input id="queue-out" type="range" min="1" max="10" value="4" step="1"><small>Pacchetti che possono partire per turno</small></label>
+          </div>
+          <p class="queue-forecast" id="queue-forecast"></p>
+          <div class="wan-demo-actions queue-actions">
+            <button type="button" class="btn btn-primary" id="queue-play">Avvia</button>
+            <button type="button" class="btn btn-ghost" id="queue-step">Un turno</button>
+            <button type="button" class="btn btn-ghost" id="queue-reset">Azzera</button>
+          </div>
+          <div class="queue-readout">
+            <dl class="queue-counters">
+              <div><dt>In attesa</dt><dd id="queue-waiting">3 / 8</dd></div>
+              <div><dt>Consegnati</dt><dd id="queue-delivered">4</dd></div>
+              <div><dt>Scartati</dt><dd id="queue-dropped">0</dd></div>
+            </dl>
+            <div class="queue-history">
+              <h3>La coda negli ultimi turni</h3>
+              <div id="queue-chart" class="queue-chart" role="img" aria-label="Turno 1: 3 pacchetti in coda"></div>
+            </div>
+          </div>
+          <p class="wan-feedback queue-log" id="queue-report" role="status"></p>
+        </div>
+
+        <aside class="queue-mission" aria-labelledby="titolo-missione">
+          <div>
+            <h3 id="titolo-missione">Missione · Riporta in servizio la sede</h3>
+            <p>La coda è piena. Mantieni almeno <strong>6 arrivi per turno</strong> e svuotala. Poi mantieni la coda a zero per altri <strong>due turni</strong> senza nuovi scarti.</p>
+            <p id="queue-mission-feedback" role="status"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="queue-mission">Carica lo scenario</button>
+        </aside>
+
+        <details class="wan-reveal">
+          <summary>Come funziona il modello?</summary>
+          <p class="wan-copy">Ogni turno arrivano i pacchetti impostati. La linea ne trasmette fino alla sua capacità, cominciando da chi era già in attesa. Dei pacchetti rimasti, i primi otto trovano posto nella coda. Gli altri vengono scartati. I contatori di consegne e scarti si sommano dal primo turno.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="../../assets/js/app.js"></script>
+<script src="simulatore-coda.js"></script>
+</body>
+</html>

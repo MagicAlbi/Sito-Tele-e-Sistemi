@@ -6,7 +6,7 @@
   const speedLaw = 'Rᵤ = Rₙ × η';
   const timeLaw = 't = D ÷ Rᵤ';
   const lossLaw = 'Lₛ = 20 log₁₀(d) + 20 log₁₀(f) − 27,55';
-  const powerLaw = 'Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − Lₒ';
+  const powerLaw = 'Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − L꜀ − Lₒ';
   const marginLaw = 'Δ = Pᵣₓ − S';
 
   function transfer(title, context, nominal, percent, size, exactSize = false) {
@@ -103,6 +103,7 @@
         ['Potenza trasmessa', `${tx} dBm`],
         ['Guadagni delle antenne in trasmissione (TX) e ricezione (RX)', `${txGain} e ${rxGain} dBi`],
         ['Perdita in spazio libero', `${spaceLoss} dB`],
+        ['Perdita dei cavi (antenne integrate)', '0 dB'],
         ['Perdita per ostacoli', `${obstacleLoss} dB`],
         ['Soglia richiesta', `${fixed(threshold, 0)} dBm`]
       ],
@@ -117,8 +118,8 @@
       steps: [
         {
           title: 'Raggruppa guadagni e perdite',
-          text: 'Aggiungi alla potenza trasmessa i guadagni delle due antenne. A parte somma le perdite in spazio libero e per gli ostacoli.',
-          equations: [`${tx} + ${txGain} + ${rxGain} = ${gains} dBm`, `${spaceLoss} + ${obstacleLoss} = ${losses} dB`]
+          text: 'Aggiungi alla potenza trasmessa i guadagni delle due antenne. Somma le perdite in spazio libero e per gli ostacoli. Le antenne integrate danno 0 dB di perdita nei cavi.',
+          equations: [`${tx} + ${txGain} + ${rxGain} = ${gains} dBm`, `${spaceLoss} + 0 + ${obstacleLoss} = ${losses} dB`]
         },
         {
           title: 'Ricava la potenza ricevuta',
@@ -174,12 +175,6 @@
   window.numericalExercises = {
     reference: [
       {
-        title: 'Collegamento radio all’aperto', tone: 'link', lesson: 'lezione-1-6.html#ponte-aperto', lessonLabel: 'Lezione 1.6',
-        equations: ['Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − L꜀ − Lₒ', marginLaw],
-        symbols: 'L꜀ è la somma delle perdite nei cavi. Lₒ è la perdita aggiuntiva dovuta a ostacoli.',
-        use: 'Sottrai entrambe le perdite prima di confrontare la potenza ricevuta con la soglia.'
-      },
-      {
         title: 'Velocità utile', tone: 'speed', lesson: speedLesson, lessonLabel: 'Lezione 1.2',
         equations: [speedLaw],
         symbols: 'Rₙ è la velocità nominale, Rᵤ quella utile (entrambe in Mbps) e η la quota utile espressa come numero decimale.',
@@ -200,8 +195,8 @@
       {
         title: 'Bilancio di collegamento', tone: 'link', lesson: radioLesson, lessonLabel: 'Lezione 1.6',
         equations: [powerLaw, marginLaw],
-        symbols: 'Pₜₓ e Pᵣₓ sono le potenze trasmessa e ricevuta in dBm. Gₜₓ e Gᵣₓ sono i guadagni in dBi. Lₛ e Lₒ sono le perdite in dB.',
-        use: 'Confronta la potenza ricevuta con la soglia S in dBm. Il margine Δ è in dB. La soglia è raggiunta per Δ ≥ 0.'
+        symbols: 'Pₜₓ e Pᵣₓ sono le potenze trasmessa e ricevuta in dBm. Gₜₓ e Gᵣₓ sono i guadagni in dBi. Lₛ è la perdita in spazio libero, L꜀ la somma delle perdite nei cavi d’antenna e Lₒ la perdita dovuta agli ostacoli. Le perdite sono in dB.',
+        use: 'Un’antenna integrata è incorporata nell’apparato radio, come quella di un portatile. A quel capo la perdita del cavo d’antenna vale 0 dB. Con antenne integrate a entrambi i capi, L꜀ = 0 dB. Confronta la potenza ricevuta con la soglia S in dBm. Il margine Δ è in dB. La soglia è raggiunta per Δ ≥ 0.'
       }
     ],
     types: [

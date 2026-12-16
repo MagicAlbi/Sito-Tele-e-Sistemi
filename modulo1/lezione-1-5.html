@@ -199,12 +199,12 @@
             <button type="button" class="btn btn-ghost" id="beam3dToggle" aria-pressed="true">Beamforming attivo</button>
             <button type="button" class="btn btn-ghost" id="beam3dReset">Ripristina vista</button>
           </div>
-          <canvas id="beam3dCanvas" tabindex="0" role="img" aria-label="Diagramma 3D di quattro antenne e della direzione del client" aria-describedby="beam3dHelp"></canvas>
+          <canvas id="beam3dCanvas" tabindex="0" role="img" aria-label="Diagramma 3D della radiazione e della direzione del client" aria-describedby="beam3dHelp"></canvas>
           <p id="beam3dState" class="beam-explainer" aria-live="polite"></p>
-          <p class="lab-note">Disattiva il beamforming per confrontare i due diagrammi. Dove la forma si allunga, la radiazione è favorita. Qui le quattro antenne coordinano lo stesso segnale.</p>
+          <p class="lab-note">Confronta i diagrammi nella direzione del client, indicata dalla linea gialla. La scala è la stessa: maggiore è il raggio in quella direzione, maggiore è l’intensità del segnale.</p>
           <details>
             <summary>Ipotesi del modello</summary>
-            <p class="lab-note">Quattro elementi allineati a mezza lunghezza d’onda, senza ostacoli. Il raggio segue la radice della potenza normalizzata del modello, con un minimo grafico. Il diagramma mostra come si distribuisce la radiazione: non rappresenta né un limite di copertura né valori di potenza in dBm (decibel riferiti a un milliwatt).</p>
+            <p class="lab-note">Il riferimento usa una sola antenna. Con il beamforming, la stessa potenza totale alimenta quattro antenne ideali, allineate a mezza lunghezza d’onda, che trasmettono lo stesso segnale. Il raggio segue la radice della potenza relativa, con un minimo grafico. La posizione del client indica solo la direzione da confrontare. Per stimare la copertura servono anche distanza, ostacoli e sensibilità del ricevitore.</p>
             <p class="sources"><a href="https://www.mathworks.com/help/phased/ug/element-and-array-radiation-patterns-and-responses.html" target="_blank" rel="noopener noreferrer">MathWorks · Diagrammi d’elemento e d’array</a></p>
           </details>
         </div>

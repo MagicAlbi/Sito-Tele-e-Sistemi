@@ -183,15 +183,11 @@
         <h2>1. Il Bilancio di Collegamento (Link Budget)</h2>
 
         <p>
-          Il <strong>Link Budget</strong> è la contabilità matematica della potenza radio. La potenza con cui il segnale giunge al ricevitore (P<sub>rx</sub>) deve superare la <strong>sensibilità di soglia</strong> del chip Wi-Fi (S<sub>rx</sub>), altrimenti il segnale scompare nel rumore termico di fondo:
+          Il <strong>Link Budget</strong> è la contabilità matematica della potenza radio. La potenza con cui il segnale giunge al ricevitore (P<sub>rx</sub>) deve superare la <strong>sensibilità di soglia</strong> del chip Wi-Fi (S<sub>rx</sub>), altrimenti il segnale scompare nel rumore termico di fondo. Per stimare quanta potenza arriva, usa la <a href="#formula-bilancio">formula del bilancio di collegamento</a>.
         </p>
 
-        <div style="background:var(--surface); border:1px solid var(--border-2); border-radius:var(--r-md); padding:1rem 1.25rem; font-family:var(--font-mono); font-size:0.95rem; color:var(--primary); margin:1rem 0;">
-          P<sub>rx</sub> (dBm) = P<sub>tx</sub> + G<sub>tx</sub> - L<sub>FS</sub> - L<sub>ostacoli</sub> + G<sub>rx</sub>
-        </div>
-
         <!-- SIMULATORE LINK BUDGET -->
-        <p>Nella formula, tx indica la trasmissione, rx la ricezione e FS (Free Space) lo spazio libero. Nello schema, AP (Access Point) indica il punto di accesso. Il simulatore indica anche il rapporto tra segnale e rumore (SNR, Signal-to-Noise Ratio).</p>
+        <p>Nella formula, tx indica la trasmissione e rx la ricezione. Il simulatore assume antenne integrate e quindi una perdita nei cavi pari a 0 dB. Nello schema, AP (Access Point) indica il punto di accesso. Il simulatore indica anche il rapporto tra segnale e rumore (SNR, Signal-to-Noise Ratio).</p>
         <div class="lab-panel" data-sim="budget"></div>
       </section>
       <aside class="slide formula-card" id="esempio-slide-1" data-study-example aria-labelledby="esempio-slide-1-titolo">
@@ -206,23 +202,24 @@
             <p class="exercise-symbols">Lₛ è la perdita in dB, d la distanza in metri e f la frequenza in MHz. Per passare da GHz a MHz moltiplica per 1000.</p>
             <p class="exercise-use"><strong>In parole.</strong> Somma i due termini logaritmici di distanza e frequenza e sottrai 27,55.</p>
           </article>
-          <article class="exercise-formula" data-tone="link">
+          <article class="exercise-formula" data-tone="link" id="formula-bilancio">
             <h4>Bilancio di collegamento</h4>
             <div class="exercise-equations" aria-label="Formula con i simboli">
-              <p>Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − Lₒ</p>
+              <p>Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − L꜀ − Lₒ</p>
               <p>Δ = Pᵣₓ − S</p>
             </div>
-            <p class="exercise-symbols">Pₜₓ e Pᵣₓ sono le potenze trasmessa e ricevuta in dBm. Gₜₓ e Gᵣₓ sono i guadagni in dBi. Lₛ e Lₒ sono le perdite in dB.</p>
+            <p class="exercise-symbols">Pₜₓ e Pᵣₓ sono le potenze trasmessa e ricevuta in dBm. Gₜₓ e Gᵣₓ sono i guadagni in dBi. Lₛ è la perdita in spazio libero, L꜀ la somma delle perdite nei cavi d’antenna e Lₒ la perdita dovuta agli ostacoli. Le perdite sono in dB.</p>
+            <p class="exercise-use">Un’antenna integrata è incorporata nell’apparato radio, come quella di un portatile. A quel capo la perdita del cavo d’antenna vale 0 dB. Con antenne integrate a entrambi i capi, L꜀ = 0 dB.</p>
             <p class="exercise-use"><strong>In parole.</strong> Aggiungi i guadagni alla potenza trasmessa e sottrai le perdite. Il margine è la potenza ricevuta meno la soglia.</p>
           </article>
         </div>
       </div>
       <div class="formula-worked">
           <h4>Esempio svolto</h4>
-          <p class="formula-scenario">Le antenne sono distanti 20 m e lavorano a 2,4 GHz. La potenza trasmessa è 18 dBm, ciascuna antenna guadagna 2 dBi e gli ostacoli fanno perdere 8 dB. La soglia è −67 dBm. Quanto margine rimane?</p>
+          <p class="formula-scenario">Le antenne sono distanti 20 m e lavorano a 2,4 GHz. La potenza trasmessa è 18 dBm, ciascuna antenna integrata guadagna 2 dBi e gli ostacoli fanno perdere 8 dB. La soglia è −67 dBm. Quanto margine rimane?</p>
           <ol class="formula-steps">
             <li><span>Calcola la perdita a 2.400 MHz</span><span class="formula-calculation">20 log<sub>10</sub>(20) + 20 log<sub>10</sub>(2.400) − 27,55 ≈ <strong>66,07 dB</strong></span></li>
-            <li><span>Calcola la potenza ricevuta</span><span class="formula-calculation">18 + 2 + 2 − 66,07 − 8 ≈ <strong>−52,07 dBm</strong></span></li>
+            <li><span>Calcola la potenza ricevuta</span><span class="formula-calculation">18 + 2 + 2 − 66,07 − 0 − 8 ≈ <strong>−52,07 dBm</strong></span></li>
             <li><span>Confronta con la soglia</span><span class="formula-calculation">−52,07 − (−67) ≈ <strong>14,93 dB</strong></span></li>
           </ol>
           <p class="formula-legend">I passaggi mostrano i valori arrotondati. Conserva le cifre della calcolatrice fino al risultato finale.</p>
@@ -334,26 +331,13 @@
       <section class="slide reveal" id="ponte-aperto">
         <h2>Dal Wi-Fi a un collegamento all’aperto</h2>
         <p>Per collegare due edifici, conta anche quanto segnale si perde nei cavi che portano alle antenne.</p>
-        <p>Somma alla potenza trasmessa i guadagni delle due antenne. Sottrai la perdita del percorso e quelle dei cavi ai due capi. Il margine è la potenza ricevuta meno la sensibilità, cioè il minimo livello richiesto dal ricevitore.</p>
+        <p>Applica la <a href="#formula-bilancio">formula del bilancio di collegamento</a>. Per la perdita dei cavi somma i contributi ai due capi, 2 dB e 1 dB nell’esempio.</p>
         <p>Supponi 18 dBm in uscita, antenne da 10 dBi ciascuna, perdita di spazio libero di 105 dB e perdite nei due cavi di 2 e 1 dB. La soglia è −78 dBm.</p>
         <details><summary>Calcola potenza e margine</summary><p>Potenza ricevuta: 18 + 10 + 10 − 105 − 2 − 1 = −70 dBm. Margine: −70 − (−78) = 8 dB. Se un ostacolo aggiunge 10 dB di perdita, il margine scende a −2 dB.</p></details>
         <p>Prima di scegliere dove montare le antenne, controlla il profilo fra le due estremità. Un ostacolo vicino alla linea diretta può peggiorare il collegamento. Nello studio dei ponti radio riprenderemo questo controllo con la zona di Fresnel.</p>
       </section>
       <aside class="slide formula-card" id="esempio-ponte-aperto" data-study-example aria-labelledby="esempio-ponte-aperto-titolo">
       <h3 id="esempio-ponte-aperto-titolo">Fare il bilancio di un ponte radio</h3>
-      <div class="numerical-exercises formula-reference">
-        <div class="exercise-formulas">
-          <article class="exercise-formula" data-tone="link">
-            <h4>Collegamento radio all’aperto</h4>
-            <div class="exercise-equations" aria-label="Formula con i simboli">
-              <p>Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − L꜀ − Lₒ</p>
-              <p>Δ = Pᵣₓ − S</p>
-            </div>
-            <p class="exercise-symbols">L꜀ è la somma delle perdite nei cavi. Lₒ è la perdita aggiuntiva dovuta a ostacoli.</p>
-            <p class="exercise-use"><strong>In parole.</strong> Togli le perdite del percorso, dei cavi e degli ostacoli dopo avere aggiunto i guadagni. Sottrai la soglia per ottenere il margine.</p>
-          </article>
-        </div>
-      </div>
       <div class="formula-worked">
         <h4>Esempio svolto</h4>
         <p class="formula-scenario">Le radio trasmettono a 18 dBm e le antenne guadagnano 10 dBi ciascuna. Il percorso perde 105 dB, i cavi perdono 2 e 1 dB e la soglia è −78 dBm. Confronta il margine prima e dopo l’arrivo di un ostacolo che introduce 10 dB di perdita.</p>
@@ -399,10 +383,11 @@
         </p>
       </div>
       <div class="lim-visual">
-        <ul class="lim-diagram" role="list">
-          <li><strong>Potenza ricevuta.</strong> Potenza trasmessa + guadagni − perdite.</li>
-          <li><strong>Margine.</strong> Potenza ricevuta − soglia del ricevitore.</li>
-        </ul>
+        <div data-formula-slide>
+          <p class="lim-equation">Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − L꜀ − Lₒ</p>
+          <p><strong>P</strong> indica le potenze, <strong>G</strong> i guadagni delle antenne. <strong>Lₛ</strong> è la perdita in spazio libero, <strong>L꜀</strong> nei cavi, <strong>Lₒ</strong> per gli ostacoli.</p>
+          <p>Un’antenna integrata è incorporata nell’apparato radio. A quel capo la perdita del cavo vale 0 dB. Se entrambe sono integrate, <strong>L꜀ = 0 dB</strong>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -421,7 +406,7 @@
     <div class="lim-stage">
       <div>
         <h2>Esempio: un margine di 2 decibel</h2>
-        <p>Il punto di accesso trasmette a <strong>+20 dBm</strong>. Trascuriamo i guadagni delle antenne e ipotizziamo <strong>85 dB</strong> di perdite.</p>
+        <p>Il punto di accesso trasmette a <strong>+20 dBm</strong>. Le antenne sono integrate (0 dB nei cavi). Trascuriamo i loro guadagni e ipotizziamo <strong>85 dB</strong> di perdite.</p>
         <p>Con una soglia di progetto di <strong>−67 dBm</strong>, il risultato è sopra soglia di poco. Un ostacolo in più può consumare tutto il margine.</p>
         <p class="lim-terms">
           <span><strong>dBm</strong> · Decibel riferiti a un milliwatt, per i livelli di potenza.</span>
@@ -430,7 +415,7 @@
       </div>
       <div class="lim-visual">
         <ul class="lim-diagram" role="list">
-          <li><strong>Potenza ricevuta.</strong> 20 − 85 = −65 dBm.</li>
+          <li><strong>Potenza ricevuta.</strong> 20 − 85 − 0 = −65 dBm.</li>
           <li><strong>Margine.</strong> −65 − (−67) = 2 dB.</li>
         </ul>
         <p>Con altri 4 dB di perdita, quanto margine resta?</p>
@@ -519,7 +504,6 @@
     <div class="lim-stage">
       <div>
         <h2>Dal Wi-Fi a un collegamento all’aperto</h2>
-        <p data-formula-slide><span class="lim-equation">Pᵣₓ = Pₜₓ + Gₜₓ + Gᵣₓ − Lₛ − L꜀ − Lₒ · Δ = Pᵣₓ − S</span></p>
         <p>Due antenne da 10 dBi, 18 dBm in uscita, 105 dB sul percorso. I cavi perdono 2 e 1 dB. La soglia è −78 dBm.</p><p>Quale margine resta? Che cosa accade con altri 10 dB di perdita?</p>
       </div>
       <div class="lim-visual">

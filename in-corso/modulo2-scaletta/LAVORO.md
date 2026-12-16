@@ -4,6 +4,29 @@
 
 **Bozza testuale della 2.1 approvata.** [Testo completo](BOZZA-2.1.md), con DTE/DCE e confronto ISO/OSI–TCP/IP. Resta da rivedere il [riscontro sulla traccia AIS con proposta di esercizio per la 2.4](RISCONTRO-AIS.md).
 
+**Nuova anteprima della 2.1, da approvare.** [Pagina 2.1](anteprima-2-1.html) con la struttura grafica e i fogli di stile della lezione originale. Il testo sviluppa tutti gli argomenti della scaletta a partire dalla misura di 18 °C. Due attività fanno esplorare lo schema nei due versi e scegliere da quale livello partire in quattro diagnosi. La curiosità distingue ciò che continua a funzionare sulla LAN da ciò che richiede la WAN. La prova finale applica ruoli e livelli a un caso fra due edifici, con soluzione guidata. La pagina conserva il checkpoint con punteggio e la presentazione LIM.
+
+**Revisione del banco prova.** Per ciascuno dei quattro guasti l’anteprima propone due osservazioni, una scelta fra controlli concreti e una procedura guidata con esito simulato e verifica finale. La prova fra palestra e segreteria fornisce lo schema e fa motivare due diagnosi usando gli indizi. Il «Da ricordare» riprende il riquadro di sintesi delle presentazioni e la sezione sui quattro compiti usa due colonne al computer.
+
+**Revisione della gerarchia visiva.** Il confronto ISO/OSI–TCP/IP ha una sezione propria e il banco prova distingue le due osservazioni con il colore. Gli schemi sono più piccoli e quello della palestra dispone le sedi affiancate. Consegna e soluzione sono in riquadri distinti, con tre blocchi per la soluzione. Il quesito collegato è leggibile direttamente nella pagina. Il riepilogo è un riquadro di tre righe e la curiosità ha più margine sopra. Verificati in Chrome ingombro, temi chiaro e scuro e apertura indipendente di soluzione e quesito.
+
+## Rifacimento delle lezioni
+
+**Ultimi ritocchi alla 2.1.** Il «Da ricordare» usa il riquadro a tre schede delle presentazioni del Modulo 1, con corpo ridotto per la pagina di studio. Il quesito ISO/OSI–TCP/IP contiene una possibile risposta da aprire separatamente.
+
+**2.1 approvata per la revisione didattica.** Il docente ha chiesto soltanto un ultimo aumento delle dimensioni del «Da ricordare», applicato nell’anteprima.
+
+**2.2 · Simulatore da rivedere.** [Anteprima del banco prova](anteprima-2-2.html), con [grafica locale](simulatore-coda.css) e [logica dei turni](simulatore-coda.js). Lo schema in prospettiva mostra arrivi, otto posti di attesa, uscite e scarti. I controlli modificano i pacchetti in ingresso e la capacità per turno. Sono disponibili avvio, pausa, turno singolo, storico e una missione a obiettivo verificabile. Il riquadro del simulatore ha uno stile dedicato, mentre testata, navigazione e tema riusano il sito.
+
+**Controlli della 2.2.** Provati in Chrome a 360 e 1366 pixel il movimento dei pacchetti, la crescita, la coda piena, la stabilità, lo svuotamento, l’azzeramento, la pausa da tastiera, il movimento ridotto e gli esiti positivo e negativo della missione. Il banco prova di anteprima copre la coda e la capacità, con il resto della lezione 2.2 da completare dopo la revisione.
+
+Il docente ha autorizzato il rifacimento della 2.1 dopo aver chiesto di ripartire dalla scaletta approvata. Il Modulo 1 è il riferimento per la grafica, il ritmo della spiegazione, le curiosità, le attività e il checkpoint.
+
+- **Prima fase.** Rifare da zero la bozza della 2.1. Ogni concetto della scaletta deve essere spiegato nel percorso di lettura e accompagnato da un esempio prima che venga chiesto in una prova. Lo schema delle due sedi deve servire sia all’esempio guidato sia all’attività. La curiosità parte da una domanda su un caso reale e apre la risposta su richiesta.
+- **Attività della 2.1.** Usare lo schema per seguire la misura verso la sede e la richiesta nel verso opposto. Far prevedere il percorso, evidenziare i tratti attraversati e spiegare il ruolo dei dispositivi. Far emergere nel confronto ISO/OSI–TCP/IP dove si interpreta la misura, dove si sceglie la strada e dove il dato diventa un segnale. La prova finale applica gli stessi concetti a un caso analogo.
+- **Controlli della prima fase.** A ogni obiettivo della 2.1 corrisponde una spiegazione nella pagina, un esempio e un controllo. Verificare che un termine indispensabile venga introdotto prima di usarlo, che «18 °C» resti unito, che le frecce non taglino dispositivi o etichette e che attività, soluzioni e presentazione funzionino da tastiera. Verificare la resa a larghezza telefono e sulla presentazione.
+- **Fasi successive.** Dopo la revisione della 2.1, progettare più attività interattive nelle lezioni 2.2–2.5. Distribuirle nei punti in cui si introduce un concetto, oltre al checkpoint: cambiare il traffico e prevedere una coda, variare distanza e perdite e verificare la fibra, comporre un messaggio e confrontare dati utili e campi di servizio, cambiare destinazione o collegamento e scegliere una rotta. Ogni attività deve mostrare l’effetto della scelta e spiegarne il motivo. Poi riallineare laboratorio, esercizi, quiz e verifica prima della revisione complessiva.
+
 ## 2.1 · Come fanno due sedi a comunicare?
 
 - **Partenza.** Una misura viene registrata sul campo. Dove deve arrivare? Disegnare i dispositivi alle estremità e il collegamento tra loro. Introdurre LAN come rete locale e WAN come rete che collega sedi lontane.
@@ -51,4 +74,5 @@
 - **Base.** Versione locale `7dbfe2e`, programmazione di Telecomunicazioni 5A, macroargomento 2, programmazione di Sistemi e Reti 4A, [mappa delle tracce di Telecomunicazioni 2025](../preparazione-esame-2025/MAPPA.md) e [ordinaria 2026 di Sistemi e Reti](https://simonezanella.it/wp-content/uploads/2020/10/Ordinaria-2026.pdf#page=2). Il docente indica che fibra, FTTC, FTTH e bilancio ottico sono già stati affrontati l’anno precedente.
 - **File coinvolti dopo l’approvazione.** Lezioni 2.1–2.5 e relative presentazioni, laboratorio, esercizi, quiz e verifica del Modulo 2.
 - **Controlli della scaletta.** DTE/DCE e accesso remoto nelle lezioni 2.1–2.2. Accessi commutati e dedicati nella 2.2. xDSL e FTTx nella 2.3. Protocolli di linea nella 2.4. Ogni lezione indica una prova breve e una prestazione d’esame. Il ripasso della fibra è raccolto in una lezione applicata.
-- **Prossimo passo.** Alla ripresa con il docente, la mattina del 16 dicembre 2026, preparare solo la pagina 2.1 in anteprima nell’area di lavoro. Mantenere il linguaggio della bozza, inserire lo schema delle due sedi e la prova finale con la soluzione da aprire. Mostrare l’anteprima al docente prima di intervenire sulla pagina destinata agli studenti.
+- **Controlli dell’anteprima.** Provata in Chrome a 360 e 1366 pixel senza scorrimento orizzontale. Verificati la griglia dei quattro compiti con una colonna a 360 pixel e due a 1366, il cambio di verso nello schema, i quattro casi con risposta corretta ed errata e apertura della procedura, la soluzione finale da tastiera, il punteggio del checkpoint e l’apertura e chiusura della presentazione. Da verificare la proiezione sulla LIM della classe.
+- **Prossimo passo.** Rivedere col docente il simulatore della 2.2, poi completare la lezione e la presentazione intorno al simulatore approvato. Integrare le pagine destinate agli studenti dopo la revisione.
