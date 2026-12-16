@@ -1,0 +1,87 @@
+.fibra-accessi { max-width: 39rem; margin-inline: auto; }
+.fiber-console {
+  color: #eef2ff;
+  background: #101b31;
+  border: 1px solid #49587e;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.fiber-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem .8rem;
+  border-bottom: 1px solid #405072;
+}
+.fiber-head, .fiber-controls, .fiber-spec, .fiber-readout, .fiber-breakdown, .fiber-result {
+  padding: .7rem clamp(.8rem, 3vw, 1.3rem);
+}
+.fiber-head span, .fiber-spec, .fiber-breakdown { color: #becbe8; }
+#fiber-state[data-state="pass"] { color: #8bf3dc; }
+#fiber-state[data-state="fail"] { color: #ffc0c8; }
+.fiber-graph { width: 100%; height: auto; display: block; background: #13223b; }
+.fiber-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .8rem;
+  padding: .5rem 1rem;
+  color: #d9e3fb;
+  background: #13223b;
+  font-size: .79rem;
+}
+.fiber-key span::before {
+  content: "";
+  width: 1rem;
+  display: inline-block;
+  border-top: 2px solid #7eeadd;
+  vertical-align: middle;
+  margin-right: .4rem;
+}
+.fiber-key span:nth-child(2)::before { border-color: #ffc37b; border-style: dashed; }
+.fiber-key span:nth-child(3)::before { border-color: #ff9caa; border-style: dashed; }
+.fiber-controls, .fiber-points, .fiber-readout { display: grid; gap: .55rem; }
+.fiber-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: .35rem; }
+.fiber-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fiber-controls label { display: grid; gap: .25rem; color: #eef2ff; font-weight: 650; }
+.fiber-controls :is(select, input) { width: 100%; min-width: 0; min-height: 2.25rem; accent-color: #7eeadd; }
+.fiber-controls :is(select, input[type="number"]) {
+  padding: .34rem .45rem;
+  background: #1b2b48;
+  color: #eef2ff;
+  border: 1px solid #68799e;
+  border-radius: var(--r-md);
+  font: inherit;
+}
+.fiber-controls :focus-visible { outline: 2px solid #7eeadd; outline-offset: 3px; }
+.fiber-controls output { display: inline-block; color: #8bf3dc; }
+.fiber-readout {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-block: 1px solid #405072;
+  background: #192640;
+}
+.fiber-spec, .fiber-breakdown, .fiber-result { margin: 0; font-size: .89rem; }
+.fiber-readout dt { font-size: .8rem; color: #becbe8; }
+.fiber-readout dd { margin: 0; color: #8bf3dc; font-size: clamp(1.05rem, 2.4vw, 1.5rem); font-variant-numeric: tabular-nums; }
+.fiber-result { color: #edf2ff; padding-top: 0; }
+#riepilogo .lim-stage { min-height: 0; gap: .85rem; padding: 1.15rem; }
+#riepilogo .lim-summary { --lim-blue: var(--m1); margin: 0; }
+#riepilogo .lim-summary li { padding: .65rem .8rem; font-size: 1rem; line-height: 1.4; }
+.fiber-lim .lim-stage { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: .8rem; }
+.module-two .presenter-slide.fiber-lim h2 { font-size: clamp(1.35rem, 2.5vw, 2.15rem); margin: 0; }
+.fiber-lim .fiber-console { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.fiber-lim :is(.fiber-head, .fiber-readout, .fiber-result) { grid-column: 1 / -1; }
+.fiber-lim .fiber-graph { grid-column: 1; grid-row: 2; align-self: center; max-height: 11.5rem; }
+.fiber-lim .fiber-controls { grid-column: 2; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; align-content: center; }
+.fiber-lim .fiber-controls > :nth-child(n+3) { grid-column: 1 / -1; }
+.fiber-lim .fiber-controls :is(label, select, input) { font-size: .85rem; }
+.fiber-lim .fiber-key { grid-column: 1; grid-row: 3; }
+.fiber-lim .fiber-spec { grid-column: 2; grid-row: 3; }
+.fiber-lim :is(.fiber-spec, .fiber-result, .fiber-breakdown) { font-size: .85rem; }
+.fiber-lim :is(.fiber-head, .fiber-readout) { padding-block: .45rem; }
+.fiber-lim .fiber-breakdown { grid-column: 1 / -1; padding-block: .4rem; }
+@media (max-width: 550px) {
+  .fiber-controls, .fiber-lim .fiber-console, .fiber-lim .fiber-controls { grid-template-columns: minmax(0, 1fr); }
+  .fiber-lim :is(.fiber-graph, .fiber-spec, .fiber-key, .fiber-controls) { grid-row: auto; grid-column: 1; }
+  .fiber-graph text { font-size: 22px; }
+}

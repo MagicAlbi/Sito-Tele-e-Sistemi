@@ -10,6 +10,9 @@
   const track = byId('queue-flight');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const limit = 8;
+  const turnInterval = 1800;
+  const transitTime = 740;
+  const animationTime = 1180;
   const colors = { delivered: '#8bf3dc', waiting: '#ffce83', dropped: '#ffc0c8' };
   const slots = [];
   const gates = [];
@@ -61,7 +64,7 @@
     });
   }
 
-  function render(status, label, report) {
+  function render(status, label, report, lost = 0) {
     byId('queue-status').textContent = label;
     byId('queue-status').parentElement.dataset.state = status;
     byId('queue-turn').textContent = 'Turno ' + turnNumber;
@@ -69,6 +72,7 @@
     byId('queue-svg-fill').textContent = queue + ' posti occupati su ' + limit;
     byId('queue-delivered').textContent = delivered;
     byId('queue-dropped').textContent = dropped;
+    byId('queue-last-drop').textContent = lost ? '+' + lost + ' in questo turno' : '0 in questo turno';
     byId('queue-report').textContent = report;
     const chart = byId('queue-chart');
     chart.replaceChildren(...history.map(value => {
@@ -105,13 +109,13 @@
         svg('rect', { x: -12, y: -4, width: 23, height: 13, rx: 2, fill: color })
       );
       track.append(packet);
-      return { packet, from, to, endY, delay: (index < previous ? index : index - previous + 1) * 29 };
+      return { packet, from, to, endY, delay: (index < previous ? index : index - previous + 1) * 42 };
     });
     const start = performance.now();
     function draw(now) {
       const elapsed = now - start;
       for (const { packet, from, to, endY, delay } of movements) {
-        const progress = Math.max(0, Math.min(1, (elapsed - delay) / 495));
+        const progress = Math.max(0, Math.min(1, (elapsed - delay) / transitTime));
         const easing = progress * progress * (3 - 2 * progress);
         const reachesBranch = endY !== 141 && easing > .7;
         const x = endY === 141 ? from + (to - from) * easing
@@ -121,7 +125,7 @@
         packet.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
         packet.setAttribute('opacity', elapsed < delay ? '0' : progress > .94 && endY !== 141 ? '.55' : '1');
       }
-      if (elapsed < 850) {
+      if (elapsed < animationTime) {
         frame = requestAnimationFrame(draw);
       } else {
         track.replaceChildren();
@@ -179,7 +183,7 @@
     else if (queue > previous) { status = 'grows'; label = 'La coda cresce'; }
     else if (queue < previous) { status = 'drains'; label = queue ? 'La coda si svuota' : 'Coda svuotata'; }
     render(status, label, 'Ultimo turno · ' + arrivals + ' in ingresso, ' + sent
-      + ' consegnati, ' + queue + ' in attesa, ' + lost + ' scartati.');
+      + ' consegnati, ' + queue + ' in attesa, ' + lost + ' scartati.', lost);
     if (withMotion) animate(previous, arrivals, sent);
     else displaySlots();
     updateMission(arrivals, lost);
@@ -210,7 +214,7 @@
   play.addEventListener('click', () => {
     if (timer) { pause(); return; }
     turn();
-    timer = setInterval(turn, 1100);
+    timer = setInterval(turn, turnInterval);
     play.textContent = 'Pausa';
     next.disabled = true;
   });
@@ -224,9 +228,25 @@
     mission = { emptyTurns: 0, reachedEmpty: false, finished: false };
     byId('queue-mission-feedback').textContent = 'Scenario caricato. Gli scarti già visibili sono precedenti alla missione.';
   });
+  byId('queue-exercise').addEventListener('click', () => {
+    reset();
+    queue = 6;
+    traffic.value = 9;
+    capacity.value = 7;
+    updateControls();
+    displaySlots();
+    render('grows', 'Scenario dell’esercizio', 'Ci sono già 6 pacchetti in coda. Scegli traffico e capacità prima di avviare.');
+    play.focus();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pause();
   });
+  new MutationObserver(records => {
+    if (records.some(({ target }) => target === document.body ||
+      (target.matches('.presenter-slide') && target.contains(scene) && !target.classList.contains('active-slide')))) {
+      pause();
+    }
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
   updateControls();
   turn(false);
 })();

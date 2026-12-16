@@ -16,9 +16,15 @@
 
 **2.1 approvata per la revisione didattica.** Il docente ha chiesto soltanto un ultimo aumento delle dimensioni del «Da ricordare», applicato nell’anteprima.
 
-**2.2 · Simulatore da rivedere.** [Anteprima del banco prova](anteprima-2-2.html), con [grafica locale](simulatore-coda.css) e [logica dei turni](simulatore-coda.js). Lo schema in prospettiva mostra arrivi, otto posti di attesa, uscite e scarti. I controlli modificano i pacchetti in ingresso e la capacità per turno. Sono disponibili avvio, pausa, turno singolo, storico e una missione a obiettivo verificabile. Il riquadro del simulatore ha uno stile dedicato, mentre testata, navigazione e tema riusano il sito.
+**2.2 · Lezione completa da rivedere.** [Anteprima della lezione](anteprima-2-2.html), con [grafica locale del simulatore](simulatore-coda.css) e [logica dei turni](simulatore-coda.js). Il docente ha approvato il simulatore chiedendo un ritmo più lento. Il turno automatico è passato da 1,1 a 1,8 secondi e ora gli scarti dell’ultimo turno sono distinti dal totale. La pagina integra accessi commutati e dedicati, commutazione di circuito e di pacchetto, banco prova, curiosità, esercizio con dati caricabili, checkpoint e presentazione LIM con lo stesso simulatore utilizzabile dal vivo.
 
-**Controlli della 2.2.** Provati in Chrome a 360 e 1366 pixel il movimento dei pacchetti, la crescita, la coda piena, la stabilità, lo svuotamento, l’azzeramento, la pausa da tastiera, il movimento ridotto e gli esiti positivo e negativo della missione. Il banco prova di anteprima copre la coda e la capacità, con il resto della lezione 2.2 da completare dopo la revisione.
+**Controlli della 2.2.** Provati in Chrome a 360 e 1280 pixel il ritmo dei turni, lo scarto del singolo turno e il totale. Riprodotti i valori dell’esercizio con la coda da 6 a 3 a 0 e le consegne cumulative 9, 18 e 24. Verificati il checkpoint, le soluzioni da tastiera e la presentazione a 1280 × 720, con lo spostamento del simulatore nella slide e il suo ritorno alla pagina all’uscita. Da verificare la proiezione sulla LIM della classe.
+
+**2.2 approvata dal docente.** Il lavoro prosegue sulla 2.3.
+
+**2.3 · Lezione completa da rivedere.** [Anteprima della lezione](anteprima-2-3.html), con [grafica del banco ottico](simulatore-fibra.css) e [calcolo in tempo reale](simulatore-fibra.js). Ripasso ADSL, FTTC e FTTH, perdita lungo la fibra e ai punti di unione, margine, velocità e portata. L’esercizio delle tre tratte carica i dati nel simulatore. Presentazione LIM di sei slide con banco ottico dal vivo, curiosità sulle riparazioni, sfida e riepilogo. I valori dei moduli sono didattici.
+
+**Controlli della 2.3.** In Chrome a 360 e 1280 pixel verificati la variazione di distanza, giunti e connessioni, gli esiti di portata e velocità e i valori dell’esercizio. Per 6 km il banco restituisce 3,30 dB di perdita e 8,70 dB di margine con B, oppure 6,70 dB con C. Provati la soluzione da tastiera, il checkpoint, il caricamento dei dati e la presentazione a 1280 × 720. Da verificare la resa sulla LIM della classe.
 
 Il docente ha autorizzato il rifacimento della 2.1 dopo aver chiesto di ripartire dalla scaletta approvata. Il Modulo 1 è il riferimento per la grafica, il ritmo della spiegazione, le curiosità, le attività e il checkpoint.
 
@@ -75,4 +81,4 @@ Il docente ha autorizzato il rifacimento della 2.1 dopo aver chiesto di ripartir
 - **File coinvolti dopo l’approvazione.** Lezioni 2.1–2.5 e relative presentazioni, laboratorio, esercizi, quiz e verifica del Modulo 2.
 - **Controlli della scaletta.** DTE/DCE e accesso remoto nelle lezioni 2.1–2.2. Accessi commutati e dedicati nella 2.2. xDSL e FTTx nella 2.3. Protocolli di linea nella 2.4. Ogni lezione indica una prova breve e una prestazione d’esame. Il ripasso della fibra è raccolto in una lezione applicata.
 - **Controlli dell’anteprima.** Provata in Chrome a 360 e 1366 pixel senza scorrimento orizzontale. Verificati la griglia dei quattro compiti con una colonna a 360 pixel e due a 1366, il cambio di verso nello schema, i quattro casi con risposta corretta ed errata e apertura della procedura, la soluzione finale da tastiera, il punteggio del checkpoint e l’apertura e chiusura della presentazione. Da verificare la proiezione sulla LIM della classe.
-- **Prossimo passo.** Rivedere col docente il simulatore della 2.2, poi completare la lezione e la presentazione intorno al simulatore approvato. Integrare le pagine destinate agli studenti dopo la revisione.
+- **Prossimo passo.** Rivedere col docente la 2.3. Dopo la sua valutazione si passa alla 2.4 secondo la scaletta.
