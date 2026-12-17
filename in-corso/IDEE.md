@@ -59,3 +59,15 @@
 ## Formula unica per il bilancio di collegamento
 
 **Approvata e integrata in locale · 16 dicembre 2026.** Usare la formula completa con le perdite dei cavi nel ripasso, nella lezione e in presentazione. Spiegare il caso delle antenne integrate. [Scheda di lavoro e bozze](modulo1-formula-bilancio/LAVORO.md).
+
+## Home · accesso rapido
+
+**Approvata e applicata in locale · 17 dicembre 2026.** La home di partenza si arricchisce del diagramma animato del viaggio di un pacchetto. [Scheda di lavoro](home-accesso-rapido/LAVORO.md).
+
+## Modulo 1 · orientamento nella pagina iniziale
+
+**Approvata e applicata in locale · 17 dicembre 2026.** Accorciare l’apertura con un titolo sul Wi-Fi e una domanda sulla copertura tra aula e corridoio. Far emergere «Inizia/Riprendi» e mostrare le sei lezioni numerate con meno testo e comandi ripetuti. Dare un posto riconoscibile al laboratorio di copertura, con una piccola anteprima della planimetria del simulatore, e usare lo stesso nome nei collegamenti. Tenere quiz, esercizi e verifica sotto le lezioni. A 390 px la prima scheda inizia sotto la prima schermata. [Bozza di apertura](modulo1-apertura/LAVORO.md).
+
+## Titolo della scheda della home
+
+**Applicato in locale.** Il titolo della scheda della home diventa «Telecomunicazioni — IIS J.C. Maxwell». [Scheda di lavoro](titolo-scheda-home/LAVORO.md).
