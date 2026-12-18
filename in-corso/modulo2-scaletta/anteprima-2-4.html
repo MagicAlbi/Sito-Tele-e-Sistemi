@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Da una misura a un messaggio trasmesso | Telecomunicazioni 5A</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/modulo2.css">
+  <link rel="stylesheet" href="../../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="simulatore-trama.css">
+  <link rel="stylesheet" href="../larghezza-paragrafi/larghezza-paragrafi.css">
+</head>
+<body class="module-two frame-lesson" data-lesson-id="bozza-m2-4">
+<div class="app-layout">
+  <header class="site-header">
+    <a href="../../index.html" class="logo-link">
+      <span class="logo-icon" aria-hidden="true"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#10213a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="1.8"/><path d="M8.5 6.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13m13-13a9 9 0 0 1 0 13M11.3 12l-3.2 8h7.8l-3.2-8"/></svg></span>
+      <span class="logo-text"><span class="logo-title text-gradient">Telecomunicazioni</span><span class="logo-sub">IIS J.C. Maxwell</span></span>
+    </a>
+    <nav class="header-breadcrumb" aria-label="Percorso">
+      <a href="../../index.html">Home</a><span aria-hidden="true">›</span>
+      <a href="../../modulo2/index.html">Modulo 2</a><span aria-hidden="true">›</span>
+      <span class="current" aria-current="page">Bozza 2.4</span>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn btn-present" data-present>Presenta <span class="wan-present-lim">sulla LIM</span></button>
+      <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle aria-label="Cambia tema"></button>
+      <button type="button" class="btn btn-icon btn-ghost btn-hamburger" aria-label="Percorso del modulo" aria-controls="wan-sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="sidebar" id="wan-sidebar" aria-label="Percorso del Modulo 2">
+    <div class="sidebar-module-badge">
+      <span class="module-dot" aria-hidden="true"></span>
+      <a class="module-label" href="../../modulo2/index.html">Modulo 2 · Reti WAN</a>
+    </div>
+    <span class="sidebar-section-title">Percorso guidato</span>
+    <ul class="sidebar-nav">
+      <li data-lesson="m2-1">
+        <a href="anteprima-2-1.html"><span class="lesson-num">2.1</span><span class="lesson-title">Dalla rete locale al canale fisico</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-2">
+        <a href="anteprima-2-2.html"><span class="lesson-num">2.2</span><span class="lesson-title">Accesso remoto e interconnessione WAN</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-3">
+        <a href="anteprima-2-3.html"><span class="lesson-num">2.3</span><span class="lesson-title">Accesso in rame e in fibra</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-4" class="active">
+        <a href="anteprima-2-4.html" aria-current="page"><span class="lesson-num">2.4</span><span class="lesson-title">Protocolli di linea</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-5">
+        <a href="../../modulo2/lezione-2-5.html"><span class="lesson-num">2.5</span><span class="lesson-title">Primo routing</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+    <span class="sidebar-section-title">Pratica e verifiche</span>
+    <ul class="sidebar-nav">
+      <li>
+        <a href="../../modulo2/lab-routing.html"><span class="lesson-num" aria-hidden="true">🔬</span><span class="lesson-title">Laboratorio di routing</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/allenamento.html"><span class="lesson-num" aria-hidden="true">🎯</span><span class="lesson-title">Test di allenamento</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/esercizi.html"><span class="lesson-num" aria-hidden="true">🧮</span><span class="lesson-title">Esercizi numerici</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/verifica.html"><span class="lesson-num" aria-hidden="true">📋</span><span class="lesson-title">Verifica reti WAN</span></a>
+      </li>
+    </ul>
+    <div class="sidebar-progress" data-module-progress="m2" data-total="5">
+      <div class="progress-label"><span>Lezioni completate</span><span><span data-progress-done>0</span>/5</span></div>
+      <div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+  </nav>
+  <main class="main-content wan-study wan-lesson frame-study">
+    <div class="content-wrap">
+
+      <svg class="frame-drawing-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+        <defs>
+          <symbol id="frame-field" viewBox="0 0 96 62">
+            <path d="M5 51h86M12 51l14-10m1 10 14-10m1 10 14-10m1 10 14-10m1 10 14-10" class="frame-guide"/>
+            <path d="M48 51V30M41 51V30"/><rect x="34" y="13" width="21" height="18" rx="4" class="frame-shape"/>
+            <path d="M40 23h3l2-4 3 6 2-2h1M59 16a8 8 0 0 1 0 12m6-17a15 15 0 0 1 0 22" class="frame-signal"/>
+          </symbol>
+          <symbol id="frame-router" viewBox="0 0 96 62">
+            <path d="M8 49h80M13 54h70" class="frame-guide"/><path d="M20 24 31 16h47l-11 8Zm47 0 11-8v22L67 45Z" class="frame-shape"/>
+            <rect x="19" y="24" width="48" height="21" rx="3" class="frame-shape"/><path d="M29 33h11v5H29zm15 0h11v5H44zM81 35h10m-3-3 3 3-3 3M5 35h11" class="frame-signal"/>
+          </symbol>
+          <symbol id="frame-screen" viewBox="0 0 96 62">
+            <path d="M9 49h78M15 54h66" class="frame-guide"/><rect x="20" y="12" width="56" height="31" rx="4" class="frame-shape"/>
+            <path d="M43 43v6m10-6v6M27 29h9l5-8 6 13 5-5h16" class="frame-signal"/>
+          </symbol>
+        </defs>
+      </svg>
+
+      <header class="lesson-intro-hero">
+        <div>
+          <div class="lesson-intro-meta"><p class="lesson-intro-topic">Lezione 2.4 · Protocolli di linea</p></div>
+          <h1 class="lesson-title-h1">Da una misura a un messaggio trasmesso</h1>
+          <p class="lesson-subtitle">Alle 08:15 il sensore 7 del consorzio rileva <strong>23&nbsp;°C</strong>. Che cosa deve arrivare alla sede perché il programma possa leggere correttamente la misura?</p>
+        </div>
+        <img src="../../assets/img/wan-protocolli-trama.svg" alt="" width="210" height="180">
+      </header>
+      <section class="lesson-summary" aria-labelledby="titolo-obiettivi">
+        <h2 id="titolo-obiettivi">In questa lezione</h2>
+        <ul>
+          <li><span aria-hidden="true">📋</span><p><strong>Prepara il messaggio.</strong> Scegli che cosa scrivere e quanto spazio riservare a ogni dato.</p></li>
+          <li><span aria-hidden="true">🔌</span><p><strong>Segui la misura sul collegamento.</strong> Riconosci il messaggio e ciò che la linea gli aggiunge.</p></li>
+          <li><span aria-hidden="true">🎯</span><p><strong>Conta i bit.</strong> Confronta lo spazio dei dati con il totale della trama.</p></li>
+        </ul>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="messaggio">
+        <header><h2>Dal campo alla sede · Che cosa manca al numero 23?</h2></header>
+        <p class="wan-copy">Nella 2.3 abbiamo verificato che il collegamento tra le sedi è adatto. Adesso seguiamo quello che ci deve passare sopra: la misura di un sensore del consorzio.</p>
+        <figure class="frame-panel frame-route-panel">
+
+          <ol class="frame-route" aria-label="Percorso della misura dal campo alla sede" role="list">
+            <li><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-field"/></svg><strong>Nel campo</strong><span>Il sensore misura 23 °C.</span></li>
+            <li><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-router"/></svg><strong>All’apparato di raccolta</strong><span>La misura va preparata per l’invio.</span></li>
+            <li><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-screen"/></svg><strong>In sede</strong><span>Il programma legge i dati ricevuti.</span></li>
+          </ol>
+          <figcaption class="wan-copy">Se alla sede arriva solo <strong>23</strong>, il programma deve ancora capire da quale sensore proviene e a che ora è stata rilevata la misura. Deve anche sapere se quel numero indica gradi, decimi di grado o un’altra grandezza.</figcaption>
+        </figure>
+
+        <div class="frame-panel">
+          <h3>Esempio · Prepariamo il messaggio delle 08:15</h3>
+          <p class="wan-copy">Riserviamo un posto a ogni dato. Quel posto si chiama <strong>campo</strong>. Le due sedi concordano di leggere prima il numero del sensore, poi l’ora e infine la temperatura in gradi Celsius.</p>
+          <dl class="frame-example-fields">
+            <div><dt>1. Sensore</dt><dd><strong>7</strong><span>Il codice è il numero del sensore.</span><small>Spazio riservato: 8 bit</small></dd></div>
+            <div><dt>2. Istante</dt><dd><strong>495</strong><span>Contiamo i minuti dalla mezzanotte.<br>8 × 60 + 15 = 495.</span><small>Spazio riservato: 16 bit</small></dd></div>
+            <div><dt>3. Temperatura</dt><dd><strong>63</strong><span>Da −40 a 85 °C, a passi di 1 °C. Sommiamo 40 per avere codici da 0 in su. 23 + 40 = 63.</span><small>Spazio riservato: 8 bit</small></dd></div>
+          </dl>
+          <div class="frame-takeaway"><p><strong>8 + 16 + 8 = 32 bit.</strong> Il programma legge 7, 495 e 63 nell’ordine concordato. Ricava il sensore 7, le 08:15 e i 23&nbsp;°C.</p></div>
+          <section class="frame-mini-lab frame-precision" aria-labelledby="titolo-precisione">
+            <h4 id="titolo-precisione">Prova lampo · 23,0 e 23,1 °C danno lo stesso codice?</h4>
+            <fieldset>
+              <legend>Scegli il formato della temperatura</legend>
+              <label><input type="radio" name="frame-precision-demo" value="1" checked> Gradi interi</label>
+              <label><input type="radio" name="frame-precision-demo" value="10"> Decimi</label>
+            </fieldset>
+            <div class="frame-compare" role="status">
+              <p>23,0 °C → <strong data-precision-code="first">63</strong></p>
+              <p>23,1 °C → <strong data-precision-code="second">63</strong></p>
+              <p data-precision-note>Stesso codice. Arrotondando al grado, entrambe le letture diventano 23 °C.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="trama">
+        <header><h2>Sul collegamento · Dove inizia il messaggio?</h2></header>
+        <p class="wan-copy">L’apparato di raccolta invia più messaggi uno dopo l’altro. Dall’altra parte arrivano bit in fila. Il ricevitore deve individuare ogni blocco e accorgersi se qualche bit si è alterato. Per farlo i due apparati seguono le stesse regole, chiamate <strong>protocollo di linea</strong>.</p>
+        <div class="frame-panel">
+          <h3>HDLC · Il messaggio dentro la trama</h3>
+          <p class="wan-copy">In questo esempio le regole di HDLC (<i>High-Level Data Link Control</i>) dicono dove aggiungere le informazioni che servono al collegamento. L’intero blocco si chiama <strong>trama</strong>.</p>
+          <p class="frame-lab-instruction">Seleziona un campo dello schema per scoprirne il compito.</p>
+          <ol class="frame-strip" aria-label="Campi della trama HDLC, nell’ordine" role="list">
+            <li><button type="button" data-frame-part="start" aria-pressed="true">Flag iniziale<strong>8 bit</strong></button></li>
+            <li><button type="button" data-frame-part="address" aria-pressed="false">Indirizzo<strong>8 bit</strong></button></li>
+            <li><button type="button" data-frame-part="control" aria-pressed="false">Controllo<strong>8 bit</strong></button></li>
+            <li class="frame-data"><button type="button" data-frame-part="message" aria-pressed="false">Messaggio<strong>32 bit</strong></button></li>
+            <li><button type="button" data-frame-part="fcs" aria-pressed="false">FCS<strong>16 bit</strong></button></li>
+            <li><button type="button" data-frame-part="end" aria-pressed="false">Flag finale<strong>8 bit</strong></button></li>
+          </ol>
+          <p class="frame-part-note" data-frame-part-note role="status">Il flag iniziale indica al ricevitore dove comincia la trama.</p>
+          <div class="frame-takeaway"><p><strong>32 bit di messaggio + 48 bit di servizio = 80 bit</strong>, prima degli eventuali bit aggiunti sulla linea.</p></div>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="simulatore">
+        <header><h2>Banco prova · Fai arrivare la misura alla sede</h2></header>
+        <p class="wan-copy">Componi il messaggio, inseriscilo nella trama e osserva che cosa legge la sede. Poi scegli il formato a decimi di grado. Quale campo ti aspetti che cambi?</p>
+        <div class="frame-console" id="frame-console">
+          <ol class="frame-steps" aria-label="Passaggi della trasmissione" role="list">
+            <li data-frame-step="0" aria-current="step"><strong>1</strong> Misura</li>
+            <li data-frame-step="1"><strong>2</strong> Messaggio</li>
+            <li data-frame-step="2"><strong>3</strong> Trama</li>
+            <li data-frame-step="3"><strong>4</strong> Arrivo in sede</li>
+          </ol>
+          <fieldset>
+            <legend>Misura da inviare</legend>
+            <div class="frame-controls">
+              <label>Sensore <input name="sensor" type="number" min="0" max="255" step="1" value="7" required></label>
+              <label>Ora <input name="time" type="time" value="08:15" required></label>
+              <label>Temperatura (°C) <input name="temperature" type="number" min="-40" max="85" step="1" value="23" required></label>
+              <label>Formato <select name="precision"><option value="1">Gradi interi</option><option value="10">Decimi</option></select></label>
+            </div>
+          </fieldset>
+          <p class="frame-error" data-frame-error role="status" hidden></p>
+          <div data-frame-view>
+            <div class="frame-assembly" role="group" aria-label="Campi della trama in ordine di trasmissione" hidden>
+              <div class="frame-assembly-start" data-frame-service hidden>
+                <span>Flag iniziale<strong>8 bit</strong></span>
+                <span>Indirizzo<strong>8 bit</strong></span>
+                <span>Controllo<strong>8 bit</strong></span>
+              </div>
+              <div class="frame-assembly-data">
+                <p><strong>Messaggio</strong><strong data-frame-payload>32 bit</strong></p>
+                <dl class="frame-codes">
+                  <div><dt>ID · 8 bit</dt><dd><code data-frame-id>00000111</code></dd></div>
+                  <div><dt>Istante · 16 bit</dt><dd><code data-frame-time>0000000111101111</code></dd></div>
+                  <div><dt>Temperatura · <span data-frame-width>8</span> bit</dt><dd><code data-frame-temp>00111111</code></dd></div>
+                </dl>
+              </div>
+              <div class="frame-assembly-end" data-frame-service hidden>
+                <span>FCS<strong>16 bit</strong></span>
+                <span>Flag finale<strong>8 bit</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="frame-readout">
+            <div class="frame-takeaway" role="status"><p data-frame-result>Il sensore 7 misura 23&nbsp;°C alle 08:15.</p></div>
+            <div class="wan-demo-actions frame-actions">
+              <button type="button" class="btn btn-primary" data-frame-next>Componi il messaggio</button>
+              <button type="button" class="btn btn-ghost" data-frame-back disabled>Passo precedente</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="ppp">
+        <header><h2>PPP · Due router preparano il collegamento</h2></header>
+        <p class="wan-copy">Il router del campo e quello della sede sono collegati direttamente, punto a punto. Possono usare <strong>PPP</strong> (<i>Point-to-Point Protocol</i>) per preparare quel collegamento e trasportarvi i pacchetti IP. Segui un invio dal campo alla sede.</p>
+        <div class="frame-panel">
+          <h3>Che cosa si dicono prima di inviare i dati?</h3>
+          <ol class="ppp-exchange" role="list">
+            <li><strong>Sede → Campo</strong><span>«Mandami al massimo 1.400 byte per campo dati.»</span></li>
+            <li><strong>Campo → Sede</strong><span>«D’accordo. Per gli invii verso di te userò quel limite.»</span></li>
+          </ol>
+          <p class="wan-copy">Questo scambio fa parte di <strong>LCP</strong>, il meccanismo che configura il collegamento. Il limite prende il nome di <strong>MRU</strong>, cioè la dimensione massima concordata per il campo dati che un apparato riceve. Nell’esempio il campo dati contiene un pacchetto IP. I campi di servizio della trama stanno fuori da quel conteggio.</p>
+          <p class="wan-copy">Durante la configurazione la sede può anche chiedere al router del campo di <strong>dimostrare la propria identità</strong>. Se la verifica richiesta fallisce, lo scambio dei pacchetti IP non parte.</p>
+          <p class="wan-curiosity-source"><a href="https://www.rfc-editor.org/rfc/rfc1661.html#section-6">RFC 1661 · Dimensione massima e autenticazione</a></p>
+        </div>
+        <div class="frame-console ppp-console" id="ppp-console">
+          <div class="ppp-link" aria-label="Invio dal campo alla sede">
+            <span><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-router"/></svg><strong>Router del campo</strong></span>
+            <span class="ppp-link-line"><span data-ppp-route>Limite: 1.400 byte verso la sede</span></span>
+            <span><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-router"/></svg><strong>Router della sede</strong></span>
+          </div>
+          <fieldset>
+            <legend>Prova un invio dal campo</legend>
+            <div class="ppp-controls frame-controls">
+              <label>Pacchetto IP
+                <select name="ppp-size">
+                  <option value="1200">1.200 byte</option>
+                  <option value="1400">1.400 byte</option>
+                  <option value="1450">1.450 byte</option>
+                </select>
+              </label>
+              <label>Verifica dell’identità
+                <select name="ppp-auth">
+                  <option value="none">Non richiesta</option>
+                  <option value="ok">Richiesta e riuscita</option>
+                  <option value="failed">Richiesta e fallita</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-primary" data-ppp-send>Prova a inviare</button>
+            </div>
+          </fieldset>
+          <div class="frame-takeaway ppp-result" data-ppp-state="ready" role="status"><p data-ppp-result>Prevedi se il pacchetto può attraversare il collegamento, poi prova.</p></div>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="curiosita">
+        <aside class="box-curiosity" aria-labelledby="titolo-curiosita">
+          <h2 class="box-curiosity-title" id="titolo-curiosita">Curiosità · Quando i dati imitano un flag</h2>
+          <div class="box-curiosity-content">
+          <p>Il flag è <code>01111110</code>. Se la stessa sequenza compare nei dati, come fa il ricevitore a evitare di scambiarla per la fine della trama?</p>
+          <details class="wan-reveal">
+            <summary>Mostra soluzione</summary>
+            <p>Prova la regola del collegamento sincrono a bit. Seleziona un punto della sequenza per inserire uno 0 nel punto giusto.</p>
+              <div class="frame-bit-test">
+                <div class="frame-bit-row" aria-label="Scegli dopo quale bit inserire lo zero">
+                  <button type="button" class="btn btn-ghost" data-bit-run="4" aria-pressed="false">Dopo il 4º uno</button>
+                  <button type="button" class="btn btn-ghost" data-bit-run="5" aria-pressed="false">Dopo il 5º uno</button>
+                  <button type="button" class="btn btn-ghost" data-bit-run="6" aria-pressed="false">Dopo il 6º uno</button>
+                </div>
+                <p data-bit-feedback role="status">Sequenza di partenza: <code>01111110</code>.</p>
+              </div>
+          </details>
+          <p class="wan-curiosity-source"><a href="https://www.rfc-editor.org/rfc/rfc1662.html#section-5.2">Fonte · RFC 1662, trasmissione sincrona a bit</a></p>
+          </div>
+        </aside>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="esercizio">
+        <header><h2>Esercizio pratico · Aggiungi l’umidità</h2></header>
+        <div class="frame-panel">
+          <p class="wan-copy">Il consorzio vuole aggiungere l’umidità relativa al messaggio.</p>
+          <ol class="wan-flow" role="list">
+            <li><strong>Temperatura</strong><span>Al decimo di grado</span></li>
+            <li><strong>Umidità</strong><span>Da 0 a 100%, a passi di 1%. Usa un byte (8 bit).</span></li>
+            <li><strong>Trama</strong><span>Stessi campi di servizio del banco prova</span></li>
+          </ol>
+          <h3>La consegna</h3>
+          <ol>
+            <li>Scrivi una tabella con i campi nell’ordine, unità o codifica e numero di bit.</li>
+            <li>Calcola i bit utili e il totale della trama, prima degli eventuali bit aggiunti.</li>
+            <li>Se la traccia ti dà solo il totale di questa trama e le lunghezze dei campi di servizio, come ricavi lo spazio disponibile per il messaggio?</li>
+          </ol>
+          <details class="wan-reveal">
+            <summary>Mostra soluzione</summary>
+            <h3>Soluzione guidata</h3>
+            <dl class="frame-format">
+              <div><dt>ID · 8 bit</dt><dd>Numero del sensore.</dd></div>
+              <div><dt>Istante · 16 bit</dt><dd>Minuti dalla mezzanotte.</dd></div>
+              <div><dt>Temperatura · 16 bit</dt><dd>Decimi di grado a partire da −40 °C.</dd></div>
+              <div><dt>Umidità · 8 bit</dt><dd>Percentuale intera da 0 a 100.</dd></div>
+            </dl>
+            <p class="frame-takeaway"><strong>8 + 16 + 16 + 8 = 48 bit utili.</strong> La trama occupa 48 + 48 = <strong>96 bit</strong>. Per tornare allo spazio utile, sottrai al totale i bit di servizio: 96 − 48 = 48.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="slide wan-lesson-section lim-slide lim-recap" id="riepilogo" aria-labelledby="titolo-riepilogo">
+        <div class="lim-stage lim-stage-summary"><h2 id="titolo-riepilogo">Da ricordare</h2>
+          <ul class="lim-summary frame-recap-list" role="list">
+            <li><strong>Messaggio</strong><span>Concorda ordine, unità e bit dei campi.</span></li>
+            <li><strong>Trama</strong><span>Aggiungi i campi di servizio al messaggio.</span></li>
+            <li><strong>Bit utili</strong><span>Totale meno bit di servizio.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
+        <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<template data-presentation data-presentation-title="Da una misura a un messaggio trasmesso">
+  <section class="presenter-slide lim-slide lim-opening" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div><p class="lim-type">Lezione 2.4</p><h2>Da una misura a un messaggio trasmesso</h2><p>Alla sede del consorzio arriva «23». Quali informazioni servono per interpretarlo?</p></div>
+      <div class="lim-visual"><div class="frame-lim-path" aria-hidden="true">
+        <svg viewBox="0 0 96 62"><use href="#frame-field"/></svg>
+        <span>→</span>
+        <svg viewBox="0 0 96 62"><use href="#frame-router"/></svg>
+        <span>→</span>
+        <svg viewBox="0 0 96 62"><use href="#frame-screen"/></svg>
+      </div>
+        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-frame-start">Mostra soluzione</button>
+        <div class="lim-solution" id="lim-frame-start" hidden><h3>Soluzione guidata</h3><p>Quale sensore? A che ora? Quale grandezza e quale unità? Nel nostro caso il sensore 7 ha rilevato 23 °C alle 08:15.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div><h2>Concordiamo il formato</h2><p>I campi hanno un ordine. Chi riceve sa quanti bit leggere e come interpretarli.</p></div>
+      <div class="lim-visual"><ol class="lim-diagram">
+        <li><strong>ID · 8 bit</strong><span> · sensore 7 → 7</span></li>
+        <li><strong>Istante · 16 bit</strong><span> · 08:15 → 495 minuti dalla mezzanotte</span></li>
+        <li><strong>Temperatura · 8 bit</strong><span> · 23 °C → 63, aggiungendo 40</span></li>
+      </ol></div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide frame-lim" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary"><h2>Dal messaggio alla trama HDLC</h2><p>Seguite il messaggio fino alla sede. Poi provate a inviare una temperatura al decimo di grado.</p><div data-presentation-demo="frame-console"></div></div>
+  </section>
+  <section class="presenter-slide lim-slide frame-lim ppp-lim" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary">
+      <h2>PPP tra due router</h2>
+      <p>La sede accetta pacchetti IP da al massimo 1.400 byte sul collegamento di prova. Che cosa succede se il pacchetto è più grande? E se fallisce la verifica dell’identità?</p>
+      <div data-presentation-demo="ppp-console"></div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide lim-curiosity" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div><p class="lim-curiosity-label">Curiosità</p><h2>Quando i dati imitano un flag</h2><p>Il flag è <code>01111110</code>. Che cosa potrebbe succedere se questi bit comparissero nel mezzo della trama?</p></div>
+      <div class="lim-visual">
+        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-frame-curiosity">Mostra soluzione</button>
+        <div class="lim-solution" id="lim-frame-curiosity" hidden><h3>Soluzione guidata</h3><p>Si potrebbe leggere un confine falso. In trasmissione si aggiunge uno 0 dopo cinque 1 di fila nei campi fra i flag. In ricezione si toglie lo 0 inserito.</p><p><a href="https://www.rfc-editor.org/rfc/rfc1662.html#section-5.2">Fonte · RFC 1662</a></p></div>
+      </div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide lim-challenge" tabindex="-1" inert>
+    <div class="lim-stage">
+      <div><h2>Sfida alla classe</h2><p>Il messaggio del consorzio occupa 40 bit. La trama aggiunge 48 bit di servizio. Serve un byte in più per inviare l’umidità.</p><p class="lim-example">Quanti bit utili e quanti bit in tutto? Motivate quale parte cresce.</p></div>
+      <div class="lim-visual">
+        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-frame-challenge">Mostra soluzione</button>
+        <div class="lim-solution" id="lim-frame-challenge" hidden><h3>Soluzione guidata</h3><p>40 + 8 = 48 bit utili. I campi di servizio restano 48 bit. Totale 96 bit, prima degli eventuali bit aggiunti sulla linea.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="presenter-slide lim-slide lim-recap frame-recap" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary"><h2>Da ricordare</h2><ul class="lim-summary frame-recap-list" role="list">
+      <li><strong>Messaggio</strong><span>Concorda ordine, codifica e lunghezze.</span></li>
+      <li><strong>Trama</strong><span>Individua confini, dati utili e controllo degli errori.</span></li>
+      <li><strong>Dimensioni</strong><span>Bit utili + bit di servizio = totale del modello.</span></li>
+    </ul></div>
+  </section>
+</template>
+<script src="../../assets/js/app.js"></script>
+<script src="simulatore-trama.js"></script>
+</body>
+</html>

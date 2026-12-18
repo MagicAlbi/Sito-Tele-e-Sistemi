@@ -592,7 +592,7 @@ html[data-theme="dark"] .fiber-balance {
   border-top: 1px solid var(--wan-line);
 }
 .fiber-study-part > h3 { margin: 0 0 .85rem; }
-.fiber-study-part > p { max-width: 70ch; line-height: 1.55; }
+.fiber-study-part > p { line-height: 1.55; }
 .fiber-route-explanation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem clamp(1rem, 3vw, 2.6rem); }
 .fiber-route-explanation p { margin: 0; line-height: 1.55; }
 .fiber-route-explanation strong { display: block; margin-bottom: .15rem; }
@@ -642,7 +642,6 @@ html[data-theme="dark"] .fiber-balance {
 .fiber-study-page .wan-lesson-section > header { margin-block-end: clamp(.8rem, 2vw, 1.2rem); }
 .fiber-study-page .wan-lesson-section > header h2 { margin: 0; }
 .fiber-study-page .wan-lesson-section[data-num]::before { content: none; }
-.fiber-study-page .wan-lesson-section > .wan-copy { max-width: 70ch; }
 .fiber-study-page #riepilogo h2 { color: var(--fiber-result-color); font-size: var(--fiber-section-title); }
 .fiber-study-page .box-curiosity-title { color: #ffcd91; font-size: var(--fiber-section-title); }
 [data-theme="light"] .fiber-study-page .box-curiosity-title { color: #92400e; }
