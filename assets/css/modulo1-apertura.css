@@ -8,7 +8,7 @@
   padding: clamp(1.2rem, 3.8vw, 2.5rem);
 }
 
-.wifi-opening .lesson-title-h1 {
+.module-one .wifi-opening .lesson-title-h1 {
   color: var(--m1);
   font-size: clamp(1.95rem, 4vw, 3.35rem);
   margin-bottom: .65rem;
@@ -43,8 +43,8 @@
   text-decoration: none;
 }
 
-.wifi-preview:hover { color: var(--text); border-color: var(--m1); text-decoration: none; }
-.wifi-preview:focus-visible { outline: 2px solid var(--m1); outline-offset: 3px; }
+.wifi-preview:hover { color: var(--text); border-color: var(--wan-accent, var(--m1)); text-decoration: none; }
+.wifi-preview:focus-visible { outline: 2px solid var(--wan-accent, var(--m1)); outline-offset: 3px; }
 
 .wifi-preview-map { position: relative; }
 
@@ -122,3 +122,7 @@
   .wifi-opening { grid-template-columns: 1fr; }
   .wifi-preview { width: min(100%, 16rem); }
 }
+
+.wifi-action--wan { --wifi-icon-color: var(--wan-contrast); }
+.wifi-preview-title--wan { display: flex; align-items: center; gap: .4rem; }
+.wifi-preview-map img { aspect-ratio: 5 / 3; object-fit: cover; }

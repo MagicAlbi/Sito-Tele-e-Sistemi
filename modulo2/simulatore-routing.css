@@ -1,7 +1,3 @@
-.module-two .main-content.route-study {
-  --page-art-start: url('../../assets/img/wan-routing-dirama.svg');
-  --page-art-end: url('../../assets/img/wan-routing-tabella.svg');
-}
 .route-lesson {
   --route-blue: #79cefb;
   --route-alert: #ffd18a;
@@ -13,21 +9,6 @@
   --route-alert: #8c3d00;
   --route-scene: #e8f2f9;
   --route-scene-line: #657f9c;
-}
-.route-study .lesson-title-h1 { font-size: clamp(1.82rem, 4vw, 2.95rem); line-height: 1.12; }
-.route-study .lesson-summary {
-  display: block;
-  padding: clamp(1rem, 2.8vw, 1.5rem);
-}
-.route-study .lesson-summary h2 {
-  margin-bottom: 1rem;
-  padding-block: .6rem;
-  border-block: 1px solid var(--wan-line);
-  font-size: clamp(1.15rem, 2.2vw, 1.36rem);
-}
-@media (min-width: 720px) {
-  .route-study .lesson-summary ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .route-study .lesson-summary strong { display: block; }
 }
 .route-study .wan-lesson-section, .route-study #checkpoint {
   --route-section-accent: var(--wan-accent);
@@ -557,14 +538,6 @@
 .route-exam-networks dt { color: var(--wan-contrast); font-weight: 720; }
 .route-exam-networks dd { margin: .2rem 0 0; }
 
-.route-study .lesson-intro-hero {
-  background:
-    radial-gradient(ellipse at 86% 28%, color-mix(in srgb, var(--route-blue) 19%, transparent), transparent 43%),
-    linear-gradient(125deg, var(--wan-panel), var(--surface) 66%);
-}
-.route-study .lesson-intro-hero > img {
-  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--route-blue) 27%, transparent));
-}
 .route-study .route-map { max-height: 19rem; }
 .route-platform path:first-child { fill: url('#route-floor-light'); stroke: var(--wan-line); }
 .route-platform path:nth-child(2) { fill: var(--wan-panel); stroke: var(--wan-line); }

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
   <link rel="stylesheet" href="simulatore-trama.css">
   <link rel="stylesheet" href="larghezza-paragrafi.css">
+  <link rel="stylesheet" href="../assets/css/annotazioni.css">
 </head>
 <body class="module-two frame-lesson" data-lesson-id="m2-4">
 <div class="app-layout">
@@ -73,7 +74,7 @@
       <div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:0%"></div></div>
     </div>
   </nav>
-  <main class="main-content wan-study wan-lesson frame-study">
+  <main data-lesson-annotations="m2-4" class="main-content wan-study wan-lesson frame-study">
     <div class="content-wrap">
 
       <svg class="frame-drawing-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
@@ -102,6 +103,10 @@
         </div>
         <img src="../assets/img/wan-protocolli-trama.svg" alt="" width="210" height="180">
       </header>
+      <div class="lesson-prereq lesson-intro-prereq">
+        <span class="lesson-prereq-icon" aria-hidden="true">🧠</span>
+        <div><strong>Nozioni di base.</strong> Un byte contiene otto bit. Per interpretare una misura, chi trasmette e chi riceve devono concordare il formato dei dati.</div>
+      </div>
       <section class="lesson-summary" aria-labelledby="titolo-obiettivi">
         <h2 id="titolo-obiettivi">In questa lezione</h2>
         <ul>
@@ -472,5 +477,6 @@
 </template>
 <script src="../assets/js/app.js"></script>
 <script src="simulatore-trama.js"></script>
+<script src="../assets/js/annotazioni.js" defer></script>
 </body>
 </html>

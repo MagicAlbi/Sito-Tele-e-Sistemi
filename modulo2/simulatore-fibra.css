@@ -616,12 +616,7 @@ html[data-theme="dark"] .fiber-balance {
   --fiber-result-color: var(--wan-contrast);
 }
 
-.fiber-study-page .lesson-title-h1 {
-  font-size: clamp(1.82rem, 4vw, 2.95rem);
-  line-height: 1.12;
-}
-.fiber-study-page .lesson-subtitle { font-size: clamp(1rem, 1.55vw, 1.16rem); line-height: 1.5; }
-.fiber-study-page h2 {
+.fiber-study-page h2:where(:not(.lesson-summary > h2)) {
   color: var(--wan-accent);
   font-size: var(--fiber-section-title);
   line-height: 1.17;
@@ -636,9 +631,6 @@ html[data-theme="dark"] .fiber-balance {
   font-size: var(--fiber-detail-title);
   line-height: 1.28;
 }
-.fiber-study-page .lesson-summary { grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: .75rem 1.25rem; }
-.fiber-study-page .lesson-summary h2 { font-size: var(--fiber-section-title); }
-.fiber-study-page .lesson-summary strong { color: var(--wan-accent); }
 .fiber-study-page .wan-lesson-section > header { margin-block-end: clamp(.8rem, 2vw, 1.2rem); }
 .fiber-study-page .wan-lesson-section > header h2 { margin: 0; }
 .fiber-study-page .wan-lesson-section[data-num]::before { content: none; }
@@ -694,7 +686,7 @@ html[data-theme="dark"] .fiber-balance {
   font-size: clamp(1.2rem, 2.1vw, 1.8rem);
 }
 @media (max-width: 670px) {
-  .fiber-study-page .lesson-summary, .fiber-exercise-statement .wan-flow { grid-template-columns: minmax(0, 1fr); }
+  .fiber-exercise-statement .wan-flow { grid-template-columns: minmax(0, 1fr); }
   .fiber-exercise-statement .wan-flow { gap: 0; border-block: 1px solid var(--wan-line); }
   .fiber-exercise-statement .wan-flow li {
     grid-template-columns: 1.4rem minmax(0, 1fr);

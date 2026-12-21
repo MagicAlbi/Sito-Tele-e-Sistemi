@@ -12,10 +12,6 @@
 }
 .frame-panel > :first-child { margin-top: 0; }
 .frame-panel > :last-child { margin-bottom: 0; }
-.frame-study .lesson-title-h1 { font-size: clamp(1.82rem, 4vw, 2.95rem); line-height: 1.12; }
-.frame-study .lesson-subtitle { font-size: clamp(1rem, 1.55vw, 1.16rem); line-height: 1.5; }
-.frame-study .lesson-summary h2 { font-size: clamp(1.38rem, 2.8vw, 1.85rem); }
-.frame-study .lesson-summary strong { color: var(--wan-accent); }
 .frame-study .wan-lesson-section > header { margin-block-end: clamp(.8rem, 2vw, 1.2rem); }
 .frame-drawing-library { position: absolute; }
 .frame-route {
@@ -97,10 +93,6 @@
 }
 .frame-takeaway p { margin: 0; }
 .frame-takeaway strong { color: var(--wan-contrast); }
-.module-two .main-content.frame-study {
-  --page-art-start: url('../../assets/img/wan-protocolli-trama.svg');
-  --page-art-end: url('../../assets/img/wan-protocolli-dialogo.svg');
-}
 .frame-study #riepilogo .lim-stage { min-height: 0; gap: .95rem; padding: clamp(1rem, 3.2vw, 1.7rem); }
 .frame-study #riepilogo h2 { font-size: clamp(1.38rem, 2.8vw, 1.85rem); }
 .frame-study #riepilogo .frame-recap-list { --lim-blue: var(--m1); margin: 0; }

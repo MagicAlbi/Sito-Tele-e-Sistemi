@@ -1,5 +1,9 @@
 # Idee · Tele e Sistemi
 
+## Home dei moduli e incipit delle lezioni WAN
+
+**Approvato e integrato in locale.** Le due home usano lo sfondo sfumato e l’anteprima del laboratorio accanto ai tre pulsanti di studio. Nelle lezioni 2.1–2.5 sono presenti i richiami alle nozioni di base, lo stile comune di «In questa lezione» e il comando «Annotazioni». [Scheda di lavoro](coerenza-home-e-incipit/LAVORO.md).
+
 ## Testata e tema dell’Area docente
 
 **Pubblicato e verificato · 27 novembre 2026.** Titolo «Telecomunicazioni», antenna con onde radio nel riquadro sfumato, sole e luna del sito e tema docente impostato all’apertura. Verificati il login e il pannello con un accesso reale. [Scheda di lavoro](tema-docente-e-testata/LAVORO.md).

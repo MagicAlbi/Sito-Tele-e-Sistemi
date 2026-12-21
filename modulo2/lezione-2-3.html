@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
   <link rel="stylesheet" href="simulatore-fibra.css">
   <link rel="stylesheet" href="larghezza-paragrafi.css">
+  <link rel="stylesheet" href="../assets/css/annotazioni.css">
 </head>
 <body class="module-two" data-lesson-id="m2-3">
 <div class="app-layout">
@@ -76,7 +77,7 @@
       <div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:0%"></div></div>
     </div>
   </nav>
-  <main class="main-content wan-study wan-lesson fiber-study-page">
+  <main data-lesson-annotations="m2-3" class="main-content wan-study wan-lesson fiber-study-page">
     <div class="content-wrap">
 
       <header class="lesson-intro-hero">
@@ -86,6 +87,10 @@
         </div>
         <img src="../assets/img/wan-fibra-splitter.svg" alt="" width="210" height="180">
       </header>
+      <div class="lesson-prereq lesson-intro-prereq">
+        <span class="lesson-prereq-icon" aria-hidden="true">🧠</span>
+        <div><strong>Nozioni di base.</strong> La fibra trasporta il segnale con la luce. La potenza si esprime in dBm, mentre le perdite lungo il collegamento si sommano in dB.</div>
+      </div>
       <section class="lesson-summary" aria-labelledby="titolo-obiettivi">
         <h2 id="titolo-obiettivi">In questa lezione</h2>
         <ul>
@@ -603,5 +608,6 @@
   }
 ]);
 </script>
+<script src="../assets/js/annotazioni.js" defer></script>
 </body>
 </html>

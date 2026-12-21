@@ -198,6 +198,23 @@
   .module-one .site-header:has(.annotations-toggle) .header-actions { gap: .25rem; }
 }
 
+@media (max-width: 420px) {
+  .module-two .site-header:has(.annotations-toggle) {
+    padding-inline: .55rem;
+    gap: .35rem;
+  }
+
+  .module-two .site-header:has(.annotations-toggle) .header-actions {
+    gap: .25rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .module-two .site-header:has(.annotations-toggle) .logo-icon {
+    display: none;
+  }
+}
+
 body.presenting :is(.annotations-tools-popover, .annotations-rail, .annotations-mark-editor, .annotations-inline-space) {
   display: none !important;
 }

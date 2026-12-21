@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ripasso pratico della fibra | Telecomunicazioni 5A</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/modulo2.css">
+  <link rel="stylesheet" href="../../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="../../assets/css/accesso-fibra.css">
+  <link rel="stylesheet" href="../../assets/css/esercizi-numerici.css">
+  <link rel="stylesheet" href="../../assets/css/formule-lezioni.css">
+  <link rel="stylesheet" href="simulatore-fibra.css">
+  <link rel="stylesheet" href="../../modulo2/larghezza-paragrafi.css">
+  <link rel="stylesheet" href="../../assets/css/annotazioni.css">
+  <link rel="stylesheet" href="annotazioni-wan.css">
+</head>
+<body class="module-two" data-lesson-id="m2-3">
+<div class="app-layout">
+  <header class="site-header">
+    <a href="../../index.html" class="logo-link">
+      <span class="logo-icon" aria-hidden="true"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#10213a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="1.8"/><path d="M8.5 6.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13m13-13a9 9 0 0 1 0 13M11.3 12l-3.2 8h7.8l-3.2-8"/></svg></span>
+      <span class="logo-text"><span class="logo-title text-gradient">Telecomunicazioni</span><span class="logo-sub">IIS J.C. Maxwell</span></span>
+    </a>
+    <nav class="header-breadcrumb" aria-label="Percorso">
+      <a href="../../index.html">Home</a><span aria-hidden="true">›</span>
+      <a href="modulo-2.html">Modulo 2</a><span aria-hidden="true">›</span>
+      <span class="current" aria-current="page">Lezione 2.3</span>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn btn-present" data-present>Presenta <span class="wan-present-lim">sulla LIM</span></button>
+      <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle aria-label="Cambia tema"></button>
+      <button type="button" class="btn btn-icon btn-ghost btn-hamburger" aria-label="Percorso del modulo" aria-controls="wan-sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="sidebar" id="wan-sidebar" aria-label="Percorso del Modulo 2">
+    <div class="sidebar-module-badge">
+      <span class="module-dot" aria-hidden="true"></span>
+      <a class="module-label" href="modulo-2.html">Modulo 2 · Reti WAN</a>
+    </div>
+    <span class="sidebar-section-title">Percorso guidato</span>
+    <ul class="sidebar-nav">
+      <li data-lesson="m2-1">
+        <a href="lezione-2-1.html"><span class="lesson-num">2.1</span><span class="lesson-title">Dalla rete locale al canale fisico</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-2">
+        <a href="lezione-2-2.html"><span class="lesson-num">2.2</span><span class="lesson-title">Accesso remoto e interconnessione WAN</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-3" class="active">
+        <a href="lezione-2-3.html" aria-current="page"><span class="lesson-num">2.3</span><span class="lesson-title">Accesso in rame e in fibra</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-4">
+        <a href="lezione-2-4.html"><span class="lesson-num">2.4</span><span class="lesson-title">Protocolli di linea</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-5">
+        <a href="lezione-2-5.html"><span class="lesson-num">2.5</span><span class="lesson-title">Indirizzi e percorso dei dati</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+    <span class="sidebar-section-title">Pratica e verifiche</span>
+    <ul class="sidebar-nav">
+      <li>
+        <a href="../../modulo2/lab-routing.html"><span class="lesson-num" aria-hidden="true">🔬</span><span class="lesson-title">Segui il pacchetto</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/allenamento.html"><span class="lesson-num" aria-hidden="true">🎯</span><span class="lesson-title">Test di allenamento</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/esercizi.html"><span class="lesson-num" aria-hidden="true">🧮</span><span class="lesson-title">Esercizi numerici</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/verifica.html"><span class="lesson-num" aria-hidden="true">📋</span><span class="lesson-title">Verifica reti WAN</span></a>
+      </li>
+    </ul>
+    <div class="sidebar-progress" data-module-progress="m2" data-total="5">
+      <div class="progress-label"><span>Lezioni completate</span><span><span data-progress-done>0</span>/5</span></div>
+      <div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+  </nav>
+  <main data-lesson-annotations="m2-3" class="main-content wan-study wan-lesson fiber-study-page">
+    <div class="content-wrap">
+
+      <header class="lesson-intro-hero">
+        <div><div class="lesson-intro-meta"><p class="lesson-intro-topic">Lezione 2.3 · Accesso in rame e in fibra</p></div>
+          <h1 class="lesson-title-h1">La fibra basta per collegare le due sedi?</h1>
+          <p class="lesson-subtitle">Riparti da FTTC e FTTH. Poi usa il bilancio ottico per scegliere un collegamento tra due reti locali.</p>
+        </div>
+        <img src="../../assets/img/wan-fibra-splitter.svg" alt="" width="210" height="180">
+      </header>
+      <div class="lesson-prereq lesson-intro-prereq">
+        <span class="lesson-prereq-icon" aria-hidden="true">🧠</span>
+        <div><strong>Nozioni di base.</strong> La fibra trasporta il segnale con la luce. La potenza si esprime in dBm, mentre le perdite lungo il collegamento si sommano in dB.</div>
+      </div>
+      <section class="lesson-summary" aria-labelledby="titolo-obiettivi">
+        <h2 id="titolo-obiettivi">In questa lezione</h2>
+        <ul>
+          <li><span aria-hidden="true">🔌</span><p><strong>Riconosci l’accesso.</strong> Segui il rame e la fibra fino alla presa.</p></li>
+          <li><span aria-hidden="true">📏</span><p><strong>Calcola perdite e margine.</strong> Osserva l’effetto di distanza, giunti e connessioni.</p></li>
+          <li><span aria-hidden="true">🎯</span><p><strong>Scegli gli apparati.</strong> Controlla margine, portata e velocità richiesta.</p></li>
+        </ul>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="accessi" data-num="01">
+        <header><h2>Ripasso · Fino a dove arriva la fibra?</h2></header>
+        <p class="wan-copy">La differenza si vede prima della presa di casa. Parti dalla centrale e cerca il punto in cui cambia il mezzo di trasmissione.</p>
+        <div class="fiber-study-panel fiber-access-panel">
+          <figure class="fibra-accessi">
+            <svg class="wan-drawing" viewBox="0 0 520 212" role="img" aria-label="ADSL: rame dalla centrale a casa. FTTC: fibra dalla centrale all’armadio, poi rame. FTTH: fibra fino a casa.">
+              <g class="muted" font-size="16"><text x="100" y="25">Centrale</text><text x="270" y="25">Armadio</text><text x="433" y="25">Casa</text></g>
+              <path class="guide" d="M130 42V168M300 42V168M455 42V168"/>
+              <g class="ink" font-size="17"><text x="16" y="67">ADSL</text><text x="16" y="110">FTTC</text><text x="16" y="153">FTTH</text></g>
+              <path class="copper" d="M130 62H455 M300 105H455"/><path class="return" d="M130 105H300 M130 148H455"/>
+              <circle class="teal" cx="300" cy="105" r="6"/>
+              <g class="ink" font-size="16"><text x="136" y="191">Fibra</text><text x="314" y="191">Doppino in rame</text></g>
+              <path class="return" d="M103 186h25"/><path class="copper" d="M280 186h25"/>
+            </svg>
+          </figure>
+          <table class="osi-table" aria-label="Riconoscere il tipo di accesso">
+            <thead><tr><th scope="col">Accesso</th><th scope="col">Che cosa arriva alla presa</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">xDSL, per esempio ADSL</th><td>Il segnale viaggia sul <strong>doppino</strong>, una coppia di fili in rame. Nello schema ADSL parte dalla centrale.</td></tr>
+              <tr><th scope="row">FTTC</th><td>La fibra arriva all’<strong>armadio</strong>. L’ultimo tratto fino alla presa usa il doppino, spesso con VDSL.</td></tr>
+              <tr><th scope="row">FTTH</th><td>La fibra raggiunge la <strong>presa ottica dell’abitazione</strong>. Da lì un terminale ottico, integrato o separato dal router, riceve il segnale.</td></tr>
+            </tbody>
+          </table>
+          <details class="wan-reveal"><summary>Prova lampo · In casa vedo un cavo Ethernet. Che cosa controllo?</summary><p class="wan-copy">Guarda il cavo che arriva dall’operatore. Se arriva una fibra alla presa ottica, l’accesso è FTTH anche se, dopo il terminale ottico, usi Ethernet.</p></details>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="bilancio-fibra" data-num="02">
+        <header><h2>Tra due sedi · Quanto segnale rimane?</h2></header>
+        <p class="wan-copy">Il segnale si indebolisce lungo la fibra. Per capire se arriva alla sede B, confronta <strong>quanto perde la tratta</strong> con <strong>quanto possono sopportare i moduli</strong>.</p>
+
+        <nav class="fiber-study-nav" aria-label="In questa sezione">
+          <a href="#connessione-ottica">Percorso</a>
+          <a href="#componenti-fibra">Componenti</a>
+          <a href="#installazione-fibra">Installazione 3D</a>
+          <a href="#calcolo-fibra">Calcolo del margine</a>
+        </nav>
+
+        <div class="fiber-study-layout">
+          <section class="fiber-study-part" id="connessione-ottica" aria-labelledby="titolo-unioni-fibra">
+            <h3 id="titolo-unioni-fibra">Dove si uniscono le fibre</h3>
+            <div class="fiber-study-panel fiber-route-panel">
+              <ol class="fiber-route-points" aria-label="Esempio di collegamento fra le due sedi" role="list">
+                <li><span>Sede A</span><strong>Connessione LC</strong></li>
+                <li><span>Lungo la tratta</span><strong>Giunzione a fusione</strong></li>
+                <li><span>Sede B</span><strong>Connessione LC</strong></li>
+              </ol>
+              <div class="fiber-route-explanation">
+                <p><strong>Alle sedi.</strong> Puoi scollegare i connettori per sostituire un modulo o spostare un collegamento.</p>
+                <p><strong>Lungo la tratta.</strong> Un giunto a fusione unisce due spezzoni in modo permanente, per esempio dopo una riparazione. Un cavo continuo può fare a meno del giunto intermedio.</p>
+              </div>
+              <div class="fiber-takeaway">
+                <p><strong>Due connessioni e un giunto</strong> sulla stessa fibra. Puoi trovare un giunto anche vicino alla sede, quando il cavo di tratta è saldato a un corto spezzone con un connettore già montato.</p>
+              </div>
+              <p class="fiber-study-source"><a href="https://www.foa.org/tech/ref/OSP/term.html">FOA · Giunzioni e terminazioni</a></p>
+            </div>
+          </section>
+
+          <section class="fiber-study-part" id="componenti-fibra" aria-labelledby="titolo-componenti-fibra">
+            <h3 id="titolo-componenti-fibra">Connettori e giunti da vicino</h3>
+            <div class="fiber-join-plates">
+              <section aria-labelledby="titolo-lc">
+                <h4 id="titolo-lc">Connessione con connettori LC</h4>
+                <svg class="fiber-plate" viewBox="0 0 432 132" role="img" aria-labelledby="lc-plate-title lc-plate-desc">
+                  <title id="lc-plate-title">Esploso di una connessione LC simplex</title>
+                  <desc id="lc-plate-desc">Due connettori sono separati dall’adattatore centrale. La punta ceramica di ogni connettore entra nell’adattatore.</desc>
+                  <path class="plate-axis" d="M12 78H420"/>
+                  <g class="plate-lc-shell">
+                    <path d="M33 72h21l17-10h19v32H71L54 84H33zM90 55h52v46H90zM97 55l11-12 29 3v9"/>
+                    <path d="M399 72h-21l-17-10h-19v32h19l17-10h21zM342 55h-52v46h52zM335 55l-11-12-29 3v9"/>
+                  </g>
+                  <path class="plate-ceramic" d="M142 73h22v10h-22zM290 73h-22v10h22z"/>
+                  <path class="plate-adapter" d="M185 55h62v46h-62zM200 45h32v66h-32zM185 69h62v18h-62z"/>
+                  <path class="plate-fiber" d="M12 78h21m131 0h5m94 0h5m131 0h21"/>
+                  <path class="plate-leader" d="M105 29v15M156 105V86M216 29v15"/>
+                  <g class="plate-number"><text x="105" y="24">1</text><text x="156" y="121">2</text><text x="216" y="24">3</text></g>
+                </svg>
+                <ol class="fiber-plate-key">
+                  <li><strong>Corpo con linguetta</strong> · tiene il connettore agganciato.</li>
+                  <li><strong>Ferrula ceramica</strong> · la punta che tiene centrata la fibra.</li>
+                  <li><strong>Adattatore</strong> · allinea le due ferrule. Quando i due connettori sono accoppiati, conti <strong>una connessione</strong>.</li>
+                </ol>
+                <p>Per separare le fibre puoi sganciare i connettori. <a href="https://www.corning.com/catalog/coc/documents/standard-recommended-procedures/006-327.pdf#page=1">Corning · Connettore LC</a></p>
+              </section>
+              <section aria-labelledby="titolo-giunto">
+                <h4 id="titolo-giunto">Giunzione a fusione</h4>
+                <svg class="fiber-plate" viewBox="0 0 432 132" role="img" aria-labelledby="splice-plate-title splice-plate-desc">
+                  <title id="splice-plate-title">Esploso di una giunzione a fusione con manicotto</title>
+                  <desc id="splice-plate-desc">Due fibre scoperte si incontrano al centro. Sopra sono disegnati il manicotto trasparente e la barretta interna di rinforzo.</desc>
+                  <path class="plate-axis" d="M12 88H420"/>
+                  <path class="plate-lc-shell" d="M20 81h132v14H20zM280 81h132v14H280z"/>
+                  <path class="plate-fiber" d="M151 88h129"/>
+                  <circle cx="216" cy="88" r="5" class="plate-fusion"/>
+                  <rect x="142" y="28" width="148" height="28" rx="14" class="plate-adapter"/>
+                  <path class="plate-reinforcement" d="M152 45h128"/>
+                  <path class="plate-leader" d="M173 106V92M216 106V96M216 19v8"/>
+                  <g class="plate-number"><text x="173" y="122">1</text><text x="216" y="122">2</text><text x="216" y="16">3</text></g>
+                </svg>
+                <ol class="fiber-plate-key">
+                  <li><strong>Fibre scoperte</strong> · la giuntatrice allinea le due estremità di vetro.</li>
+                  <li><strong>Punto di fusione</strong> · un arco elettrico salda il vetro in modo permanente.</li>
+                  <li><strong>Manicotto termorestringente</strong> · si stringe con il calore e la barretta interna rinforza il punto saldato.</li>
+                </ol>
+                <p>Il manicotto si infila prima della fusione e si centra sul giunto dopo. <a href="https://www.corning.com/catalog/coc/documents/articles/LAN-340-EN.pdf#page=1">Corning · Protezione della giunzione</a></p>
+              </section>
+            </div>
+          </section>
+
+          <section class="fiber-study-part" id="installazione-fibra" aria-labelledby="titolo-installazione-fibra">
+            <h3 id="titolo-installazione-fibra">Segui l’installazione in 3D</h3>
+            <div class="fiber-3d" id="fiber-join-viewer">
+              <div class="fiber-3d-modes" role="group" aria-label="Componente da osservare">
+                <button type="button" class="btn btn-ghost" data-fiber-model="lc" aria-pressed="true">Connettori LC</button>
+                <button type="button" class="btn btn-ghost" data-fiber-model="splice" aria-pressed="false">Giunzione a fusione</button>
+              </div>
+              <svg id="fiber-join-scene" viewBox="0 0 720 226" role="img" aria-labelledby="fiber-scene-title fiber-scene-desc">
+                <title id="fiber-scene-title">Connessione LC da preparare</title>
+                <desc id="fiber-scene-desc">Due connettori con ferrule rivolte verso un adattatore centrale.</desc>
+                <g id="fiber-model-grid" aria-hidden="true"></g>
+                <g id="fiber-model-parts" aria-hidden="true"></g>
+              </svg>
+              <div class="fiber-3d-controls">
+                <button type="button" class="btn btn-primary" id="fiber-model-play">Avvia installazione</button>
+                <button type="button" class="btn btn-ghost" id="fiber-model-next">Passo successivo</button>
+                <button type="button" class="btn btn-ghost" id="fiber-model-reset" aria-pressed="false">Vista esplosa</button>
+                <label for="fiber-model-angle">Ruota la vista <input type="range" id="fiber-model-angle" min="-34" max="34" value="18" step="1"></label>
+              </div>
+              <div class="fiber-model-step" role="status">
+                <strong id="fiber-model-step-title">Preparazione dei connettori</strong>
+                <p id="fiber-model-status">Le ferrule sono protette dai cappucci.</p>
+              </div>
+              <p class="fiber-model-note">Colori e proporzioni sono illustrativi. I modelli mostrano una sola fibra.</p>
+            </div>
+          </section>
+
+          <section class="fiber-study-part" id="calcolo-fibra" aria-labelledby="titolo-calcolo-fibra">
+            <h3 id="titolo-calcolo-fibra">Calcola il margine</h3>
+            <div class="fiber-balance" role="group" aria-labelledby="fiber-balance-title">
+              <h4 class="fiber-example-title" id="fiber-balance-title">Esempio svolto · 4 km con la coppia B</h4>
+              <p>Due giunti uniscono gli spezzoni di fibra. Due connessioni accoppiano i connettori agli estremi della tratta.</p>
+              <ol class="fiber-balance-steps" role="list">
+                <li>
+                  <div><p class="fiber-calculation-label">Quanto perde la tratta?</p><p>Somma le perdite della fibra, dei giunti e delle connessioni.</p></div>
+                  <div class="fiber-balance-calculation">
+                    <p><span>Fibra</span><span>4 km × 0,35 dB/km</span><strong>1,40 dB</strong></p>
+                    <p><span>Giunti</span><span>2 × 0,10 dB</span><strong>0,20 dB</strong></p>
+                    <p><span>Connessioni</span><span>2 × 0,50 dB</span><strong>1,00 dB</strong></p>
+                    <p class="fiber-balance-total"><span>Perdita totale</span><strong>2,60 dB</strong></p>
+                  </div>
+                </li>
+                <li>
+                  <div><p class="fiber-calculation-label">Quanta perdita reggono i moduli?</p><p>Sottrai alla potenza minima di invio la sensibilità del ricevitore, cioè la potenza più bassa che riesce a leggere.</p></div>
+                  <div class="fiber-balance-equation">
+                    <span>Budget ottico</span>
+                    <p>−3 dBm − (−15 dBm) = <strong>12 dB</strong></p>
+                  </div>
+                </li>
+                <li>
+                  <div><p class="fiber-calculation-label">Quanta riserva resta?</p><p>Sottrai la perdita della tratta dal budget. Il margine deve essere di almeno <strong>2 dB</strong> in questo esercizio.</p></div>
+                  <div class="fiber-balance-equation">
+                    <span>Margine</span>
+                    <p>12 dB − 2,60 dB = <strong>9,40 dB</strong></p>
+                  </div>
+                </li>
+              </ol>
+              <div class="fiber-balance-bar" aria-hidden="true"><span></span><span></span></div>
+              <div class="fiber-balance-legend" aria-hidden="true">
+                <span><strong>2,60 dB</strong> usati dalla tratta</span><span><strong>9,40 dB</strong> di margine</span>
+              </div>
+              <div class="fiber-takeaway">
+                <p><strong>La coppia B va bene.</strong> Restano 9,40 dB di margine, più dei 2 dB richiesti. La tratta di 4 km rientra nella portata di 10 km e la coppia supporta 1 Gbit/s.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="simulatore" data-num="03">
+        <header><h2>Banco ottico · Segui la perdita lungo la tratta</h2></header>
+        <p class="wan-copy">Invia un impulso da una sede all’altra. Segui le perdite lungo la tratta, poi simula una riparazione e verifica quanto margine rimane.</p>
+        <section class="fiber-module-guide fiber-study-panel" aria-labelledby="titolo-moduli-banco">
+          <h3 id="titolo-moduli-banco">Scegli che cosa installi e che cosa deve fare il collegamento</h3>
+          <p>Una <strong>coppia di moduli ottici</strong> è composta da due dispositivi, uno in ciascuna sede. Ciascuno trasforma i dati del proprio apparato di rete in impulsi di luce per inviarli in fibra, e fa l’inverso quando li riceve.</p>
+          <table class="osi-table fiber-module-table">
+            <caption>Le tre coppie del banco ottico</caption>
+            <thead><tr><th scope="col">Coppia</th><th scope="col">Fibra ed esempio Ethernet</th><th scope="col">Velocità</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>Multimodale<small>1000BASE-SX</small></td><td>1&nbsp;Gbit/s</td></tr>
+              <tr><th scope="row">B</th><td>Monomodale<small>1000BASE-LX</small></td><td>1&nbsp;Gbit/s</td></tr>
+              <tr><th scope="row">C</th><td>Monomodale<small>10GBASE-LR</small></td><td>10&nbsp;Gbit/s</td></tr>
+            </tbody>
+          </table>
+          <p class="fiber-module-note">Nella fibra multimodale la luce può propagarsi in più modi. Nella monomodale se ne propaga uno solo. Le sigle in tabella sono esempi reali. Distanza e budget del banco sono valori didattici. <a href="https://www.cisco.com/c/en/us/td/docs/switches/datacenter/hw/nexus7000/installation/guide/cisco_nexus_7000_hardware_install/cisco_nexus_7000_hardware_install_chapter_0100.html">Cisco · Esempi di moduli ottici</a></p>
+          <p class="fiber-takeaway"><strong>Velocità da garantire</strong> è quella che serve al progetto. Se imposti 10 Gbit/s, la coppia B resta a 1 Gbit/s. Anche con un buon segnale, per quella richiesta serve una coppia da 10 Gbit/s come la C. Cambiare la richiesta lascia uguali le perdite della tratta.</p>
+        </section>
+        <div class="fiber-console" id="fiber-console">
+          <div class="fiber-instrument">
+            <div class="fiber-terminal-labels">
+              <strong>Sede A <small id="fiber-connect-a">1 connessione</small></strong>
+              <strong>Sede B <small id="fiber-connect-b">1 connessione</small></strong>
+            </div>
+            <div class="fiber-trace" id="fiber-trace" aria-hidden="true">
+              <span class="fiber-cable"></span><span class="fiber-travel"></span>
+              <span class="fiber-terminal fiber-terminal-start"></span>
+              <span class="fiber-terminal fiber-terminal-end"></span>
+              <span class="fiber-connectors fiber-connectors-start" id="fiber-connectors-a"></span>
+              <span class="fiber-connectors fiber-connectors-end" id="fiber-connectors-b"></span>
+              <span class="fiber-repair-zone" id="fiber-repair-zone" hidden></span>
+              <span id="fiber-markers"></span>
+              <span class="fiber-pulse" id="fiber-pulse" hidden></span>
+            </div>
+            <p class="fiber-scene-note"><span class="fiber-key-connector">Connessione</span><span>Giunto</span><span id="fiber-repair-key" hidden>Giunto di riparazione</span></p>
+            <div class="fiber-telemetry">
+              <div><span>Perdita dell’impulso</span><strong id="fiber-live-loss">0 dB</strong></div>
+              <p id="fiber-stage">Invia l’impulso o seguilo un passaggio alla volta.</p>
+            </div>
+            <div class="fiber-actions">
+              <button type="button" class="btn btn-primary" id="fiber-send">Invia impulso</button>
+              <button type="button" class="btn btn-ghost" id="fiber-step">Passo successivo</button>
+              <button type="button" class="btn btn-ghost" id="fiber-repair" aria-pressed="false">Simula riparazione</button>
+            </div>
+            <span class="fiber-sr-only" id="fiber-announcement" role="status"></span>
+          </div>
+          <div class="fiber-setup">
+            <div class="fiber-controls">
+              <label for="fiber-mode">Moduli ai due estremi
+                <select id="fiber-mode" aria-describedby="fiber-spec"><option value="short">A · 1 Gbit/s</option><option value="wide" selected>B · 1 Gbit/s</option><option value="fast">C · 10 Gbit/s</option></select>
+              </label>
+              <label for="fiber-rate">Velocità da garantire
+                <select id="fiber-rate"><option value="1">1 Gbit/s</option><option value="10">10 Gbit/s</option></select>
+              </label>
+              <label class="fiber-distance" for="fiber-distance"><span>Distanza</span> <output id="fiber-distance-value" for="fiber-distance">6 km</output>
+                <input id="fiber-distance" type="range" min="0.1" max="12" step="0.1" value="6">
+              </label>
+              <div class="fiber-points">
+                <label for="fiber-splices">Giunti iniziali<input id="fiber-splices" type="number" min="0" max="12" step="1" value="2"></label>
+                <label for="fiber-plugs">Connessioni<input id="fiber-plugs" type="number" aria-describedby="fiber-count-help" min="2" max="16" step="1" value="2"></label>
+              </div>
+              <p class="fiber-count-help" id="fiber-count-help">Conta i punti di accoppiamento: due connettori accoppiati fanno <a href="#connessione-ottica">una connessione</a>.</p>
+            </div>
+            <p class="fiber-spec" id="fiber-spec"></p>
+          </div>
+          <div class="fiber-results">
+            <dl class="fiber-readout">
+              <div><dt>Perdita totale</dt><dd id="fiber-loss">3,30 dB</dd></div>
+              <div><dt>Budget ottico</dt><dd id="fiber-budget">12 dB</dd></div>
+              <div><dt>Margine</dt><dd id="fiber-margin">8,70 dB</dd></div>
+            </dl>
+            <p class="fiber-comparison" id="fiber-comparison" hidden></p>
+            <p id="fiber-result" class="fiber-result"><strong id="fiber-state" data-state="pass">Collegamento adatto</strong> <span id="fiber-verdict"></span></p>
+          </div>
+        </div>
+        <section class="fiber-profile" id="fiber-profile" aria-labelledby="fiber-profile-title">
+          <h3 id="fiber-profile-title">Grafico delle perdite</h3>
+          <p id="fiber-profile-note">La scala si adatta alla tratta. Le pendenze mostrano la perdita nella fibra e i gradini quella nei punti di unione.</p>
+          <div class="fiber-profile-body" id="fiber-profile-body">
+            <svg class="fiber-graph" viewBox="0 0 720 254" role="img" aria-labelledby="fiber-title fiber-description">
+              <title id="fiber-title">Perdita ottica lungo la tratta</title>
+              <desc id="fiber-description">Il tracciato scende in corrispondenza delle perdite. Le due soglie indicano il budget e il limite con il margine richiesto.</desc>
+              <g fill="none" stroke="#506080" stroke-width="1" opacity=".65">
+                <path d="M65 36h610M65 79h610M65 122h610M65 165h610M65 208h610M65 36v172M675 36v172"/>
+                <path id="fiber-limit-line" d="" stroke="#ffc37b" stroke-dasharray="6 6" stroke-width="2"/>
+                <path id="fiber-budget-line" d="" stroke="#ff9caa" stroke-dasharray="6 6" stroke-width="2"/>
+              </g>
+              <path id="fiber-area" fill="#6de5d8" fill-opacity=".09"/>
+              <path id="fiber-path" fill="none" stroke="#7eeadd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <g id="fiber-joints" fill="#dfc5ff"></g>
+              <g font-family="system-ui,sans-serif" fill="#d9e3fb" font-size="16">
+                <text x="65" y="23">Perdita accumulata (dB)</text><text x="65" y="238">Sede A</text><text x="675" y="238" text-anchor="end">Sede B</text>
+                <text x="55" y="41" text-anchor="end">0</text><g id="fiber-ticks" text-anchor="end"></g>
+              </g>
+            </svg>
+            <div class="fiber-key"><span>Fibra</span><span class="fiber-key-connector">Connessione</span><span class="fiber-key-joint">Giunto</span><span id="fiber-key-limit">Limite con riserva</span><span id="fiber-key-budget">Budget ottico</span></div>
+            <p id="fiber-breakdown" class="fiber-breakdown"></p>
+            <p class="fiber-graph-guide">I quadrati azzurri mostrano le connessioni di ciascuna sede sommate in un solo gradino. Ogni connessione vale 0,50 dB e ogni giunto 0,10 dB.</p>
+            <div class="fiber-profile-explain">
+              <div id="fiber-joint-detail">
+                <h4 id="fiber-joint-title">Ingrandimento di un giunto</h4>
+                <div class="fiber-joint-zoom">
+                  <span><small>Prima</small><strong id="fiber-joint-before"></strong></span>
+                  <span class="fiber-zoom-step" aria-hidden="true"></span>
+                  <span><small>Dopo</small><strong id="fiber-joint-after"></strong></span>
+                </div>
+                <p>Un giunto aggiunge <strong>0,10 dB</strong>. Una connessione aggiunge <strong>0,50 dB</strong>.</p>
+              </div>
+              <div>
+                <h4>Come si scelgono le due soglie</h4>
+                <p><strong>Budget ottico:</strong> potenza minima di invio meno sensibilità del ricevitore. È la massima perdita sopportata nel modello.</p>
+                <p id="fiber-budget-rule" class="fiber-rule-value"></p>
+                <p><strong>Limite con riserva:</strong> dal budget togliamo 2 dB per mantenere una riserva anche se in futuro si aggiungono perdite, per esempio dopo una riparazione.</p>
+                <p id="fiber-limit-rule" class="fiber-rule-value"></p>
+                <p id="fiber-threshold-note"></p>
+              </div>
+            </div>
+          </div>
+          <p class="wan-copy fiber-profile-source">I valori dei moduli sono didattici. In un progetto reale si leggono la potenza di invio e la sensibilità dalla scheda degli apparati. <a href="https://www.foa.org/tech/lossbudg.htm">FOA · Bilancio ottico</a></p>
+        </section>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="curiosita" data-num="04">
+        <aside class="box-curiosity" aria-labelledby="titolo-curiosita">
+          <h2 class="box-curiosity-title" id="titolo-curiosita">Curiosità · Riparare il cavo consuma margine?</h2>
+          <div class="box-curiosity-content">
+            <p>Durante uno scavo si interrompe la fibra. Per sostituire il pezzo danneggiato servono due giunti in più. La distanza rimane quasi uguale. Cambia qualcosa nel bilancio?</p>
+            <details class="wan-reveal"><summary>Mostra soluzione</summary>
+              <p>Sì. Nel simulatore i due giunti aggiungono <strong>0,20 dB</strong> anche se lasci fissa la distanza. Il margine diminuisce dello stesso valore. La riserva serve anche per interventi del genere. <a href="https://www.foa.org/tech/ref/OSP/design.html">FOA · Margine e riparazioni della fibra</a></p>
+            </details>
+          </div>
+        </aside>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="esercizio" data-num="05">
+        <header><h2>Esercizio pratico · Tre tratte per arrivare in sede</h2></header>
+        <div class="fiber-study-panel fiber-exercise-statement">
+          <p class="wan-copy">Collega le due LAN con tre tratte da <strong>2 km</strong>, due giunti e due connessioni. All’inizio serve <strong>1 Gbit/s</strong> con almeno <strong>2 dB</strong> di riserva. Il consorzio ha a disposizione le coppie A e B. In seguito vuole passare a 10 Gbit/s e può acquistare la coppia C.</p>
+          <ol class="wan-flow" role="list">
+            <li><strong>A</strong><span>Multimodale · 1 Gbit/s · portata 0,55 km</span></li>
+            <li><strong>B</strong><span>Monomodale · 1 Gbit/s · portata 10 km</span></li>
+            <li><strong>C</strong><span>Monomodale · 10 Gbit/s · portata 10 km</span></li>
+          </ol>
+          <h3>La consegna</h3>
+          <ol class="wan-copy">
+            <li>Scegli A o B. Per la scelta calcola perdita totale e margine e controlla distanza e velocità.</li>
+            <li>Con la stessa fibra e lo stesso percorso, verifica se C è sufficiente per passare a 10 Gbit/s. Che cosa va controllato anche agli estremi?</li>
+          </ol>
+          <button type="button" class="btn btn-primary" id="fiber-exercise">Carica le tre tratte nel banco ottico</button>
+        </div>
+        <details class="wan-reveal wan-visual fiber-solution">
+          <summary>Mostra soluzione</summary>
+          <div class="fiber-solution-layout">
+            <section aria-labelledby="fiber-first-install">
+              <h3 id="fiber-first-install">Prima installazione · Scegli B</h3>
+              <p>La coppia A copre solo 0,55 km. La B copre i 6 km della tratta e offre 1 Gbit/s.</p>
+              <dl class="fiber-solution-math">
+                <div><dt>Perdita totale</dt><dd>6 × 0,35 + 2 × 0,10 + 2 × 0,50 = <strong>3,30 dB</strong></dd></div>
+                <div><dt>Margine con B</dt><dd>12 − 3,30 = <strong>8,70 dB</strong></dd></div>
+              </dl>
+              <p class="fiber-takeaway">Il margine supera i 2 dB richiesti.</p>
+            </section>
+            <section aria-labelledby="fiber-upgrade">
+              <h3 id="fiber-upgrade">Passaggio a 10 Gbit/s · Scegli C</h3>
+              <p>La coppia C copre i 6 km e raggiunge 10 Gbit/s. Nel modello usa la stessa fibra, quindi la perdita resta 3,30 dB.</p>
+              <dl class="fiber-solution-math">
+                <div><dt>Margine con C</dt><dd>10 − 3,30 = <strong>6,70 dB</strong></dd></div>
+              </dl>
+              <p class="fiber-takeaway">Il margine supera i 2 dB richiesti. Verifica che i due moduli siano compatibili con la fibra e che entrambi gli apparati supportino 10 Gbit/s.</p>
+            </section>
+          </div>
+        </details>
+        <details class="wan-reveal wan-sources"><summary>Quesito collegato · Fibra fra due LAN</summary><p>Progetta un collegamento in fibra fra due reti locali con tre tratte da 2 km. Valuta attenuazione e banda e motiva la scelta della fibra, dei dispositivi ottici e degli apparati terminali.</p><p><small>Straordinaria 2025, quesito 2, riformulato. I dati dei moduli e i risultati del nostro esercizio sono un esempio didattico.</small></p></details>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section lim-slide lim-recap" id="riepilogo" aria-labelledby="titolo-riepilogo">
+        <div class="lim-stage lim-stage-summary"><h2 id="titolo-riepilogo">Da ricordare</h2>
+          <ul class="lim-summary fiber-recap-list" role="list">
+            <li><strong>Dove arriva la fibra?</strong><span>FTTC fino all’armadio, FTTH fino alla presa ottica.</span></li>
+            <li><strong>Dove si perde segnale?</strong><span>Lungo la fibra, nei giunti e nelle connessioni.</span></li>
+            <li><strong>La tratta basta?</strong><span>Controlla margine, portata e velocità.</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
+        <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2><div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<template data-presentation data-presentation-title="Ripasso pratico della fibra">
+  <section class="presenter-slide lim-slide lim-opening" tabindex="-1" inert><div class="lim-stage"><div>
+    <p class="lim-type">Lezione 2.3</p><h2>La fibra basta per collegare due sedi?</h2><p>Una rete in fibra arriva fino all’armadio, un’altra fino alla presa. Dove cambia il mezzo?</p></div>
+    <div class="lim-visual"><ol class="lim-diagram"><li><strong>ADSL</strong><span> · doppino dalla centrale</span></li><li><strong>FTTC</strong><span> · fibra fino all’armadio</span></li><li><strong>FTTH</strong><span> · fibra fino a casa</span></li></ol></div></div></section>
+  <section class="presenter-slide lim-slide" tabindex="-1" inert><div class="lim-stage"><div><h2>Quanto segnale rimane?</h2><p>La fibra introduce una perdita lungo tutta la distanza. Ogni giunto e ogni connessione aggiungono una perdita nel punto di unione.</p></div>
+    <div class="lim-visual"><ol class="lim-diagram"><li><strong>Perdite</strong><span> · fibra + giunti + connessioni</span></li><li><strong>Budget</strong><span> · perdita massima sopportata</span></li><li><strong>Margine</strong><span> · budget − perdite</span></li></ol></div></div></section>
+  <section class="presenter-slide lim-slide fiber-lim" tabindex="-1" inert><div class="lim-stage lim-stage-summary"><h2>Banco ottico · Segui l’impulso</h2><div data-presentation-demo="fiber-console"></div></div></section>
+  <section class="presenter-slide lim-slide fiber-join-lim" tabindex="-1" inert><div class="lim-stage lim-stage-summary"><h2>Connettori e giunzioni</h2><div data-presentation-demo="fiber-join-viewer"></div></div></section>
+  <section class="presenter-slide lim-slide lim-curiosity" tabindex="-1" inert><div class="lim-stage"><div><p class="lim-curiosity-label">Curiosità</p><h2>Riparare il cavo consuma margine?</h2><p class="lim-example">Due giunti in più, stessa distanza. Quanto cambia la riserva?</p></div>
+    <div class="lim-visual"><button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-fiber-curiosity">Mostra soluzione</button><div class="lim-solution" id="lim-fiber-curiosity" hidden><h3>Soluzione guidata</h3><p>Nel nostro modello ogni giunto costa 0,10 dB. Due giunti riducono il margine di 0,20 dB.</p></div></div></div></section>
+  <section class="presenter-slide lim-slide lim-challenge" tabindex="-1" inert><div class="lim-stage"><div><h2>Sfida alla classe</h2><p>Tre tratte da 2 km, due giunti e due connessioni. B arriva a 10 km e porta 1 Gbit/s. C arriva a 10 km e porta 10 Gbit/s. Richiediamo 2 dB di margine.</p><p class="lim-example">Le perdite valgono 3,30 dB. C ha un budget di 10 dB. Possiamo passare a 10 Gbit/s con C? Che cosa va controllato agli estremi?</p></div>
+    <div class="lim-visual"><button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-fiber-challenge">Mostra soluzione</button><div class="lim-solution" id="lim-fiber-challenge" hidden><h3>Soluzione guidata</h3><p>Sì nel modello. 10 − 3,30 = 6,70 dB, sopra i 2 dB richiesti. I 6 km sono entro portata. Moduli ottici e apparati terminali devono essere compatibili e supportare 10 Gbit/s.</p></div></div></div></section>
+  <section class="presenter-slide lim-slide lim-recap fiber-recap" tabindex="-1" inert><div class="lim-stage lim-stage-summary"><h2>Da ricordare</h2><ul class="lim-summary fiber-recap-list" role="list">
+            <li><strong>Dove arriva la fibra?</strong><span>FTTC fino all’armadio, FTTH fino alla presa ottica.</span></li>
+            <li><strong>Dove si perde segnale?</strong><span>Lungo la fibra, nei giunti e nelle connessioni.</span></li>
+            <li><strong>La tratta basta?</strong><span>Controlla margine, portata e velocità.</span></li>
+          </ul></div></section>
+</template>
+<script src="../../assets/js/app.js"></script>
+<script src="../../modulo2/simulatore-fibra.js"></script>
+<script src="../../modulo2/componenti-fibra-3d.js"></script>
+<script>
+  QuizEngine.init("quizContainer", [
+  {
+    "question": "La fibra termina nell’armadio e il doppino arriva in casa. Qual è l’accesso?",
+    "answers": [
+      {
+        "text": "FTTH",
+        "correct": false
+      },
+      {
+        "text": "FTTC",
+        "correct": true
+      },
+      {
+        "text": "ADSL da centrale",
+        "correct": false
+      },
+      {
+        "text": "Sempre Ethernet",
+        "correct": false
+      }
+    ],
+    "explain_correct": "In FTTC l’ultimo tratto usa il doppino.",
+    "explain_wrong": "In FTTC l’ultimo tratto usa il doppino."
+  },
+  {
+    "question": "Quale somma rappresenta la perdita totale nel nostro modello?",
+    "answers": [
+      {
+        "text": "Fibra + giunti + connessioni",
+        "correct": true
+      },
+      {
+        "text": "Budget + margine",
+        "correct": false
+      },
+      {
+        "text": "Distanza + velocità",
+        "correct": false
+      },
+      {
+        "text": "Solo perdita in fibra",
+        "correct": false
+      }
+    ],
+    "explain_correct": "Alla perdita lungo la fibra si sommano giunti e connessioni.",
+    "explain_wrong": "Alla perdita lungo la fibra si sommano giunti e connessioni."
+  },
+  {
+    "question": "Il budget è 12 dB e la perdita totale 3,30 dB. Quanto margine rimane?",
+    "answers": [
+      {
+        "text": "15,30 dB",
+        "correct": false
+      },
+      {
+        "text": "3,30 dB",
+        "correct": false
+      },
+      {
+        "text": "8,70 dB",
+        "correct": true
+      },
+      {
+        "text": "12 dB",
+        "correct": false
+      }
+    ],
+    "explain_correct": "Il margine è 12 − 3,30 = 8,70 dB.",
+    "explain_wrong": "Il margine è 12 − 3,30 = 8,70 dB."
+  },
+  {
+    "question": "Il margine è sufficiente, ma la tratta supera la portata dichiarata. Che cosa concludi?",
+    "answers": [
+      {
+        "text": "Il collegamento va bene comunque",
+        "correct": false
+      },
+      {
+        "text": "Basta alzare la velocità",
+        "correct": false
+      },
+      {
+        "text": "Conta solo la perdita dei connettori",
+        "correct": false
+      },
+      {
+        "text": "La coppia va cambiata o la tratta ridisegnata",
+        "correct": true
+      }
+    ],
+    "explain_correct": "Margine, distanza e velocità devono risultare tutti adatti.",
+    "explain_wrong": "Margine, distanza e velocità devono risultare tutti adatti."
+  },
+  {
+    "question": "Aggiungi due giunti da 0,10 dB senza cambiare la distanza. Che cosa accade?",
+    "answers": [
+      {
+        "text": "Il margine diminuisce di 0,20 dB",
+        "correct": true
+      },
+      {
+        "text": "Il margine aumenta di 0,20 dB",
+        "correct": false
+      },
+      {
+        "text": "Il budget aumenta di 0,20 dB",
+        "correct": false
+      },
+      {
+        "text": "La perdita rimane uguale",
+        "correct": false
+      }
+    ],
+    "explain_correct": "Le perdite crescono di 0,20 dB e il budget resta uguale, quindi il margine diminuisce di 0,20 dB.",
+    "explain_wrong": "Le perdite crescono di 0,20 dB e il budget resta uguale, quindi il margine diminuisce di 0,20 dB."
+  }
+]);
+</script>
+<script src="../../assets/js/annotazioni.js" defer></script>
+</body>
+</html>

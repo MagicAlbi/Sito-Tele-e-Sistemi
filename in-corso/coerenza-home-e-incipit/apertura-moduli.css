@@ -1,0 +1,128 @@
+.wifi-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 24%, 14.5rem);
+  align-items: center;
+  column-gap: clamp(1rem, 1.8vw, 1.5rem);
+  row-gap: 1.35rem;
+  margin-bottom: clamp(1.45rem, 3vw, 2.5rem);
+  padding: clamp(1.2rem, 3.8vw, 2.5rem);
+}
+
+.module-one .wifi-opening .lesson-title-h1 {
+  color: var(--m1);
+  font-size: clamp(1.95rem, 4vw, 3.35rem);
+  margin-bottom: .65rem;
+}
+
+.wifi-question {
+  color: var(--text);
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
+  font-weight: 650;
+  line-height: 1.35;
+  margin-bottom: .35rem;
+}
+
+.wifi-opening .lesson-subtitle { margin-bottom: 1.1rem; }
+.wifi-opening .btn { min-height: 44px; }
+
+.wifi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.wifi-actions .btn { padding-inline: .45rem; }
+
+.wifi-preview {
+  display: block;
+  padding: .45rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-lg);
+  text-decoration: none;
+}
+
+.wifi-preview:hover { color: var(--text); border-color: var(--wan-accent, var(--m1)); text-decoration: none; }
+.wifi-preview:focus-visible { outline: 2px solid var(--wan-accent, var(--m1)); outline-offset: 3px; }
+
+.wifi-preview-map { position: relative; }
+
+.wifi-preview-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--r-lg) - .35rem);
+}
+
+.wifi-point {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  background: #10233c;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  font-size: .64rem;
+  font-weight: 800;
+}
+
+.wifi-point--ap { left: 46%; top: 25%; border-color: #9af4ff; }
+.wifi-point--probe { left: 82%; top: 68.75%; }
+
+.wifi-preview-title {
+  display: block;
+  padding: .45rem .25rem .25rem;
+  font-size: .8rem;
+  text-wrap: balance;
+  font-weight: 700;
+}
+
+.wifi-action {
+  gap: .3rem;
+  color: var(--text);
+}
+
+.wifi-action--lab { --wifi-icon-color: var(--m1); }
+.wifi-action--quiz { --wifi-icon-color: #b6a5ff; }
+.wifi-action--calc { --wifi-icon-color: #77d9b8; }
+
+[data-theme="light"] .wifi-action--quiz { --wifi-icon-color: #6649ac; }
+[data-theme="light"] .wifi-action--calc { --wifi-icon-color: #06745d; }
+
+.wifi-action-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  color: var(--wifi-icon-color, var(--m1));
+}
+
+.module-one .module-card[data-lesson-id] .module-card-title { flex: 1; min-width: 0; }
+
+.wifi-topic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+}
+
+.wifi-topic .wifi-action-icon,
+.wifi-activity-symbol .wifi-action-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.wifi-action--assessment { --wifi-icon-color: var(--warning); }
+
+@media (max-width: 650px) {
+  .wifi-opening { grid-template-columns: 1fr; }
+  .wifi-preview { width: min(100%, 16rem); }
+}
+
+.wifi-action--wan { --wifi-icon-color: var(--wan-contrast); }
+.wifi-preview-title--wan { display: flex; align-items: center; gap: .4rem; }
+.wifi-preview-map img { aspect-ratio: 5 / 3; object-fit: cover; }

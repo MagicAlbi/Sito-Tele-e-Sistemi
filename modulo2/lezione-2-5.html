@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
   <link rel="stylesheet" href="simulatore-routing.css">
   <link rel="stylesheet" href="larghezza-paragrafi.css">
+  <link rel="stylesheet" href="../assets/css/annotazioni.css">
 </head>
 <body class="module-two route-lesson" data-lesson-id="m2-5">
 <div class="app-layout">
@@ -73,7 +74,7 @@
       <div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:0%"></div></div>
     </div>
   </nav>
-  <main class="main-content wan-study wan-lesson route-study">
+  <main data-lesson-annotations="m2-5" class="main-content wan-study wan-lesson route-study">
     <div class="content-wrap">
       <header class="lesson-intro-hero">
         <div>
@@ -83,6 +84,10 @@
         </div>
         <img src="../assets/img/wan-routing-dirama.svg" alt="" width="210" height="180">
       </header>
+      <div class="lesson-prereq lesson-intro-prereq">
+        <span class="lesson-prereq-icon" aria-hidden="true">🧠</span>
+        <div><strong>Concetti cardine.</strong> Una LAN collega i dispositivi della stessa sede. Per raggiungere un’altra rete, il pacchetto passa al router portando l’indirizzo IP di destinazione.</div>
+      </div>
       <section class="lesson-summary" aria-labelledby="titolo-obiettivi">
         <h2 id="titolo-obiettivi">In questa lezione</h2>
         <ul>
@@ -456,5 +461,6 @@
 </template>
 <script src="../assets/js/app.js"></script>
 <script src="simulatore-routing.js"></script>
+<script src="../assets/js/annotazioni.js" defer></script>
 </body>
 </html>
