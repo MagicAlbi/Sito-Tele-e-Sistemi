@@ -110,14 +110,17 @@
       <label id="importa-copia" hidden>Importa copia di emergenza
         <input id="file-copia" type="file" accept=".verifica">
       </label>
-      <label id="scelta-consegna">Consegna <select id="esempio"></select></label>
-      <button class="btn btn-ghost" id="stampa-tutte" type="button" disabled hidden>Stampa tutte le consegne</button>
-      <button class="btn btn-primary" id="stampa" type="button" disabled hidden>Stampa / Salva in PDF</button>
     </div>
     <p id="stato-docente" class="scheda-comandi" role="status"></p>
     <p id="stato-importazione" class="scheda-comandi" role="status"></p>
+    <div class="scheda-comandi" id="revisione-consegne" hidden>
+      <label id="scelta-consegna" for="esempio">Consegna <select id="esempio"></select></label>
+      <button class="btn btn-ghost" id="stampa-tutte" type="button" disabled hidden>Stampa tutte le consegne</button>
+      <button class="btn btn-primary" id="stampa" type="button" disabled hidden>Stampa / Salva in PDF</button>
+    </div>
+    <p id="esito-stampa" role="status"></p>
     <div id="consegna"></div>
-    <div id="stampa-classe"></div>
+    <div id="stampa-classe" class="scheda-stampabile"></div>
     <form class="scheda-comandi" method="post" action="/docente/esci"><button class="btn btn-ghost">Esci</button></form>
     <p id="torna-home" class="scheda-comandi"><a href="https://magicalbi.github.io/Sito-Tele-e-Sistemi/">← Home di Telecomunicazioni 5A</a></p>
   </main>

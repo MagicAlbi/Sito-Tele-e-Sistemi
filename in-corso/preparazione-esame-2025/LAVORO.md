@@ -5,6 +5,7 @@
 - **Controlli.** Collegare ogni punto obbligatorio e ogni quesito a scelta a una lezione, un laboratorio o un ripasso. Distinguere i richiami di Sistemi e Reti e TPSIT. Verificare i collegamenti e l’effettiva copertura nei materiali.
 - **Esito del 25 novembre 2026.** Censiti nella mappa i 12 punti obbligatori e i 12 quesiti a scelta. Le tre tracce e le tre programmazioni TPSIT archiviate coincidono con gli originali.
 - **Prossimo passo.** Durante lo sviluppo dei moduli successivi Codex integra gli argomenti nelle lezioni, nei laboratori e negli esercizi, aggiorna la mappa con i materiali effettivi e verifica la copertura prima delle simulazioni.
+- **Archivio nelle bozze.** Le copie dei tre PDF ITTL A045 sono in [tracce/](tracce/README.md). Verificati intestazione, sessione e corrispondenza delle copie con i file scaricati. L’indice distingue la copertura già esercitabile da quella parziale o prevista sui 24 punti.
 
 ## Bozze dei moduli 1 e 2
 

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Protocolli di linea | Telecomunicazioni 5A</title>
+  <title>Da una misura a un messaggio trasmesso | Telecomunicazioni 5A</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/modulo2.css">
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
-  <link rel="stylesheet" href="../assets/css/esercizi-numerici.css">
-  <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
+  <link rel="stylesheet" href="simulatore-trama.css">
+  <link rel="stylesheet" href="larghezza-paragrafi.css">
 </head>
-<body class="module-two" data-lesson-id="m2-4">
+<body class="module-two frame-lesson" data-lesson-id="m2-4">
 <div class="app-layout">
   <header class="site-header">
     <a href="../index.html" class="logo-link">
@@ -20,7 +20,7 @@
     <nav class="header-breadcrumb" aria-label="Percorso">
       <a href="../index.html">Home</a><span aria-hidden="true">›</span>
       <a href="index.html">Modulo 2</a><span aria-hidden="true">›</span>
-      <span class="current" aria-current="page">Lezione 2.4</span>
+      <span class="current" aria-current="page">Bozza 2.4</span>
     </nav>
     <div class="header-actions">
       <button type="button" class="btn btn-present" data-present>Presenta <span class="wan-present-lim">sulla LIM</span></button>
@@ -50,13 +50,13 @@
         <a href="lezione-2-4.html" aria-current="page"><span class="lesson-num">2.4</span><span class="lesson-title">Protocolli di linea</span><span class="lesson-check" aria-hidden="true"></span></a>
       </li>
       <li data-lesson="m2-5">
-        <a href="lezione-2-5.html"><span class="lesson-num">2.5</span><span class="lesson-title">Primo routing</span><span class="lesson-check" aria-hidden="true"></span></a>
+        <a href="lezione-2-5.html"><span class="lesson-num">2.5</span><span class="lesson-title">Indirizzi e percorso dei dati</span><span class="lesson-check" aria-hidden="true"></span></a>
       </li>
     </ul>
     <span class="sidebar-section-title">Pratica e verifiche</span>
     <ul class="sidebar-nav">
       <li>
-        <a href="lab-routing.html"><span class="lesson-num" aria-hidden="true">🔬</span><span class="lesson-title">Laboratorio di routing</span></a>
+        <a href="lab-routing.html"><span class="lesson-num" aria-hidden="true">🔬</span><span class="lesson-title">Segui il pacchetto</span></a>
       </li>
       <li>
         <a href="allenamento.html"><span class="lesson-num" aria-hidden="true">🎯</span><span class="lesson-title">Test di allenamento</span></a>
@@ -73,173 +73,332 @@
       <div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:0%"></div></div>
     </div>
   </nav>
-  <main class="main-content wan-study wan-lesson">
+  <main class="main-content wan-study wan-lesson frame-study">
     <div class="content-wrap">
+
+      <svg class="frame-drawing-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+        <defs>
+          <symbol id="frame-field" viewBox="0 0 96 62">
+            <path d="M5 51h86M12 51l14-10m1 10 14-10m1 10 14-10m1 10 14-10m1 10 14-10" class="frame-guide"/>
+            <path d="M48 51V30M41 51V30"/><rect x="34" y="13" width="21" height="18" rx="4" class="frame-shape"/>
+            <path d="M40 23h3l2-4 3 6 2-2h1M59 16a8 8 0 0 1 0 12m6-17a15 15 0 0 1 0 22" class="frame-signal"/>
+          </symbol>
+          <symbol id="frame-router" viewBox="0 0 96 62">
+            <path d="M8 49h80M13 54h70" class="frame-guide"/><path d="M20 24 31 16h47l-11 8Zm47 0 11-8v22L67 45Z" class="frame-shape"/>
+            <rect x="19" y="24" width="48" height="21" rx="3" class="frame-shape"/><path d="M29 33h11v5H29zm15 0h11v5H44zM81 35h10m-3-3 3 3-3 3M5 35h11" class="frame-signal"/>
+          </symbol>
+          <symbol id="frame-screen" viewBox="0 0 96 62">
+            <path d="M9 49h78M15 54h66" class="frame-guide"/><rect x="20" y="12" width="56" height="31" rx="4" class="frame-shape"/>
+            <path d="M43 43v6m10-6v6M27 29h9l5-8 6 13 5-5h16" class="frame-signal"/>
+          </symbol>
+        </defs>
+      </svg>
+
       <header class="lesson-intro-hero">
         <div>
-          <div class="lesson-intro-meta">
-            <p class="lesson-intro-topic">Lezione 2.4 · HDLC · PPP</p>
-          </div>
-          <h1 class="lesson-title-h1">Protocolli di linea</h1>
-          <p class="lesson-subtitle">Anche quando il segnale arriva, i due apparati devono trovare i confini delle trame, riconoscere gli errori e concordare le regole del collegamento. Leggi gli schemi e prova a capire in quale fase si ferma una sessione PPP.</p>
+          <div class="lesson-intro-meta"><p class="lesson-intro-topic">Lezione 2.4 · Protocolli di linea</p></div>
+          <h1 class="lesson-title-h1">Da una misura a un messaggio trasmesso</h1>
+          <p class="lesson-subtitle">Alle 08:15 il sensore 7 del consorzio rileva <strong>23&nbsp;°C</strong>. Che cosa deve arrivare alla sede perché il programma possa leggere correttamente la misura?</p>
         </div>
-        <img src="../assets/img/indice-nodi-wan.svg" alt="" width="200" height="252">
+        <img src="../assets/img/wan-protocolli-trama.svg" alt="" width="210" height="180">
       </header>
-      <div class="lesson-prereq lesson-intro-prereq">
-        <span class="lesson-prereq-icon" aria-hidden="true">🧠</span>
-        <div><strong>Concetti collegati.</strong> Bit e segnale sono il punto di partenza della 2.1. Al livello di collegamento, i bit si organizzano in trame che possono contenere un pacchetto del livello di rete.</div>
-      </div>
-      <section class="lesson-summary" aria-labelledby="obiettivo">
-        <h2 id="obiettivo">In questa lezione</h2>
+      <section class="lesson-summary" aria-labelledby="titolo-obiettivi">
+        <h2 id="titolo-obiettivi">In questa lezione</h2>
         <ul>
-          <li><span aria-hidden="true">🧩</span><p><strong>Anatomia di una trama.</strong> Riconoscerai i delimitatori di una trama HDLC e il controllo FCS per rilevare gli errori. Nel banco prova vedrai dove vengono inseriti gli zeri quando i dati rischiano di imitare il delimitatore.</p></li>
-          <li><span aria-hidden="true">🔬</span><p><strong>Una sessione PPP da far partire.</strong> Seguirai la negoziazione del collegamento, l’eventuale verifica dell’identità e la configurazione di IPv4. Nella missione indicherai quale passaggio controllare quando la comunicazione si ferma.</p></li>
-          <li><span aria-hidden="true">🧮</span><p><strong>Dati e campi di servizio.</strong> Calcolerai quale percentuale della trama è effettivamente occupata dalle informazioni da trasportare.</p></li>
+          <li><span aria-hidden="true">📋</span><p><strong>Prepara il messaggio.</strong> Scegli che cosa scrivere e quanto spazio riservare a ogni dato.</p></li>
+          <li><span aria-hidden="true">🔌</span><p><strong>Segui la misura sul collegamento.</strong> Riconosci il messaggio e ciò che la linea gli aggiunge.</p></li>
+          <li><span aria-hidden="true">🎯</span><p><strong>Conta i bit.</strong> Confronta lo spazio dei dati con il totale della trama.</p></li>
         </ul>
       </section>
-      <section class="slide wan-lesson-section" id="trama" data-num="01">
-        <header><h2>1. Dai bit alla trama</h2><p class="wan-lead">Uno stesso collegamento può trasportare molte unità di dati in successione.</p></header>
-        <figure class="wan-visual"><svg class="wan-drawing" viewBox="0 0 520 226" role="img" aria-label="Trama HDLC schematica. Flag, indirizzo e controllo, dati, FCS e flag."><text class="violet" x="24" y="48" font-size="23">Una trama sul collegamento</text><rect class="outline" x="24" y="74" width="59" height="66" rx="7"/><text class="ink" x="53.5" y="113" text-anchor="middle" font-size="18">Flag</text><rect class="outline" x="84" y="74" width="107" height="66" rx="7"/><text class="ink" x="137.5" y="113" text-anchor="middle" font-size="18">Ind. / ctrl</text><rect class="segment" x="192" y="74" width="141" height="66" rx="7"/><text class="ink" x="262.5" y="113" text-anchor="middle" font-size="18">Dati</text><rect class="segment" x="334" y="74" width="86" height="66" rx="7"/><text class="teal" x="377" y="113" text-anchor="middle" font-size="18">FCS</text><rect class="outline" x="421" y="74" width="68" height="66" rx="7"/><text class="ink" x="455" y="113" text-anchor="middle" font-size="18">Flag</text><path class="return" d="M375 147v27"/><text class="teal" x="320" y="196" font-size="19">Verifica errori</text></svg><figcaption>Formato HDLC didattico. Dimensioni dei campi schematiche.</figcaption></figure>
-        <div class="wan-copy"><p>In un collegamento punto-punto il livello di linea incapsula un pacchetto in una <strong>trama</strong>. L’apparato a valle identifica i confini, interpreta i campi e verifica la trama prima di passarne il contenuto al livello superiore.</p><p>Nel formato <strong>HDLC</strong> didattico i flag segnano i confini. Indirizzo e controllo dipendono dalla modalità. Il campo informazione contiene i dati quando previsto. L’<strong>FCS</strong> è una sequenza calcolata per rilevare errori: il ricevitore ricalcola e confronta. Una trama con verifica fallita viene scartata. La rilevazione da sola non ripara gli errori.</p></div>
+      <hr>
+      <section class="slide wan-lesson-section" id="messaggio">
+        <header><h2>Dal campo alla sede · Che cosa manca al numero 23?</h2></header>
+        <p class="wan-copy">Nella 2.3 abbiamo verificato che il collegamento tra le sedi è adatto. Adesso seguiamo quello che ci deve passare sopra: la misura di un sensore del consorzio.</p>
+        <figure class="frame-panel frame-route-panel">
+
+          <ol class="frame-route" aria-label="Percorso della misura dal campo alla sede" role="list">
+            <li><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-field"/></svg><strong>Nel campo</strong><span>Il sensore misura 23 °C.</span></li>
+            <li><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-router"/></svg><strong>All’apparato di raccolta</strong><span>La misura va preparata per l’invio.</span></li>
+            <li><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-screen"/></svg><strong>In sede</strong><span>Il programma legge i dati ricevuti.</span></li>
+          </ol>
+          <figcaption class="wan-copy">Se alla sede arriva solo <strong>23</strong>, il programma deve ancora capire da quale sensore proviene e a che ora è stata rilevata la misura. Deve anche sapere se quel numero indica gradi, decimi di grado o un’altra grandezza.</figcaption>
+        </figure>
+
+        <div class="frame-panel">
+          <h3>Esempio · Prepariamo il messaggio delle 08:15</h3>
+          <p class="wan-copy">Riserviamo un posto a ogni dato. Quel posto si chiama <strong>campo</strong>. Le due sedi concordano di leggere prima il numero del sensore, poi l’ora e infine la temperatura in gradi Celsius.</p>
+          <dl class="frame-example-fields">
+            <div><dt>1. Sensore</dt><dd><strong>7</strong><span>Il codice è il numero del sensore.</span><small>Spazio riservato: 8 bit</small></dd></div>
+            <div><dt>2. Istante</dt><dd><strong>495</strong><span>Contiamo i minuti dalla mezzanotte.<br>8 × 60 + 15 = 495.</span><small>Spazio riservato: 16 bit</small></dd></div>
+            <div><dt>3. Temperatura</dt><dd><strong>63</strong><span>Da −40 a 85 °C, a passi di 1 °C. Sommiamo 40 per avere codici da 0 in su. 23 + 40 = 63.</span><small>Spazio riservato: 8 bit</small></dd></div>
+          </dl>
+          <div class="frame-takeaway"><p><strong>8 + 16 + 8 = 32 bit.</strong> Il programma legge 7, 495 e 63 nell’ordine concordato. Ricava il sensore 7, le 08:15 e i 23&nbsp;°C.</p></div>
+          <section class="frame-mini-lab frame-precision" aria-labelledby="titolo-precisione">
+            <h4 id="titolo-precisione">Prova lampo · 23,0 e 23,1 °C danno lo stesso codice?</h4>
+            <fieldset>
+              <legend>Scegli il formato della temperatura</legend>
+              <label><input type="radio" name="frame-precision-demo" value="1" checked> Gradi interi</label>
+              <label><input type="radio" name="frame-precision-demo" value="10"> Decimi</label>
+            </fieldset>
+            <div class="frame-compare" role="status">
+              <p>23,0 °C → <strong data-precision-code="first">63</strong></p>
+              <p>23,1 °C → <strong data-precision-code="second">63</strong></p>
+              <p data-precision-note>Stesso codice. Arrotondando al grado, entrambe le letture diventano 23 °C.</p>
+            </div>
+          </section>
+        </div>
       </section>
       <hr>
+      <section class="slide wan-lesson-section" id="trama">
+        <header><h2>Sul collegamento · Dove inizia il messaggio?</h2></header>
+        <p class="wan-copy">L’apparato di raccolta invia più messaggi uno dopo l’altro. Dall’altra parte arrivano bit in fila. Il ricevitore deve individuare ogni blocco e accorgersi se qualche bit si è alterato. Per farlo i due apparati seguono le stesse regole, chiamate <strong>protocollo di linea</strong>.</p>
+        <div class="frame-panel hdlc-example">
+          <h3>Una trama HDLC, da sinistra a destra</h3>
+          <p>HDLC (<i>High-Level Data Link Control</i>) racchiude il messaggio tra campi di servizio. Scegli un campo per vedere com’è fatto e chi lo prepara.</p>
+          <ol class="frame-strip" aria-label="Campi della trama HDLC, nell’ordine" role="list">
+            <li><button type="button" data-frame-part="start" aria-pressed="true">Flag iniziale<strong>8 bit</strong></button></li>
+            <li><button type="button" data-frame-part="address" aria-pressed="false">Indirizzo<strong>8 bit</strong></button></li>
+            <li><button type="button" data-frame-part="control" aria-pressed="false">Controllo<strong>8 bit</strong></button></li>
+            <li class="frame-data"><button type="button" data-frame-part="message" aria-pressed="false">Messaggio<strong>32 bit</strong></button></li>
+            <li><button type="button" data-frame-part="fcs" aria-pressed="false">FCS<strong>16 bit</strong></button></li>
+            <li><button type="button" data-frame-part="end" aria-pressed="false">Flag finale<strong>8 bit</strong></button></li>
+          </ol>
+          <div class="hdlc-detail" role="status">
+            <div class="hdlc-detail-value">
+              <strong data-frame-part-title>Flag iniziale</strong>
+              <code data-frame-part-value>01111110</code>
+              <span data-frame-part-caption>Valore fisso, 7E in esadecimale</span>
+            </div>
+            <div>
+              <p class="frame-part-note" data-frame-part-note>Il ricevitore cerca questa sequenza per riconoscere l’inizio della trama.</p>
+              <dl class="hdlc-bits" data-frame-part-bits hidden></dl>
+              <dl class="hdlc-poll" data-frame-poll hidden>
+                <div><dt>Comando · P = 1</dt><dd><strong>Poll</strong>. L’apparato chiede una risposta.</dd></div>
+                <div><dt>Risposta · F = 1</dt><dd><strong>Final</strong>. L’altro apparato segnala che questa risposta conclude lo scambio richiesto.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="hdlc-total"><strong>32 bit utili</strong> + 48 bit di servizio = <strong>80 bit</strong> prima degli eventuali zeri inseriti sulla linea.</p>
+        </div>
 
-      <section class="slide wan-lesson-section" id="hdlc" data-num="02">
-        <header><h2>2. Che cosa succede se il flag appare nei dati?</h2><p class="wan-lead">Il ricevitore deve distinguere un confine dal contenuto della trama.</p></header>
-        <ol class="wan-flow"><li><strong>Dati</strong><span>01111110</span></li><li><strong>Linea</strong><span>011111010</span></li><li><strong>Dati recuperati</strong><span>01111110</span></li></ol>
-        <div class="wan-copy"><p>Nella modalità HDLC sincrona orientata al bit, il flag è <code>01111110</code>. Il trasmettitore inserisce uno zero dopo cinque uno consecutivi nella parte della trama soggetta al <em>bit stuffing</em>. Il ricevitore rimuove quello zero e ricostruisce il contenuto. In questo modo la sequenza di confine resta riconoscibile.</p><p>Esempio: il gruppo di dati <code>01111110</code> diventa <code>011111010</code> sulla linea. In modalità asincrone con inquadratura simile a HDLC si può usare invece un meccanismo di escape a livello di byte.</p><p>Le estensioni proprietarie derivate da HDLC possono differire nel formato. Per collegare due apparati serve una configurazione compatibile.</p></div>
+        <div class="frame-panel frame-crc-guide">
+          <h3>FCS · Come si accorge la sede di un errore?</h3>
+          <p>Durante il viaggio un bit della misura può cambiare. Per accorgersene, il mittente calcola un valore di controllo a partire da <strong>indirizzo, controllo e messaggio</strong>. L’algoritmo si chiama <strong>CRC</strong> (<i>controllo a ridondanza ciclica</i>). Il risultato occupa 16 bit e si scrive nel campo <strong>FCS</strong> (<i>Frame Check Sequence</i>), prima del flag finale.</p>
+          <ol class="hdlc-crc-flow" aria-label="Dal contenuto della trama al campo FCS" role="list">
+            <li><strong>Il mittente legge</strong><code>03 00 07 01 EF 3F</code><span>Indirizzo, controllo e messaggio. I flag restano fuori dal calcolo.</span></li>
+            <li><strong>Il CRC restituisce</strong><code>55 2A</code><span>Ogni coppia di cifre esadecimali rappresenta un byte.</span></li>
+            <li><strong>Nella trama viaggia</strong><code>2A 55</code><span>Per convenzione si invia prima il byte meno significativo, 2A.</span></li>
+          </ol>
+          <h4 class="hdlc-receive-title">In sede si ripete lo stesso calcolo</h4>
+          <p>La sede ricalcola il CRC sui dati che le sono arrivati e confronta il risultato con l’FCS ricevuto. Nei due casi qui sotto il mittente ha inviato lo stesso FCS, <code>2A 55</code>.</p>
+          <dl class="hdlc-receive-cases">
+            <div class="hdlc-case-ok"><dt>La misura arriva intatta</dt><dd><code>2A 55</code> = <code>2A 55</code><br>Il calcolo coincide. La sede accetta la trama.</dd></div>
+            <div class="hdlc-case-error"><dt>Un bit cambia, da 3F a 3E</dt><dd><code>A3 44</code> ≠ <code>2A 55</code><br>La sede rileva l’errore e scarta la trama.</dd></div>
+          </dl>
+          <details class="wan-reveal">
+            <summary>Come funziona il calcolo CRC?</summary>
+            <p>È una divisione sui bit. Si usa il resto per ottenere i 16 bit di controllo. Le sottrazioni si fanno con XOR: due bit uguali danno 0, due diversi danno 1. La variante del banco usa il generatore <code>x¹⁶ + x¹² + x⁵ + 1</code> e le regole di calcolo della RFC 1662.</p>
+          </details>
+          <p class="wan-curiosity-source"><a href="https://www.eecs.northwestern.edu/~rberry/ECE333/Lect2001/lec10.PDF#page=6">Formato dei campi HDLC</a> · <a href="https://cdn.standards.iteh.ai/samples/3461/b038a3f9baee4a72b6ecf3dcf7dce0c3/ISO-4335-1983.pdf#page=12">ISO 4335 · Bit Poll/Final</a> · <a href="https://www.rfc-editor.org/rfc/rfc1662.html#appendix-C.2">RFC 1662 · Calcolo dell’FCS a 16 bit</a></p>
+        </div>
       </section>
       <hr>
-
-      <section class="slide wan-lesson-section" id="ppp" data-num="03">
-        <header><h2>3. Come parte una sessione PPP</h2><p class="wan-lead">PPP trasporta protocolli di rete su un collegamento fra due estremi.</p></header>
-        <figure class="wan-visual"><svg class="wan-drawing" viewBox="0 0 520 226" role="img" aria-label="Dopo LCP si può negoziare l’autenticazione. Poi NCP configura i protocolli di rete."><path class="flow" d="M139 115H178m-9-7 9 7-9 7"/><path class="return" d="M329 115H369m-9-7 9 7-9 7"/><text class="muted" x="307" y="191" font-size="16">IPCP è l’NCP per IPv4</text><g><rect class="segment" x="17" y="79" width="120" height="72" rx="10"/><text class="violet" x="77" y="112" text-anchor="middle" font-size="21">LCP</text><text class="muted" x="77" y="135" text-anchor="middle" font-size="15">Collegamento</text></g><g><rect class="segment" x="181" y="79" width="147" height="72" rx="10"/><text class="teal" x="254.5" y="112" text-anchor="middle" font-size="21">Identità</text><text class="muted" x="254.5" y="135" text-anchor="middle" font-size="15">Se richiesta</text></g><g><rect class="segment" x="372" y="79" width="128" height="72" rx="10"/><text class="violet" x="436" y="112" text-anchor="middle" font-size="21">NCP</text><text class="muted" x="436" y="135" text-anchor="middle" font-size="15">Livello rete</text></g></svg><figcaption>L’eventuale autenticazione avviene fra LCP e NCP.</figcaption></figure>
-        <div class="wan-copy"><p>Il campo <strong>Protocol</strong> di PPP indica quale contenuto trasporta la trama. Nelle inquadrature simili a HDLC ritrovi flag e FCS. Per aprire il collegamento, <strong>LCP</strong> (Link Control Protocol) negozia e verifica il collegamento. Segue l’eventuale <strong>autenticazione</strong>. Poi i protocolli <strong>NCP</strong> configurano i protocolli di rete. <strong>IPCP</strong> è l’NCP per IPv4.</p><p>Quando la configurazione per un protocollo è pronta, possono viaggiare i suoi pacchetti. LCP gestisce anche la chiusura del link. Se il collegamento fisico manca, la sequenza non può partire.</p></div>
-        <aside class="box-curiosity" aria-labelledby="curiosita-ppp">
-          <h3 class="box-curiosity-title" id="curiosita-ppp"><span aria-hidden="true">🏠</span> Perché compare PPPoE nel router di casa?</h3>
+      <section class="slide wan-lesson-section" id="simulatore">
+        <header><h2>Banco prova · Fai arrivare la misura alla sede</h2></header>
+        <div class="frame-run-guide">
+          <p class="wan-copy"><strong>Prima prova.</strong> Usa i dati già pronti: sensore 7, ore 08:15, temperatura 23&nbsp;°C in gradi interi. Premi <strong>Componi il messaggio</strong> e segui il pulsante azzurro fino alla lettura in sede.</p>
+          <p class="wan-copy"><strong>Seconda prova.</strong> Torna alla misura, seleziona <strong>Decimi</strong> e ripeti l’invio senza cambiare gli altri dati. Prevedi quale campo crescerà e confronta i bit della trama con quelli della prima prova.</p>
+        </div>
+        <div class="frame-console" id="frame-console">
+          <ol class="frame-steps" aria-label="Passaggi della trasmissione" role="list">
+            <li data-frame-step="0" aria-current="step"><strong>1</strong> Imposta la misura</li>
+            <li data-frame-step="1"><strong>2</strong> Componi il messaggio</li>
+            <li data-frame-step="2"><strong>3</strong> Forma la trama</li>
+            <li data-frame-step="3"><strong>4</strong> Controlla in sede</li>
+          </ol>
+          <fieldset data-frame-inputs>
+            <legend>Misura da inviare</legend>
+            <div class="frame-controls">
+              <label>Sensore <input name="sensor" type="number" min="0" max="255" step="1" value="7" required></label>
+              <label>Ora <input name="time" type="time" value="08:15" required></label>
+              <label>Temperatura (°C) <input name="temperature" type="number" min="-40" max="85" step="1" value="23" required></label>
+              <label>Formato <select name="precision"><option value="1">Gradi interi</option><option value="10">Decimi</option></select></label>
+            </div>
+          </fieldset>
+          <p class="frame-error" data-frame-error role="status" hidden></p>
+          <div data-frame-view>
+            <div class="frame-assembly" role="group" aria-label="Campi della trama in ordine di trasmissione" hidden>
+              <div class="frame-assembly-start" data-frame-service hidden>
+                <span>Flag iniziale<strong><code>7E</code> · 8 bit</strong></span>
+                <span>Indirizzo<strong><code>03</code> · 8 bit</strong></span>
+                <span>Controllo<strong><code>00</code> · 8 bit</strong></span>
+              </div>
+              <div class="frame-assembly-data">
+                <p><strong>Messaggio</strong><strong data-frame-payload>32 bit</strong></p>
+                <dl class="frame-codes">
+                  <div><dt>ID · 8 bit</dt><dd><code data-frame-id>00000111</code></dd></div>
+                  <div><dt>Istante · 16 bit</dt><dd><code data-frame-time>0000000111101111</code></dd></div>
+                  <div><dt>Temperatura · <span data-frame-width>8</span> bit</dt><dd><code data-frame-temp>00111111</code></dd></div>
+                </dl>
+              </div>
+              <div class="frame-assembly-end" data-frame-service hidden>
+                <span>FCS<strong><code data-frame-fcs>2A 55</code> · 16 bit</strong></span>
+                <span>Flag finale<strong><code>7E</code> · 8 bit</strong></span>
+              </div>
+            </div>
+            <div class="frame-receiver" data-frame-receiver hidden>
+              <div class="frame-receiver-check">
+                <dl>
+                  <div><dt>FCS ricevuto</dt><dd><code data-frame-received-fcs>2A 55</code></dd></div>
+                  <div><dt>FCS ricalcolato</dt><dd><code data-frame-calculated-fcs>2A 55</code></dd></div>
+                </dl>
+                <label class="frame-noise"><input type="checkbox" data-frame-noise> Simula un bit alterato nella temperatura</label>
+                <p data-frame-altered hidden>L’ultimo byte passa da <code data-frame-original-byte>3F</code> a <code data-frame-altered-byte>3E</code>.</p>
+              </div>
+              <div class="frame-receiver-output" data-frame-delivery="accepted">
+                <strong data-frame-verdict>Trama accettata</strong>
+                <dl data-frame-decoded>
+                  <div><dt>Sensore</dt><dd data-frame-decoded-id>7</dd></div>
+                  <div><dt>Istante</dt><dd data-frame-decoded-time>08:15</dd></div>
+                  <div><dt>Temperatura</dt><dd data-frame-decoded-temp>23 °C</dd></div>
+                </dl>
+                <p data-frame-discard hidden>Il programma non riceve la misura.</p>
+              </div>
+            </div>
+          </div>
+          <div class="frame-readout">
+            <div class="frame-takeaway frame-observation" data-frame-observation role="status">
+              <p data-frame-result>Il sensore 7 misura 23&nbsp;°C alle 08:15.</p>
+              <p><strong>Osserva.</strong> <span data-frame-hint>Questi sono i dati del sensore. Alla fine controlla che la sede legga gli stessi valori.</span></p>
+            </div>
+            <div class="wan-demo-actions frame-actions">
+              <button type="button" class="btn btn-primary" data-frame-next>Componi il messaggio</button>
+              <button type="button" class="btn btn-ghost" data-frame-back disabled>Passo precedente</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="ppp">
+        <header><h2>PPP · Due router preparano il collegamento</h2></header>
+        <p class="wan-copy">Il router del campo e quello della sede sono collegati direttamente, punto a punto. Possono usare <strong>PPP</strong> (<i>Point-to-Point Protocol</i>) per preparare quel collegamento e trasportarvi i pacchetti IP. Segui un invio dal campo alla sede.</p>
+        <div class="ppp-lesson-brief">
+          <h3>Che cosa si dicono prima di inviare i dati?</h3>
+          <dl>
+            <div><dt>Quanto posso ricevere?</dt><dd>Con <strong>LCP</strong> i due router configurano il collegamento. La sede propone un limite per il campo dati (<strong>MRU</strong>): nell’esempio conta la dimensione del pacchetto IP. I campi di servizio stanno fuori dal conteggio.</dd></div>
+            <div><dt>Chi si sta collegando?</dt><dd>Durante la configurazione la sede può chiedere al router del campo di <strong>dimostrare la propria identità</strong>. Se la verifica richiesta fallisce, i pacchetti IP restano fermi.</dd></div>
+          </dl>
+          <p class="wan-curiosity-source"><a href="https://www.rfc-editor.org/rfc/rfc1661.html#section-6">RFC 1661 · Dimensione massima e autenticazione</a></p>
+        </div>
+        <div class="frame-console ppp-console" id="ppp-console">
+          <div class="ppp-dialogue" data-ppp-dialogue>
+            <div class="ppp-lanes" aria-hidden="true">
+              <strong><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-router"/></svg>Router del campo</strong>
+              <strong><svg viewBox="0 0 96 62" aria-hidden="true"><use href="#frame-router"/></svg>Router della sede</strong>
+            </div>
+            <ol class="ppp-messages" aria-label="Messaggi tra i due router" role="list">
+              <li data-ppp-turn="1" class="ppp-to-field" hidden><span>Sede → Campo</span><strong>1. Proposta della sede</strong><span>«Mandami al massimo 1.400 byte nel campo dati.»</span></li>
+              <li data-ppp-turn="2" class="ppp-to-office" hidden><span>Campo → Sede</span><strong>2. Conferma del campo</strong><span>«D’accordo. Rispetterò il limite nei miei invii.»</span></li>
+            </ol>
+            <p class="ppp-link-line"><span data-ppp-route>Prima si configura il collegamento</span></p>
+          </div>
+          <button type="button" class="btn btn-primary" data-ppp-next>Mostra la proposta della sede</button>
+          <fieldset data-ppp-controls hidden>
+            <legend>Prova un invio dal campo</legend>
+            <div class="ppp-controls frame-controls">
+              <label>Pacchetto IP
+                <select name="ppp-size">
+                  <option value="1200">1.200 byte</option>
+                  <option value="1400">1.400 byte</option>
+                  <option value="1450">1.450 byte</option>
+                </select>
+              </label>
+              <label>Verifica dell’identità
+                <select name="ppp-auth">
+                  <option value="none">Non richiesta</option>
+                  <option value="ok">Richiesta e riuscita</option>
+                  <option value="failed">Richiesta e fallita</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-primary" data-ppp-send>Prova a inviare</button>
+            </div>
+          </fieldset>
+          <div class="frame-takeaway ppp-result" data-ppp-state="ready" role="status"><p data-ppp-result>Fai parlare prima la sede e poi il campo.</p></div>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="curiosita">
+        <aside class="box-curiosity" aria-labelledby="titolo-curiosita">
+          <h2 class="box-curiosity-title" id="titolo-curiosita">Curiosità · Quando i dati imitano un flag</h2>
           <div class="box-curiosity-content">
-            <p>In alcuni accessi a banda larga il router usa PPPoE, cioè PPP sopra Ethernet. Le trame Ethernet trasportano i messaggi della sessione PPP del router con il fornitore. Ritrovi così le regole di una sessione PPP anche su un accesso con cavo Ethernet al posto della seriale dell’esempio.</p>
-            <p class="wan-curiosity-source"><a href="https://www.rfc-editor.org/info/rfc2516/">RFC 2516 · PPP sopra Ethernet</a></p>
+          <p>Il flag è <code>01111110</code>. Se la stessa sequenza compare nei dati, come fa il ricevitore a evitare di scambiarla per la fine della trama?</p>
+          <details class="wan-reveal">
+            <summary>Mostra soluzione</summary>
+            <p>Prova la regola del collegamento sincrono a bit. Seleziona un punto della sequenza per inserire uno 0 nel punto giusto.</p>
+              <div class="frame-bit-test">
+                <div class="frame-bit-row" aria-label="Scegli dopo quale bit inserire lo zero">
+                  <button type="button" class="btn btn-ghost" data-bit-run="4" aria-pressed="false">Dopo il 4º uno</button>
+                  <button type="button" class="btn btn-ghost" data-bit-run="5" aria-pressed="false">Dopo il 5º uno</button>
+                  <button type="button" class="btn btn-ghost" data-bit-run="6" aria-pressed="false">Dopo il 6º uno</button>
+                </div>
+                <p data-bit-feedback role="status">Sequenza di partenza: <code>01111110</code>.</p>
+              </div>
+          </details>
+          <p class="wan-curiosity-source"><a href="https://www.rfc-editor.org/rfc/rfc1662.html#section-5.2">Fonte · RFC 1662, trasmissione sincrona a bit</a></p>
           </div>
         </aside>
       </section>
       <hr>
-
-      <section class="slide wan-lesson-section" id="autenticazione" data-num="04">
-        <header><h2>4. Identità, errori e riservatezza</h2><p class="wan-lead">Durante la diagnosi distingui ciò che ogni meccanismo controlla.</p></header>
-        <ol class="wan-flow"><li><strong>FCS</strong><span>integrità della trama ricevuta</span></li><li><strong>Autenticazione</strong><span>identità del peer</span></li><li><strong>Cifratura</strong><span>riservatezza dei dati</span></li></ol>
-        <div class="wan-copy"><p><strong>PAP</strong> invia le credenziali al peer in chiaro sul collegamento PPP. <strong>CHAP</strong> usa una sfida, una risposta calcolata con il segreto condiviso e una verifica. In CHAP il segreto non viene inviato nella risposta. Entrambi sono meccanismi storici di autenticazione. La riservatezza del traffico richiede un meccanismo di cifratura distinto.</p><p>Se LCP si apre ma l’autenticazione richiesta fallisce, il collegamento si ferma prima di NCP. Se autenticazione e LCP sono riusciti ma IPv4 non parte, controlla IPCP e i parametri di rete.</p></div>
-      </section>
-      <hr>
-
-      <section class="slide wan-lesson-section" id="overhead" data-num="05">
-        <header><h2>5. Quanti byte portano informazione?</h2><p class="wan-lead">Calcola l’efficienza di un formato semplificato.</p></header>
-        <ol class="wan-flow"><li><strong>Totale = informazione + altri campi</strong></li><li><strong>Quota utile = informazione ÷ totale × 100</strong></li></ol>
-        <div class="wan-copy"><p>Raccogliamo 100 byte di informazione in una trama didattica con 8 byte di altri campi. La dimensione è <strong>108 byte</strong>. La quota utile è 100 ÷ 108 × 100 ≈ <strong>92,59%</strong>. Se il carico utile diventa 200 byte, con gli stessi 8 byte il rapporto sale a <strong>96,15%</strong>.</p><p>L’esercizio specifica il costo fisso per trama e trascura byte di escape, bit stuffing e altri campi o vincoli. Su un collegamento reale il costo può cambiare con le opzioni in uso.</p></div>
-      </section>
-      <aside class="slide formula-card" id="esempio-overhead" data-study-example aria-labelledby="esempio-overhead-titolo">
-        <h3 id="esempio-overhead-titolo">Distinguere dati utili e campi di servizio</h3>
-        <div class="numerical-exercises formula-reference">
-        <div class="exercise-formulas">
-          <article class="exercise-formula" data-tone="space">
-            <h4>Efficienza di trama</h4>
-            <div class="exercise-equations" aria-label="Formula con i simboli">
-              <p>Totale = U + H</p>
-              <p>Quota utile = U ÷ (U + H) × 100</p>
+      <section class="slide wan-lesson-section" id="esercizio">
+        <header><h2>Esercizio pratico · Aggiungi l’umidità al messaggio</h2></header>
+        <div class="frame-panel">
+          <div class="frame-exercise-layout">
+            <div>
+              <h3>I dati del consorzio</h3>
+              <p>Il sensore <strong>7</strong> rileva alle <strong>08:15</strong> una temperatura di <strong>23,1&nbsp;°C</strong> e un’umidità del <strong>64%</strong>. Trasmetti i quattro campi nell’ordine della tabella. La trama usa i <strong>48 bit di servizio</strong> del banco prova. Conta i bit prima di eventuali zeri inseriti sulla linea.</p>
+              <table class="osi-table frame-exercise-table">
+              <caption>Dati da usare, nell’ordine del messaggio</caption>
+              <thead><tr><th scope="col">Dato rilevato</th><th scope="col">Regola di codifica</th><th scope="col">Lunghezza</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Sensore 7</th><td>Usa il numero del sensore.</td><td>1 byte</td></tr>
+              <tr><th scope="row">Ore 08:15</th><td>Conta i minuti dalla mezzanotte.</td><td>2 byte</td></tr>
+              <tr><th scope="row">23,1&nbsp;°C</th><td>Conta i decimi a partire da −40&nbsp;°C.</td><td>2 byte</td></tr>
+              <tr><th scope="row">Umidità 64%</th><td>Usa la percentuale intera.</td><td>1 byte</td></tr>
+              </tbody>
+              </table>
             </div>
-            <p class="exercise-symbols">U indica i byte di informazione e H i byte degli altri campi.</p>
-            <p class="exercise-use"><strong>In parole.</strong> Somma byte utili e byte di servizio. Dividi i byte utili per il totale e moltiplica per cento.</p>
-          </article>
-        </div>
-      </div>
-      <div class="formula-worked">
-          <h4>Esempio svolto</h4>
-          <p class="formula-scenario">Una trama didattica contiene 100 byte di informazione e 8 byte di servizio. Quale percentuale porta informazione?</p>
-          <ol class="formula-steps">
-            <li><span>Trova il totale</span><span class="formula-calculation">100 + 8 = 108 byte</span></li>
-            <li><span>Calcola la percentuale utile</span><span class="formula-calculation">(100 ÷ 108) × 100 ≈ <strong>92,59%</strong></span></li>
-            <li><span>Trova la percentuale di servizio</span><span class="formula-calculation">(8 ÷ 108) × 100 ≈ <strong>7,41%</strong></span></li>
-          </ol>
-        </div>
-        <div class="formula-practice">
-          <h4>Prova tu</h4>
-          <p class="formula-scenario">Una trama contiene 72 byte utili e 8 di servizio. Quale percentuale dei byte è utile?</p>
-          <details>
-            <summary>Mostra soluzione</summary>
-            <ol class="formula-steps">
-              <li><span>Totale della trama</span><span class="formula-calculation">72 + 8 = 80 byte</span></li>
-              <li><span>Quota utile</span><span class="formula-calculation">(72 ÷ 80) × 100 = <strong>90%</strong></span></li>
-            </ol>
-          </details>
-        </div>
-      </aside>
-      <hr>
-
-      <section class="slide wan-lesson-section" id="prova" data-num="06">
-        <h2>6. Diagnostica una sessione PPP</h2>
-        <div class="wan-model" data-wan-stuffing>
-          <h3>Banco prova · Inserimento degli zeri</h3>
-          <p>Prova una sequenza di dati. L’uscita evidenzia ogni zero inserito dopo cinque uno consecutivi.</p>
-          <form class="wan-lab-controls" novalidate>
-            <label for="wan-bits">Dati originali
-              <input id="wan-bits" type="text" inputmode="numeric" maxlength="18" value="01111110" autocomplete="off" spellcheck="false" aria-describedby="wan-bits-status">
-            </label>
-            <button class="btn btn-primary">Mostra la sequenza</button>
-          </form>
-          <div class="wan-bit-output">
-            <strong>Sulla linea</strong>
-            <output for="wan-bits" class="wan-bit-strip" aria-hidden="true"></output>
+            <div class="frame-exercise-instructions">
+              <h3>Che cosa devi fare</h3>
+              <ol class="frame-exercise-tasks">
+              <li><strong>Scrivi i quattro campi sul quaderno.</strong> Per ciascuno indica il codice decimale e la lunghezza in bit.</li>
+              <li><strong>Calcola i due totali.</strong> Somma i bit dei quattro campi per trovare i bit utili, poi aggiungi i bit di servizio per ottenere la lunghezza della trama.</li>
+              <li><strong>Controlla il risultato.</strong> Dal totale appena trovato sottrai i 48 bit di servizio. Ritrovi i bit del messaggio?</li>
+              </ol>
+            </div>
           </div>
-          <p class="wan-feedback" id="wan-bits-status" role="status"></p>
-        </div>
-        <div class="wan-demo" data-wan-demo="ppp"></div>
-        <noscript><p>Attiva JavaScript per usare la simulazione.</p></noscript>
-        <details class="wan-reveal"><summary>LCP è aperto. L’autenticazione riesce, ma il collegamento non trasporta IPv4. Dove cerchi il problema?</summary><p>Controlla lo stato di IPCP e i parametri IPv4 negoziati. IPCP è il protocollo di configurazione di IPv4 in PPP.</p></details>
-      </section>
-      <hr>
-
-      <section class="slide wan-lesson-section" id="messaggio-sensori">
-        <h2>Progettare un messaggio di misure</h2>
-        <p class="wan-lead">Definisci prima i dati che il destinatario deve capire. Poi calcola quanti bit servono a trasportarli.</p>
-        <p>Un esempio con campi di lunghezza fissa usa 1 byte per l’identificativo della centralina, 4 per l’istante della misura e 2 per ciascuna delle due misure. Stabilisci anche l’ordine dei byte e il significato dei valori. Per esempio, esprimi la temperatura in decimi di grado con segno e dichiara da quale istante si contano i secondi.</p>
-        <p>Il messaggio è il contenuto utile per l’applicazione. La trama sul collegamento aggiunge i suoi campi, come delimitatori e controllo degli errori. I 7 byte dell’esempio seguente sono un dato ipotetico già fornito per la trama, indipendente dal formato del messaggio.</p>
-        <details class="wan-reveal"><summary>Conta i bit con e senza i campi di controllo</summary><p>Messaggio: 1 + 4 + 2 + 2 = 9 byte, cioè 72 bit. Con altri 7 byte la trama è di 16 byte, cioè 128 bit, nel modello senza ulteriori aggiunte.</p></details>
-        <p><a href="lab-routing.html#impianto-sensori">Applica il formato al caso dei concentratori</a>.</p>
-      </section>
-      <aside class="slide formula-card" id="esempio-messaggio-sensori" data-study-example aria-labelledby="esempio-messaggio-sensori-titolo">
-        <h3 id="esempio-messaggio-sensori-titolo">Contare i bit di un messaggio in una trama</h3>
-        <div class="numerical-exercises formula-reference">
-        <div class="exercise-formulas">
-          <article class="exercise-formula" data-tone="space">
-            <h4>Messaggio di misure</h4>
-            <div class="exercise-equations" aria-label="Formula con i simboli">
-              <p>Bit = byte × 8</p>
-            </div>
-            <p class="exercise-symbols">Distingui byte del messaggio e byte totali in trama.</p>
-            <p class="exercise-use"><strong>In parole.</strong> Somma i byte dei campi, poi moltiplica per otto. Ripeti dopo avere aggiunto i byte della trama.</p>
-          </article>
-        </div>
-      </div>
-      <div class="formula-worked">
-          <h4>Esempio svolto</h4>
-          <p class="formula-scenario">Un messaggio contiene un identificativo da 1 byte, un istante da 4 byte e due misure da 2 byte. La trama aggiunge 7 byte di servizio.</p>
-          <ol class="formula-steps">
-            <li><span>Conta i byte del messaggio</span><span class="formula-calculation">1 + 4 + 2 × 2 = 9 byte = <strong>72 bit</strong></span></li>
-            <li><span>Aggiungi il servizio e converti</span><span class="formula-calculation">(9 + 7) × 8 = <strong>128 bit</strong></span></li>
-          </ol>
-        </div>
-        <div class="formula-practice">
-          <h4>Prova tu</h4>
-          <p class="formula-scenario">Il messaggio aggiunge una terza misura da 2 byte. Quanti bit viaggiano nella stessa trama del modello?</p>
-          <details>
+          <details class="wan-reveal">
             <summary>Mostra soluzione</summary>
-            <ol class="formula-steps">
-              <li><span>Nuova lunghezza del messaggio</span><span class="formula-calculation">1 + 4 + 3 × 2 = 11 byte = <strong>88 bit</strong></span></li>
-              <li><span>Bit della trama</span><span class="formula-calculation">(11 + 7) × 8 = <strong>144 bit</strong></span></li>
-            </ol>
+            <h3>Soluzione guidata</h3>
+            <dl class="frame-format">
+              <div><dt>Sensore · 8 bit</dt><dd>Codice 7.</dd></div>
+              <div><dt>Istante · 16 bit</dt><dd>8 × 60 + 15 = 495.</dd></div>
+              <div><dt>Temperatura · 16 bit</dt><dd>(23,1 + 40) × 10 = 631.</dd></div>
+              <div><dt>Umidità · 8 bit</dt><dd>Codice 64.</dd></div>
+            </dl>
+            <p class="frame-takeaway"><strong>8 + 16 + 16 + 8 = 48 bit utili.</strong> Con i campi di servizio si arriva a <strong>48 + 48 = 96 bit</strong>. Il controllo inverso conferma il risultato: <strong>96 − 48 = 48 bit utili</strong>.</p>
           </details>
         </div>
-      </aside>
+      </section>
+
+      <section class="slide wan-lesson-section lim-slide lim-recap" id="riepilogo" aria-labelledby="titolo-riepilogo">
+        <div class="lim-stage lim-stage-summary"><h2 id="titolo-riepilogo">Da ricordare</h2>
+          <ul class="lim-summary frame-recap-list" role="list">
+            <li><strong>Messaggio</strong><span>Concorda ordine, unità e bit dei campi.</span></li>
+            <li><strong>Trama</strong><span>Aggiungi i campi di servizio al messaggio.</span></li>
+            <li><strong>Bit utili</strong><span>Totale meno bit di servizio.</span></li>
+          </ul>
+        </div>
+      </section>
 
       <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
         <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
@@ -248,184 +407,70 @@
     </div>
   </main>
 </div>
-<template data-presentation data-presentation-title="Protocolli di linea">
+
+<template data-presentation data-presentation-title="Da una misura a un messaggio trasmesso">
   <section class="presenter-slide lim-slide lim-opening" tabindex="-1" inert>
     <div class="lim-stage">
-      <div>
-        <p class="lim-type">Lezione 2.4</p>
-        <h2>Uno stesso filo, molte trame</h2>
-        <p>Sul filo viaggia una sequenza di bit. Il livello di linea li organizza in <strong>trame</strong>, le unità che due apparati si scambiano sul collegamento.</p>
-        <p>Chi riceve deve capire dove inizia e finisce ogni trama e verificare se durante il viaggio si è alterata.</p>
+      <div><p class="lim-type">Lezione 2.4</p><h2>Da una misura a un messaggio trasmesso</h2><p>Alla sede del consorzio arriva «23». Quali informazioni servono per interpretarlo?</p></div>
+      <div class="lim-visual"><div class="frame-lim-path" aria-hidden="true">
+        <svg viewBox="0 0 96 62"><use href="#frame-field"/></svg>
+        <span>→</span>
+        <svg viewBox="0 0 96 62"><use href="#frame-router"/></svg>
+        <span>→</span>
+        <svg viewBox="0 0 96 62"><use href="#frame-screen"/></svg>
       </div>
-      <div class="lim-visual"><ol class="lim-diagram"><li><strong>Pacchetto IP</strong></li><li><strong>Trama sul link</strong></li><li><strong>Dati estratti all’arrivo</strong></li></ol></div>
+        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-frame-start">Mostra soluzione</button>
+        <div class="lim-solution" id="lim-frame-start" hidden><h3>Soluzione guidata</h3><p>Quale sensore? A che ora? Quale grandezza e quale unità? Nel nostro caso il sensore 7 ha rilevato 23 °C alle 08:15.</p></div>
+      </div>
     </div>
   </section>
   <section class="presenter-slide lim-slide" tabindex="-1" inert>
     <div class="lim-stage">
-      <div>
-        <h2>Anatomia della trama</h2>
-        <p>Il <strong>flag</strong> segna il confine della trama. Nel campo dati viaggia il contenuto da consegnare.</p>
-        <p>L’<strong>FCS</strong> è un valore calcolato dal mittente sui campi previsti. Il ricevitore rifà il calcolo. Se i valori non coincidono, scarta la trama.</p>
-      </div>
-      <figure class="lim-visual wan-visual"><svg class="wan-drawing" viewBox="0 0 520 226" role="img" aria-label="Trama HDLC schematica. Flag, indirizzo e controllo, dati, FCS e flag."><text class="violet" x="24" y="48" font-size="23">Una trama sul collegamento</text><rect class="outline" x="24" y="74" width="59" height="66" rx="7"/><text class="ink" x="53.5" y="113" text-anchor="middle" font-size="18">Flag</text><rect class="outline" x="84" y="74" width="107" height="66" rx="7"/><text class="ink" x="137.5" y="113" text-anchor="middle" font-size="18">Ind. / ctrl</text><rect class="segment" x="192" y="74" width="141" height="66" rx="7"/><text class="ink" x="262.5" y="113" text-anchor="middle" font-size="18">Dati</text><rect class="segment" x="334" y="74" width="86" height="66" rx="7"/><text class="teal" x="377" y="113" text-anchor="middle" font-size="18">FCS</text><rect class="outline" x="421" y="74" width="68" height="66" rx="7"/><text class="ink" x="455" y="113" text-anchor="middle" font-size="18">Flag</text><path class="return" d="M375 147v27"/><text class="teal" x="320" y="196" font-size="19">Verifica errori</text></svg></figure>
+      <div><h2>Concordiamo il formato</h2><p>I campi hanno un ordine. Chi riceve sa quanti bit leggere e come interpretarli.</p></div>
+      <div class="lim-visual"><ol class="lim-diagram">
+        <li><strong>ID · 8 bit</strong><span> · sensore 7 → 7</span></li>
+        <li><strong>Istante · 16 bit</strong><span> · 08:15 → 495 minuti dalla mezzanotte</span></li>
+        <li><strong>Temperatura · 8 bit</strong><span> · 23 °C → 63, aggiungendo 40</span></li>
+      </ol></div>
     </div>
   </section>
-  <section class="presenter-slide lim-slide" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>Quando i dati imitano il flag</h2>
-        <p>Nell’esempio di trama sincrona il flag è <strong>01111110</strong>. Se lo stesso motivo compare nei dati, il ricevitore potrebbe scambiarlo per un confine.</p>
-        <p>Per evitarlo il mittente inserisce uno zero dopo cinque bit a 1 consecutivi nei campi interessati. Il ricevitore toglie quello zero e recupera i dati originali.</p>
-      </div>
-      <div class="lim-visual"><ol class="lim-diagram"><li><strong>Flag</strong><span> · 01111110</span></li><li><strong>Dati sulla linea</strong><span> · 011111010</span></li><li><strong>Il ricevitore rimuove lo zero inserito</strong></li></ol></div>
-    </div>
+  <section class="presenter-slide lim-slide frame-lim" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary"><h2>Dal messaggio alla trama HDLC</h2><p>Formate la trama, poi confrontate i due FCS in sede. Prevedete il risultato se un bit cambia durante il viaggio.</p><div data-presentation-demo="frame-console"></div></div>
   </section>
-  <section class="presenter-slide lim-slide" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>Avvia una sessione PPP</h2>
-        <p><strong>PPP</strong> fa dialogare i due estremi di un collegamento. Prima <strong>LCP</strong> concorda le opzioni di linea. Poi, se richiesta, si verifica l’identità dell’altro apparato.</p>
-        <p>Infine un <strong>NCP</strong> configura il protocollo di rete da usare. Per IPv4 questo compito spetta a <strong>IPCP</strong>.</p>
-      </div>
-      <figure class="lim-visual wan-visual"><svg class="wan-drawing" viewBox="0 0 520 226" role="img" aria-label="Dopo LCP si può negoziare l’autenticazione. Poi NCP configura i protocolli di rete."><path class="flow" d="M139 115H178m-9-7 9 7-9 7"/><path class="return" d="M329 115H369m-9-7 9 7-9 7"/><text class="muted" x="307" y="191" font-size="16">IPCP è l’NCP per IPv4</text><g><rect class="segment" x="17" y="79" width="120" height="72" rx="10"/><text class="violet" x="77" y="112" text-anchor="middle" font-size="21">LCP</text><text class="muted" x="77" y="135" text-anchor="middle" font-size="15">Collegamento</text></g><g><rect class="segment" x="181" y="79" width="147" height="72" rx="10"/><text class="teal" x="254.5" y="112" text-anchor="middle" font-size="21">Identità</text><text class="muted" x="254.5" y="135" text-anchor="middle" font-size="15">Se richiesta</text></g><g><rect class="segment" x="372" y="79" width="128" height="72" rx="10"/><text class="violet" x="436" y="112" text-anchor="middle" font-size="21">NCP</text><text class="muted" x="436" y="135" text-anchor="middle" font-size="15">Livello rete</text></g></svg></figure>
-    </div>
-  </section>
-  <section class="presenter-slide lim-slide" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>PAP e CHAP</h2>
-        <p>Con <strong>PAP</strong> le credenziali passano sul collegamento in chiaro. Con <strong>CHAP</strong> un apparato invia una sfida e l’altro calcola una risposta con il segreto condiviso.</p>
-        <p>In CHAP il segreto resta presso gli apparati. Per rendere riservati i dati che viaggiano serve la cifratura.</p>
-      </div>
-      <div class="lim-visual"><ol class="lim-diagram"><li><strong>PAP</strong><span> · credenziali sul link</span></li><li><strong>CHAP</strong><span> · sfida e risposta</span></li><li><strong>Riservatezza</strong><span> · richiede cifratura</span></li></ol></div>
-    </div>
-  </section>
-  <section class="presenter-slide lim-slide" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>Da dove parti con la diagnosi?</h2>
-        <p>Parti dall’ultimo passo che sai essere riuscito. Se manca il segnale, controlla la parte fisica. Se LCP è aperto e l’identità è respinta, controlla l’autenticazione.</p>
-        <p>Se anche l’identità è accettata ma IPv4 non parte, il primo controllo riguarda IPCP.</p>
-      </div>
-      <div class="lim-visual"><ol class="lim-diagram"><li><strong>Niente segnale</strong><span> · fisico</span></li><li><strong>LCP riuscito, identità respinta</strong><span> · autenticazione</span></li><li><strong>Identità accettata, IPv4 assente</strong><span> · IPCP</span></li></ol></div>
-    </div>
-  </section>
-  <section class="presenter-slide lim-slide lim-exercise" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <p class="lim-type">Esercizio</p>
-        <h2>Misura l’overhead</h2>
-        <p data-formula-slide><span class="lim-equation">Totale = U + H · Quota utile = U ÷ (U + H) × 100</span></p>
-        <p>Una trama contiene 100 byte di dati utili e 8 byte di campi di servizio. Questi 8 byte sono l’<strong>overhead</strong> dell’esempio.</p>
-        <p class="lim-example"><strong>Consegna.</strong> Trova la dimensione totale della trama e calcola che percentuale occupano i dati utili.</p>
-      </div>
-      <div class="lim-visual"><button type="button" class="btn btn-primary" data-wan-reveal aria-expanded="false" aria-controls="lim-exercise-4-1">Mostra soluzione</button><div class="lim-solution" id="lim-exercise-4-1" hidden><h3>Soluzione guidata</h3><p>La trama misura <strong>100 + 8 = 108 byte</strong>. Per trovare la quota utile, dividi i 100 byte di dati per tutti i 108 byte e moltiplica per 100. Ottieni circa <strong>92,59%</strong>.</p></div></div>
+  <section class="presenter-slide lim-slide frame-lim ppp-lim" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary">
+      <h2>PPP tra due router</h2>
+      <p>Seguite il dialogo tra i router. Poi verificate che cosa fa passare o blocca il pacchetto.</p>
+      <div data-presentation-demo="ppp-console"></div>
     </div>
   </section>
   <section class="presenter-slide lim-slide lim-curiosity" tabindex="-1" inert>
     <div class="lim-stage">
-      <div>
-        <p class="lim-curiosity-label">Curiosità</p>
-        <h2>PPPoE nel router di casa</h2>
-        <p class="lim-example">Perché la sigla PPPoE contiene sia PPP sia Ethernet? Che compito hanno?</p>
-        <p class="lim-terms">Fonte · <a target="_blank" rel="noopener noreferrer" href="https://www.rfc-editor.org/info/rfc2516/">RFC 2516</a></p>
-      </div>
+      <div><p class="lim-curiosity-label">Curiosità</p><h2>Quando i dati imitano un flag</h2><p>Il flag è <code>01111110</code>. Che cosa potrebbe succedere se questi bit comparissero nel mezzo della trama?</p></div>
       <div class="lim-visual">
-        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-curiosita-2-4">Mostra soluzione</button>
-        <div class="lim-solution" id="lim-curiosita-2-4" hidden><p>Le trame <strong>Ethernet</strong> trasportano i messaggi <strong>PPP</strong>. È PPP a gestire la sessione con l’operatore.</p></div>
+        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-frame-curiosity">Mostra soluzione</button>
+        <div class="lim-solution" id="lim-frame-curiosity" hidden><h3>Soluzione guidata</h3><p>Si potrebbe leggere un confine falso. In trasmissione si aggiunge uno 0 dopo cinque 1 di fila nei campi fra i flag. In ricezione si toglie lo 0 inserito.</p><p><a href="https://www.rfc-editor.org/rfc/rfc1662.html#section-5.2">Fonte · RFC 1662</a></p></div>
       </div>
     </div>
   </section>
-  <section class="presenter-slide lim-slide" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>Progettare un messaggio di misure</h2>
-        <p data-formula-slide><span class="lim-equation">Bit = byte × 8</span></p>
-        <p>ID 1 byte · istante 4 byte · due misure da 2 byte. La trama aggiunge 7 byte.</p><p>Che cosa deve sapere il ricevitore e quanti bit viaggiano?</p>
-      </div>
-      <div class="lim-visual">
-        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-verifica-2-4-1">Mostra soluzione</button>
-        <div class="lim-solution" id="lim-verifica-2-4-1" hidden><p>Ordine, unità e codifica dei campi. 72 bit di messaggio, 128 bit nella trama del modello.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="presenter-slide lim-slide lim-challenge" tabindex="-1" inert>
     <div class="lim-stage">
-      <div>
-        <h2>Sfida alla classe</h2>
-        <p>Due router aprono il collegamento PPP e superano l’autenticazione. Il collegamento però non è ancora in grado di trasportare IPv4.</p>
-        <p class="lim-example">Quale fase controllereste per prima? Quale protocollo la gestisce e che cosa verifichereste sui router? Confrontiamo le proposte.</p>
+      <div><h2>Sfida alla classe</h2><p>Il messaggio del consorzio occupa 40 bit. La trama aggiunge 48 bit di servizio. Serve un byte in più per inviare l’umidità.</p><p class="lim-example">Quanti bit utili e quanti bit in tutto? Motivate quale parte cresce.</p></div>
+      <div class="lim-visual">
+        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-frame-challenge">Mostra soluzione</button>
+        <div class="lim-solution" id="lim-frame-challenge" hidden><h3>Soluzione guidata</h3><p>40 + 8 = 48 bit utili. I campi di servizio restano 48 bit. Totale 96 bit, prima degli eventuali bit aggiunti sulla linea.</p></div>
       </div>
-      <div class="lim-visual"><button type="button" class="btn btn-primary" data-wan-reveal aria-expanded="false" aria-controls="lim-solution-4">Mostra soluzione</button><div class="lim-solution" id="lim-solution-4" hidden><h3>Soluzione guidata</h3><p>Controlla la configurazione del livello di rete, in particolare <strong>IPCP</strong>, che negozia i parametri IPv4 in PPP. Verifica se IPCP è aperto e quali indirizzi IPv4 sono stati concordati. LCP e autenticazione sono già riusciti.</p></div></div>
     </div>
   </section>
-  <section class="presenter-slide lim-slide lim-recap" tabindex="-1" inert>
-    <div class="lim-stage lim-stage-summary">
-      <h2>Da ricordare</h2>
-      <ul class="lim-summary" role="list">
-        <li><strong>Trama</strong>Il flag indica il confine. Il controllo FCS permette di scartare una trama alterata.</li>
-        <li><strong>Sessione PPP</strong>LCP apre il collegamento, segue l’autenticazione se richiesta, poi si configura il protocollo di rete.</li>
-        <li><strong>Diagnosi</strong>Parti dall’ultima fase riuscita. Se manca IPv4 dopo l’autenticazione, verifica IPCP.</li>
-      </ul>
-    </div>
+  <section class="presenter-slide lim-slide lim-recap frame-recap" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary"><h2>Da ricordare</h2><ul class="lim-summary frame-recap-list" role="list">
+      <li><strong>Messaggio</strong><span>Concorda ordine, codifica e lunghezze.</span></li>
+      <li><strong>Trama</strong><span>Individua confini, dati utili e controllo degli errori.</span></li>
+      <li><strong>Dimensioni</strong><span>Bit utili + bit di servizio = totale del modello.</span></li>
+    </ul></div>
   </section>
 </template>
 <script src="../assets/js/app.js"></script>
-<script src="../assets/js/modulo2.js"></script>
-<script>
-  QuizEngine.init('quizContainer', [
-    {
-      question: "Il controllo FCS calcolato dal ricevitore non coincide con quello della trama. Che cosa fa il ricevitore?",
-      answers: [
-        { text: "Accetta la trama come valida", correct: false },
-        { text: "Scarta la trama", correct: true },
-        { text: "Cambia il mittente", correct: false },
-        { text: "Corregge sempre da solo il bit sbagliato", correct: false }
-      ],
-      explain_correct: "Il controllo FCS serve a rilevare errori. Se il valore non coincide, la trama viene scartata."
-    },
-    {
-      question: "Nel bit stuffing di HDLC, che cosa inserisce il trasmettitore dopo cinque 1 consecutivi nei dati?",
-      answers: [
-        { text: "Un altro 1", correct: false },
-        { text: "Il flag completo", correct: false },
-        { text: "Uno 0", correct: true },
-        { text: "Due 0", correct: false }
-      ],
-      explain_correct: "Si inserisce uno 0 dopo cinque 1 consecutivi. Il ricevitore lo rimuove per ricostruire i dati."
-    },
-    {
-      question: "Quando PPP richiede l’autenticazione, in quale ordine procede?",
-      answers: [
-        { text: "LCP, autenticazione, NCP", correct: true },
-        { text: "NCP, LCP, autenticazione", correct: false },
-        { text: "Autenticazione, NCP, LCP", correct: false },
-        { text: "LCP, NCP, autenticazione", correct: false }
-      ],
-      explain_correct: "LCP apre il collegamento. Poi si verifica l’identità, se richiesto. Infine NCP configura il protocollo di rete."
-    },
-    {
-      question: "Il collegamento PPP è aperto, ma l’identità viene respinta. Quale passaggio è fallito?",
-      answers: [
-        { text: "La scelta di un canale Wi-Fi", correct: false },
-        { text: "Il controllo FCS", correct: false },
-        { text: "La configurazione del livello di rete", correct: false },
-        { text: "L’autenticazione", correct: true }
-      ],
-      explain_correct: "Il rifiuto dell’identità riguarda l’autenticazione. Se fallisce, PPP si ferma prima della fase NCP."
-    },
-    {
-      question: "La trama contiene 80 byte utili e 20 byte di altri campi. Quale percentuale del totale è utile?",
-      answers: [
-        { text: "20%", correct: false },
-        { text: "80%", correct: true },
-        { text: "100%", correct: false },
-        { text: "25%", correct: false }
-      ],
-      explain_correct: "La trama occupa 80 + 20 = 100 byte. La quota utile è 80 ÷ 100 × 100 = 80%."
-    }
-  ]);
-</script>
+<script src="simulatore-trama.js"></script>
 </body>
 </html>

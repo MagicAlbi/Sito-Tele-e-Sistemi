@@ -2,7 +2,7 @@
 
 Questa mappa interna guida lo sviluppo dei moduli. Le tre tracce del 2025 sono il riferimento fondamentale. A fine corso gli alunni devono saper svolgere tutti i punti obbligatori e motivare almeno due risposte della seconda parte per ciascuna prova. Il percorso copre anche gli argomenti degli altri quesiti a scelta. Nelle simulazioni si usa il manuale tecnico e si dichiara da dove vengono dati, formule e ipotesi. Allenare anche le risposte sintetiche entro il limite di 20 righe indicato nelle tracce, esclusi schemi, grafici e tabelle.
 
-I PDF originali sono in `Materiali/Tracce esame Telecomunicazioni 2025/`, accanto alla cartella `sito/`. Nella stessa radice `Materiali/` sono conservate le programmazioni di Telecomunicazioni, Sistemi e Reti e TPSIT. Gli abbinamenti alle altre discipline si basano su argomenti in programma. Lo svolgimento effettivo in classe è da verificare con il docente.
+I tre [PDF delle prove e il controllo della copertura attuale](tracce/README.md) sono nella cartella `tracce/` di questa bozza. La cartella originaria `Materiali/` conserva le programmazioni di Telecomunicazioni, Sistemi e Reti e TPSIT. Gli abbinamenti alle altre discipline si basano su argomenti in programma. Lo svolgimento effettivo in classe è da verificare con il docente.
 
 ## Prime parti obbligatorie
 

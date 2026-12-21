@@ -1,259 +1,192 @@
 (() => {
-  const number = (value, decimals = 4) => value.toLocaleString('it-IT', {
-    useGrouping: false, maximumFractionDigits: decimals
-  });
-  const round = value => number(value, 2);
-  const answer = (label, unit, value, decimals, errors = []) => ({ label, unit, value, decimals, errors });
-  const approximate = (label, unit, value, errors) => ({ ...answer(label, unit, value, 2, errors), tolerance: 0.03 });
-  const error = (value, hint) => ({ value, hint });
-  const step = (title, text, ...equations) => ({ title, text, equations });
+  const numero = value => value.toLocaleString('it-IT', { useGrouping: false, maximumFractionDigits: 2 });
+  const risposta = (label, unit, value, decimals = 0, errors = []) => ({ label, unit, value, decimals, errors });
+  const errore = (value, hint) => ({ value, hint });
+  const passaggio = (title, text, ...equations) => ({ title, text, equations });
 
-  function serial(title, bytes, rate) {
-    const bits = bytes * 10;
-    const duration = bits / rate;
+  function coda(title, context, capienza, iniziali, arrivi, uscite) {
+    let attesa = iniziali;
+    let consegnati = 0;
+    let scarti = 0;
+    const turni = arrivi.map((nuovi, index) => {
+      const disponibili = attesa + nuovi;
+      const serviti = Math.min(disponibili, uscite[index]);
+      const residui = disponibili - serviti;
+      const rifiutati = Math.max(0, residui - capienza);
+      attesa = residui - rifiutati;
+      consegnati += serviti;
+      scarti += rifiutati;
+      return passaggio(`Turno ${index + 1}`, 'Servi prima l’uscita, poi conserva nella coda solo chi trova posto.',
+        `${disponibili} presenti, ${serviti} consegnati, ${attesa} in attesa, ${rifiutati} scartati`);
+    });
     return {
-      title,
-      context: 'Una console asincrona invia un blocco di byte in formato 8N1, senza pause.',
-      task: 'Calcola bit sulla linea e durata dell’invio.',
-      facts: [['Lunghezza del blocco', bytes + ' byte'], ['Velocità di linea', rate + ' bit/s']],
+      title, context,
+      task: 'In ogni turno usa prima l’uscita, poi metti in coda i pacchetti rimasti. Determina attesa finale, consegne e scarti complessivi.',
+      facts: [['Posti in coda', capienza], ['Già in attesa', iniziali],
+        ['Arrivi per turno', arrivi.join(' · ')], ['Uscite massime per turno', uscite.join(' · ')]],
       answers: [
-        answer('Bit sulla linea', 'bit', bits, 0, [error(bytes * 8, 'Aggiungi start e stop a ogni carattere.')]),
-        approximate('Durata', 's', duration, [error(bytes * 8 / rate, 'Nel tempo rientrano anche i bit di start e stop.')])
+        risposta('In attesa alla fine', 'pacchetti', attesa),
+        risposta('Consegnati in totale', 'pacchetti', consegnati),
+        risposta('Scartati in totale', 'pacchetti', scarti)
+      ],
+      steps: [...turni, passaggio('Ricontrolla i totali', 'Pacchetti iniziali e nuovi devono risultare consegnati, in attesa o scartati.',
+        `${iniziali + arrivi.reduce((a, b) => a + b, 0)} = ${consegnati} + ${attesa} + ${scarti}`)]
+    };
+  }
+
+  function ottico(title, context, km, fibra, giunti, singoloGiunto, connessioni, singolaConnessione, budget, riserva, portata, velocita, richiesta) {
+    const perdita = km * fibra + giunti * singoloGiunto + connessioni * singolaConnessione;
+    const margine = budget - perdita;
+    const adatta = Number(margine >= riserva && portata >= km && velocita >= richiesta);
+    const portataOK = portata >= km ? 'distanza coperta' : 'distanza oltre il limite';
+    const bandaOK = velocita >= richiesta ? 'velocità sufficiente' : 'velocità insufficiente';
+    const riservaOK = margine >= riserva ? 'riserva rispettata' : 'riserva insufficiente';
+    return {
+      title, context,
+      task: 'Calcola perdita e margine. Indica 1 se la coppia ottica rispetta riserva, portata e velocità, altrimenti 0. I dati dei moduli sono assegnati per l’esercizio.',
+      facts: [['Lunghezza', km + ' km'], ['Fibra', numero(fibra / 100) + ' dB/km'],
+        ['Giunti', giunti + ' da ' + numero(singoloGiunto / 100) + ' dB'],
+        ['Connessioni', connessioni + ' da ' + numero(singolaConnessione / 100) + ' dB'],
+        ['Budget e riserva', numero(budget / 100) + ' dB e ' + numero(riserva / 100) + ' dB'],
+        ['Portata della coppia', portata + ' km'], ['Coppia ottica', velocita + ' Gbit/s'], ['Richiesta', richiesta + ' Gbit/s']],
+      answers: [
+        risposta('Perdite totali', 'dB', perdita / 100, 2,
+          [errore(km * fibra / 100, 'Aggiungi giunti e connessioni.')]),
+        { ...risposta('Margine residuo', 'dB', margine / 100, 2), signed: true },
+        risposta('Coppia adatta (1 = sì, 0 = no)', '', adatta)
       ],
       steps: [
-        step('Calcola i bit per carattere', 'In 8N1 si usano un bit di start e uno di stop per ogni byte.', '1 + 8 + 1 = 10 bit'),
-        step('Trova i bit totali', 'Moltiplica i caratteri per i bit di ciascun carattere.', bytes + ' × 10 = ' + bits + ' bit'),
-        step('Dividi per la velocità', 'Usa bit e bit/s per ottenere secondi.', bits + ' ÷ ' + rate + ' ≈ ' + round(duration) + ' s')
+        passaggio('Somma le perdite', 'Moltiplica la perdita della fibra per la distanza, poi aggiungi le perdite nei punti di unione.',
+          `${km} × ${numero(fibra / 100)} + ${giunti} × ${numero(singoloGiunto / 100)} + ${connessioni} × ${numero(singolaConnessione / 100)} = ${numero(perdita / 100)} dB`),
+        passaggio('Calcola il margine', 'Sottrai la perdita dal budget.',
+          `${numero(budget / 100)} − ${numero(perdita / 100)} = ${numero(margine / 100)} dB`),
+        passaggio('Decidi se la coppia è adatta', `${riservaOK}, ${portataOK}, ${bandaOK}.`,
+          adatta ? 'Tutte e tre le condizioni sono soddisfatte.' : 'Con i dati assegnati serve una scelta diversa.')
       ]
     };
   }
 
-  function e1(title, slots) {
-    const gross = 32 * 8 * 8000 / 1000;
-    const useful = slots * 8 * 8000 / 1000;
+  function trama(title, context, campi, servizio) {
+    const utili = campi.reduce((somma, [, quanti, byte]) => somma + quanti * byte * 8, 0);
+    const totale = utili + servizio;
     return {
-      title,
-      context: 'Una linea E1 usa 32 intervalli da 8 bit per trama e 8.000 trame al secondo. Ti assegnano solo alcuni intervalli per i dati.',
-      task: 'Trova velocità lorda e velocità utile in kbit/s. Usa 1 kbit = 1.000 bit.',
-      facts: [['Intervalli totali', '32'], ['Intervalli utili', String(slots)]],
+      title, context,
+      task: 'Calcola i bit del messaggio e quelli della trama. Il conteggio precede eventuali zeri inseriti sulla linea.',
+      facts: [...campi.map(([nome, quanti, byte]) => [nome, `${quanti} × ${byte} byte`]),
+        ['Servizio della trama', servizio + ' bit']],
       answers: [
-        answer('Velocità lorda', 'kbit/s', gross, 0, [error(gross * 1000, 'Il risultato è in bit/s. Dividi per 1.000.')]),
-        answer('Velocità utile', 'kbit/s', useful, 0, [error(gross, 'Usa solo gli intervalli assegnati ai dati.')])
+        risposta('Bit utili', 'bit', utili, 0, [errore(utili / 8, 'Il risultato è in byte. Converti in bit.')]),
+        risposta('Bit complessivi', 'bit', totale, 0, [errore(utili, 'Aggiungi i bit di servizio.')])
       ],
       steps: [
-        step('Velocità lorda', 'Usa tutti gli intervalli e converti in kbit/s.', '32 × 8 × 8.000 = 2.048.000 bit/s', '2.048.000 ÷ 1.000 = 2.048 kbit/s'),
-        step('Velocità utile', 'Ripeti con i soli intervalli dei dati.', slots + ' × 8 × 8.000 = ' + (useful * 1000) + ' bit/s', useful + ' kbit/s')
+        passaggio('Conta il messaggio', 'Somma i byte dei campi, rispettando quante volte compare ciascuno, poi moltiplica per otto.',
+          `(${campi.map(([, quanti, byte]) => `${quanti} × ${byte}`).join(' + ')}) × 8 = ${utili} bit`),
+        passaggio('Aggiungi il servizio', 'I bit aggiunti sono già espressi in bit e servono alla trama.',
+          `${utili} + ${servizio} = ${totale} bit`)
       ]
     };
   }
 
-  function transfer(title, nominal, percent, bytes) {
-    const useful = nominal * percent / 100;
-    const megabits = bytes * 8;
-    const duration = megabits / useful;
+  function lan(title, context, rete, ottetto, nodi, apparati, riserva) {
+    const occupati = nodi + apparati;
+    const richiesti = occupati + riserva;
+    const bitHost = Math.ceil(Math.log2(richiesti + 2));
+    const blocco = 2 ** bitHost;
+    const prefisso = 32 - bitHost;
+    const fine = ottetto + blocco - 1;
+    const liberi = blocco - 2 - occupati;
     return {
-      title,
-      context: 'Un file attraversa il collegamento WAN a velocità utile costante. Usa le unità decimali.',
-      task: 'Calcola capacità utile e tempo ideale di trasferimento.',
-      facts: [['Velocità nominale', nominal + ' Mbit/s'], ['Quota utile', percent + '%'], ['Dimensione del file', bytes + ' MB']],
+      title, context,
+      task: 'Scegli il blocco allineato più piccolo che parte dall’indirizzo indicato. Scrivi il numero dopo la barra, l’ultimo numero del broadcast e i posti ancora liberi, riserva compresa.',
+      facts: [['Rete di partenza', rete + ottetto], ['Apparati principali', nodi], ['Router e altri apparati IP', apparati],
+        ['Posti da tenere liberi', riserva]],
       answers: [
-        answer('Velocità utile', 'Mbit/s', useful, 2, [error(nominal, 'Applica la quota utile alla capacità nominale.')]),
-        approximate('Durata', 's', duration, [error(bytes / useful, 'Converti il file in Mbit prima di dividere.'), error(megabits / nominal, 'Dividi per la velocità utile, non per quella nominale.')])
+        risposta('Prefisso (numero dopo la barra)', '', prefisso),
+        risposta('Ultimo ottetto del broadcast', '', fine),
+        risposta('Indirizzi liberi', '', liberi)
       ],
       steps: [
-        step('Calcola la capacità utile', 'Trasforma la percentuale in frazione decimale e moltiplica.', nominal + ' × ' + number(percent / 100) + ' = ' + number(useful) + ' Mbit/s'),
-        step('Converti il file', 'Ogni megabyte contiene otto megabit.', bytes + ' × 8 = ' + megabits + ' Mbit'),
-        step('Calcola la durata', 'Dividi la dimensione in Mbit per il flusso utile in Mbit/s.', megabits + ' ÷ ' + number(useful) + ' ≈ ' + round(duration) + ' s')
+        passaggio('Conta i posti richiesti', 'Somma apparati già presenti e riserva.',
+          `${nodi} + ${apparati} + ${riserva} = ${richiesti} posti richiesti`),
+        passaggio('Confronta due blocchi', 'Togli rete e broadcast prima di confrontare i posti disponibili.',
+          `${blocco / 2 - 2} posti col /${prefisso + 1}; ${blocco - 2} posti col /${prefisso}`),
+        passaggio('Individua fine del blocco e posti liberi', 'Il broadcast è l’ultimo indirizzo del blocco. La riserva è ancora libera.',
+          `${rete}${ottetto} + ${blocco - 1} indirizzi → broadcast ${rete}${fine}`,
+          `${blocco - 2} − ${occupati} = ${liberi} posti liberi`)
       ]
     };
   }
 
-  function pon(title, capacity, users, extra) {
-    const initial = capacity / users;
-    const final = capacity / (users + extra);
-    return {
-      title,
-      context: 'Su un ramo PON tutti gli utenti attivi scaricano e la quota utile viene divisa equamente nel modello.',
-      task: 'Calcola la capacità teorica per utente prima e dopo i nuovi arrivi.',
-      facts: [['Capacità utile totale', capacity + ' Mbit/s'], ['Utenti iniziali', String(users)], ['Utenti aggiunti', String(extra)]],
-      answers: [
-        approximate('Prima degli arrivi', 'Mbit/s', initial, [error(capacity, 'Questa è la capacità totale del ramo.')]),
-        approximate('Dopo gli arrivi', 'Mbit/s', final, [error(capacity / extra, 'Somma nuovi e vecchi utenti nel divisore.')])
-      ],
-      steps: [
-        step('Quota iniziale', 'Dividi la capacità utile per gli utenti attivi all’inizio.', capacity + ' ÷ ' + users + ' ≈ ' + round(initial) + ' Mbit/s'),
-        step('Quota finale', 'Somma utenti iniziali e nuovi arrivi. Dividi la stessa capacità.', users + ' + ' + extra + ' = ' + (users + extra) + ' utenti', capacity + ' ÷ ' + (users + extra) + ' ≈ ' + round(final) + ' Mbit/s')
-      ],
-      conclusion: 'La quota dipende dalle ipotesi di traffico simultaneo e divisione equa.'
-    };
-  }
-
-  function overhead(title, payload, header) {
-    const total = payload + header;
-    const share = payload / total * 100;
-    return {
-      title,
-      context: 'Su un collegamento punto-punto la trama scolastica ha campi di servizio a lunghezza fissa. Trascura escape e bit stuffing.',
-      task: 'Calcola dimensione della trama e percentuale di byte utili.',
-      facts: [['Informazione', payload + ' byte'], ['Altri campi', header + ' byte']],
-      answers: [
-        answer('Dimensione della trama', 'byte', total, 0, [error(payload, 'Il totale comprende i campi di servizio.')]),
-        approximate('Quota utile', '%', share, [error(header / total * 100, 'Questa è la percentuale dei campi di servizio.'), error(payload / total, 'Hai trovato la frazione. Moltiplicala per 100.')])
-      ],
-      steps: [
-        step('Conta tutti i byte', 'Somma dati utili e campi di servizio.', payload + ' + ' + header + ' = ' + total + ' byte'),
-        step('Calcola la percentuale', 'Dividi i byte utili per la dimensione complessiva e moltiplica per 100.', payload + ' ÷ ' + total + ' × 100 ≈ ' + round(share) + '%')
-      ]
-    };
-  }
-
-  function subnet(title, octet, prefix) {
-    const block = 2 ** (32 - prefix);
-    const start = Math.floor(octet / block) * block;
-    const end = start + block - 1;
-    return {
-      title,
-      context: 'Un apparato IPv4 appartiene a una sottorete di 192.168.10.0/24. I primi tre ottetti sono uguali in tutti gli indirizzi del caso.',
-      task: 'Indica ultimo ottetto dell’indirizzo di rete e ultimo ottetto del broadcast, che chiude l’intervallo.',
-      facts: [['Indirizzo con prefisso', '192.168.10.' + octet + '/' + prefix]],
-      answers: [
-        answer('Ultimo ottetto di rete', '0–255', start, 0, [error(octet, 'Hai scritto l’ottetto del PC. Cerca l’inizio del blocco.')]),
-        answer('Ultimo ottetto di broadcast', '0–255', end, 0, [error(end + 1, 'Questo è l’inizio del blocco successivo.')])
-      ],
-      steps: [
-        step('Trova la dimensione del blocco', 'Gli ultimi 32 − p bit variano, dove p è il prefisso.', '2^(' + 32 + ' − ' + prefix + ') = ' + block + ' indirizzi'),
-        step('Trova i confini', 'Usa il multiplo del blocco più grande che non supera l’ultimo ottetto. Aggiungi la dimensione del blocco meno uno.', 'Rete: ' + start, 'Broadcast: ' + start + ' + ' + block + ' − 1 = ' + end)
-      ]
-    };
-  }
-
-  function reference(title, tone, lesson, equations, symbols, use) {
-    return { title, tone, lesson, equations, symbols, use, lessonLabel: 'Lezione 2.' + lesson.charAt(lesson.indexOf('.html') - 1) };
-  }
-
-
-  function opticalLink(title, length, joins, budget) {
-    const lossHundredths = length * 35 + joins * 15 + 2 * 50;
-    const loss = lossHundredths / 100;
-    const margin = (budget * 100 - lossHundredths) / 100;
-    return {
-      title,
-      context: 'Una fibra monomodale collega due sedi. Il fornitore dei moduli dichiara il budget ottico a questa velocità.',
-      task: 'Calcola le perdite totali e il margine disponibile.',
-      facts: [['Lunghezza', length + ' km'], ['Fibra', '0,35 dB/km'],
-        ['Giunti', joins + ' da 0,15 dB'], ['Connessioni', '2 da 0,5 dB'], ['Budget ottico', budget + ' dB']],
-      answers: [
-        answer('Perdite totali', 'dB', loss, 2, [error(length * 0.35, 'Aggiungi giunti e connessioni.')]),
-        answer('Margine residuo', 'dB', margin, 2)
-      ],
-      steps: [
-        step('Conta tutte le perdite', 'Somma fibra, giunti e connessioni.',
-          length + ' × 0,35 + ' + joins + ' × 0,15 + 2 × 0,5 = ' + round(loss) + ' dB'),
-        step('Confronta con il budget', 'Il margine va confrontato con la riserva di progetto. Per scegliere i moduli controlla anche portata e capacità.',
-          budget + ' − ' + round(loss) + ' = ' + round(margin) + ' dB')
-      ]
-    };
-  }
-
-  function sensorMessage(title, measures, extra) {
-    const messageBytes = 1 + 4 + measures * 2;
-    const totalBits = (messageBytes + extra) * 8;
-    return {
-      title,
-      context: 'Una centralina invia identificativo, istante della misura e un gruppo di valori in un messaggio a lunghezza fissa.',
-      task: 'Calcola i bit del messaggio e quelli complessivi della trama nel modello assegnato.',
-      facts: [['Identificativo', '1 byte'], ['Istante', '4 byte'],
-        ['Misure', measures + ' da 2 byte'], ['Campi aggiunti dalla trama', extra + ' byte']],
-      answers: [
-        answer('Bit del messaggio', 'bit', messageBytes * 8, 0, [error(messageBytes, 'Converti i byte in bit.')]),
-        answer('Bit complessivi di trama', 'bit', totalBits, 0, [error(messageBytes * 8, 'Conta anche i campi aggiunti dalla trama.')])
-      ],
-      steps: [
-        step('Conta i campi utili', 'Somma prima i byte dei campi, poi moltiplica per 8.',
-          '(1 + 4 + ' + measures + ' × 2) × 8 = ' + messageBytes * 8 + ' bit'),
-        step('Aggiungi i campi della trama', 'Applica il formato semplificato assegnato.',
-          '(' + messageBytes + ' + ' + extra + ') × 8 = ' + totalBits + ' bit')
-      ]
-    };
-  }
-
-  function fieldSubnet(title, gateways, growth) {
-    const required = gateways + 2 + growth;
-    const hostBits = Math.ceil(Math.log2(required + 2));
-    const prefix = 32 - hostBits;
-    const available = 2 ** hostBits - 2;
-    return {
-      title,
-      context: 'Una LAN IPv4 deve ospitare concentratori, l’interfaccia del router, un apparato di gestione e una riserva.',
-      task: 'Indica il prefisso del blocco più piccolo adeguato e quanti indirizzi utilizzabili rimangono non assegnati ora.',
-      facts: [['Concentratori', String(gateways)], ['Router e gestione', '1 indirizzo ciascuno'], ['Riserva minima', growth + ' indirizzi']],
-      answers: [
-        answer('Prefisso, senza barra', '', prefix, 0),
-        answer('Indirizzi disponibili dopo le assegnazioni attuali', '', available - gateways - 2, 0)
-      ],
-      steps: [
-        step('Conta gli apparati e la riserva', 'Conta router e gestione oltre ai concentratori.',
-          gateways + ' + 2 + ' + growth + ' = ' + required + ' indirizzi utilizzabili'),
-        step('Scegli il blocco', 'Riserva indirizzo di rete e broadcast.',
-          '2^' + hostBits + ' − 2 = ' + available + ' indirizzi, prefisso /' + prefix),
-        step('Conta gli indirizzi ancora liberi', 'Gli indirizzi tenuti come riserva sono ancora liberi.',
-          available + ' − ' + (gateways + 2) + ' = ' + (available - gateways - 2) + ' indirizzi')
-      ]
-    };
+  const id = (byte = 1) => ['Identificativo', 1, byte];
+  const ora = (byte = 2) => ['Istante', 1, byte];
+  const misure = (quante, byte) => ['Valori misurati', quante, byte];
+  const ip = '192.168.';
+  function riferimento(lesson, anchor, title, tone, equations, symbols, use) {
+    return { title, tone, lessonLabel: `Lezione 2.${lesson}`,
+      lesson: `lezione-2-${lesson}.html#${anchor}`, equations, symbols, use };
   }
 
   window.numericalExercises = {
     reference: [
-      reference('Bilancio ottico', 'link', 'lezione-2-3.html#bilancio-fibra', ['Margine = budget ottico − perdite'], 'Conta fibra, giunti e connessioni.', 'Verifica anche portata e velocità utile.'),
-      reference('Messaggio di misure', 'space', 'lezione-2-4.html#messaggio-sensori', ['Bit = byte × 8'], 'Distingui byte del messaggio e byte totali in trama.', 'Somma i campi separatamente.'),
-      reference('Indirizzi IPv4 utilizzabili', 'time', 'lezione-2-5.html#routing-dinamico', ['Indirizzi utilizzabili = 2^(32 − p) − 2'], 'p è il prefisso di una LAN IPv4 tradizionale.', 'Conta ogni apparato IP e la riserva richiesta.'),
-      reference('Seriale 8N1', 'speed', 'lezione-2-1.html#calcolo', ['B = N × 10', 't = B ÷ R'], 'N è il numero di byte, B i bit sulla linea e R la velocità in bit/s.', 'Conta start, 8 dati e stop per ogni carattere.'),
-      reference('Capacità E1', 'space', 'lezione-2-2.html#capacita', ['R = n × 8 × 8.000 bit/s', '1 kbit/s = 1.000 bit/s'], 'n è il numero di intervalli per trama usati nel calcolo.', 'Usa 32 intervalli per il lordo e gli intervalli assegnati per la quota utile.'),
-      reference('Velocità utile e tempo', 'time', 'lezione-2-2.html#capacita', ['Rᵤ = Rₙ × η', 'D = MB × 8', 't = D ÷ Rᵤ'], 'η è la quota utile fra 0 e 1. D si misura in Mbit, Rᵤ e Rₙ in Mbit/s.', 'Stima il tempo quando la velocità utile è costante.'),
-      reference('Condivisione PON', 'link', 'lezione-2-3.html#condivisione', ['Quota = Rᵤ ÷ n'], 'Rᵤ è la capacità utile del ramo e n il numero di utenti attivi.', 'Usa il rapporto nel modello in parti uguali.'),
-      reference('Efficienza di trama', 'space', 'lezione-2-4.html#overhead', ['Totale = U + H', 'Quota utile = U ÷ (U + H) × 100'], 'U indica i byte di informazione e H i byte degli altri campi.', 'Calcola la percentuale quando il formato di trama è dato.'),
-      reference('Blocchi IPv4', 'time', 'lezione-2-5.html#prefissi', ['Dimensione = 2^(32 − p)', 'Fine del blocco = inizio + dimensione − 1'], 'p è il prefisso. Per /25–/30 i blocchi ricadono tutti nell’ultimo ottetto.', 'Trova inizio e fine del blocco della sottorete.')
+      riferimento(2, 'simulatore', 'Capacità e coda', 'speed', ['Arrivi → uscite → coda → eventuali scarti'],
+        'I posti del buffer sono la capienza disponibile per i pacchetti che non escono subito.', 'Ripeti il conteggio a ogni turno.'),
+      riferimento(3, 'bilancio-fibra', 'Bilancio ottico', 'link',
+        ['Perdita = km × dB/km + perdite dei giunti + perdite delle connessioni', 'Margine = budget − perdita'],
+        'Usa i dB per perdite, budget e margine.', 'Controlla anche portata e velocità della coppia.'),
+      riferimento(4, 'messaggio', 'Messaggio e trama', 'space', ['Un byte contiene otto bit'],
+        'I campi del messaggio sono dati utili. I campi della trama si aggiungono.', 'Porta tutti i numeri nella stessa unità prima di sommare.'),
+      riferimento(5, 'indirizzi', 'Posti nella LAN', 'time', ['Tieni da parte rete e broadcast'],
+        'Il prefisso identifica la dimensione del blocco. Nelle LAN di questi esercizi rete e broadcast non si assegnano.', 'Conta insieme apparati e crescita richiesta.')
     ],
     types: [
-      { title: 'Fibra fra due sedi · perdite e margine', tone: 'link', exercises: [
-        opticalLink('Sede del Parco', 6, 2, 12), opticalLink('Sede del Mulino', 8, 3, 10)
-      ] },
-      { title: 'Sensori · bit utili e bit in trama', tone: 'space', exercises: [
-        sensorMessage('Misure del frutteto', 2, 7), sensorMessage('Misure della serra', 4, 8)
-      ] },
-      { title: 'LAN dei concentratori · prefisso e riserva', tone: 'time', exercises: [
-        fieldSubnet('Concentratori del campo Nord', 13, 5), fieldSubnet('Concentratori di tre serre', 26, 6)
-      ] },
-      { title: 'Seriale 8N1 · bit e durata', tone: 'speed', exercises: [
-        serial('Console di Aurora',480,9600), serial('Rapporto di Brina',288,4800), serial('Avvio apparato',1152,19200),
-        serial('Profilo di collaudo',576,9600), serial('Stato delle porte',1440,28800), serial('Esportazione eventi',768,19200),
-        serial('Controllo sensori',192,2400), serial('Registro di manutenzione',960,38400), serial('Configurazione breve',672,9600), serial('Log di avviamento',2304,57600)
-      ] },
-      { title: 'E1 · lordo e quota utile', tone: 'space', exercises: [
-        e1('Archivio di sede',30),e1('Sede stagionale',24),e1('Ponte sul fiume',16),e1('Linea di riserva',12),
-        e1('Invio anagrafiche di prova',8),e1('Banco del tecnico',4),e1('Raccolta misure',10),e1('Sistema di controllo',20),
-        e1('Centro di smistamento',28),e1('Diagnostica in orario ridotto',6)
-      ] },
-      { title: 'Trasferimento su WAN · velocità e tempo', tone: 'time', exercises: [
-        transfer('Catalogo ricambi',20,80,40),transfer('Fotografie del magazzino',80,75,150),transfer('Copia del progetto',60,65,96),
-        transfer('Aggiornamento del gestionale',32,55,28),transfer('Backup della filiale',100,70,525),transfer('Modelli di lavorazione',45,80,72),
-        transfer('Filmati di collaudo',150,84,360),transfer('Archivio degli schemi',25,60,48),transfer('Rapporto di produzione',10,90,18),transfer('Dati del punto vendita',64,75,93)
-      ] },
-      { title: 'Ramo PON · quota per utente', tone: 'link', exercises: [
-        pon('Ramo di via del Lago',2400,8,8),pon('Viale dei Tigli',1600,5,3),pon('Centro civico',9000,9,6),
-        pon('Isolato Est',2200,11,5),pon('Palazzina Verde',800,4,3),pon('Residence Alba',1800,6,4),
-        pon('Zona universitaria',7200,12,6),pon('Corte dei Gelsi',960,3,2),pon('Area industriale',4800,8,4),pon('Piazza della Torre',2250,9,3)
-      ] },
-      { title: 'Trama · dimensione e percentuale utile', tone: 'space', exercises: [
-        overhead('Messaggio di stato',100,8),overhead('Campione periodico',72,8),overhead('Pacchetto di log',256,8),
-        overhead('Lettura del sensore',48,6),overhead('Rapporto esteso',400,10),overhead('Dati dal registratore',960,12),
-        overhead('Conferma dell’operatore',60,4),overhead('Stato dell’officina',125,7),overhead('Tavola di collaudo',512,8),overhead('Test di linea',84,12)
-      ] },
-      { title: 'IPv4 · rete e broadcast', tone: 'time', exercises: [
-        subnet('Ufficio Alba',77,26),subnet('Magazzino Brina',130,26),subnet('Laboratorio Cedro',225,27),
-        subnet('Aula Delta',113,28),subnet('Officina Elio',150,29),subnet('Sede Faro',99,25),
-        subnet('Deposito Ginestra',213,30),subnet('Centro Iride',54,27),subnet('Banco Mirto',174,28),subnet('Sala Nube',202,25)
-      ] }
+      { title: 'Capacità, coda e scarti', tone: 'speed', exercises: [
+        coda('Misure dopo il temporale', 'La pioggia induce più centraline a spedire letture nello stesso intervallo. Il picco dura un turno.', 5, 0, [9, 3, 3], [4, 4, 4]),
+        coda('Aggiornamento delle serre', 'Oltre alle misure normali parte un aggiornamento. Quando termina, la coda può riassorbirsi.', 8, 2, [7, 7, 4], [4, 4, 7]),
+        coda('Ponte con manutenzione', 'La capacità è ridotta nel primo turno. Nei turni seguenti il ponte riprende la normale velocità.', 6, 3, [5, 5, 5], [2, 7, 7]),
+        coda('Due aree irrigue', 'Le due aree inviano insieme a ogni turno. Il traffico non diminuisce durante la prova.', 4, 0, [8, 8, 8], [5, 5, 5]),
+        coda('Allarme lungo il canale', 'La sala tecnica parte con una coda piena. Dopo il primo picco gli invii rallentano.', 7, 7, [6, 2, 1], [4, 5, 6]),
+        coda('Sede con uscita a turni', 'Le altre applicazioni lasciano alla raccolta misure un numero variabile di uscite.', 5, 1, [5, 5, 5, 5], [4, 1, 7, 7]),
+        coda('Archivio in pausa', 'Nel primo turno la porta di uscita è ferma. Dal secondo riprende a servire la coda.', 6, 2, [5, 3, 2], [0, 5, 6]),
+        coda('Invio di fine giornata', 'Arrivano in ordine un riepilogo, un picco di invii e gli ultimi dati della giornata.', 9, 0, [3, 14, 1], [6, 6, 6]),
+        coda('Porta appena ampliata', 'La porta è stata resa più veloce mentre alcuni pacchetti aspettavano già.', 8, 8, [4, 4, 4], [7, 7, 7]),
+        coda('Raccolta di fotografie', 'Le immagini arrivano in due raffiche con un turno quasi vuoto in mezzo.', 7, 2, [10, 1, 9, 0], [5, 5, 5, 5])
+      ]},
+      { title: 'Fibra fra due sedi', tone: 'link', exercises: [
+        ottico('Tre spezzoni verso il laboratorio', 'Due LAN vengono unite con tre spezzoni da 2 km e due moduli ottici uguali alle estremità.', 6, 35, 2, 10, 2, 50, 900, 200, 8, 1, 1),
+        ottico('Sede e magazzino', 'Il percorso è già posato. Il magazzino chiede 10 Gbit/s per gli archivi di immagini.', 5, 34, 1, 12, 4, 45, 800, 200, 7, 1, 10),
+        ottico('Dopo un ripristino', 'Un cavo riparato due volte ha più giunti rispetto all’installazione iniziale.', 8, 37, 6, 15, 2, 55, 650, 200, 10, 1, 1),
+        ottico('Polo artigiano', 'La tratta è lunga. Prima di acquistare i moduli controlla anche la portata dichiarata.', 11, 33, 2, 15, 2, 35, 1050, 200, 10, 10, 10),
+        ottico('Due piani e una sede esterna', 'La fibra passa da due armadi di permutazione, perciò ci sono sei connessioni.', 3, 36, 1, 12, 6, 40, 750, 250, 5, 10, 10),
+        ottico('Anello del consorzio', 'La via tra le due LAN attraversa quattro spezzoni giuntati, senza apparati attivi intermedi.', 9, 40, 3, 20, 2, 60, 780, 200, 12, 10, 10),
+        ottico('Raccordo con riserva al limite', 'Il collaudo accetta un margine uguale alla riserva minima dichiarata.', 4, 35, 2, 10, 2, 50, 460, 200, 6, 1, 1),
+        ottico('Collegamento al centro dati', 'L’allestimento richiede 10 Gbit/s, con due connessioni agli estremi e due intermedie.', 7, 34, 2, 15, 4, 55, 920, 300, 10, 10, 10),
+        ottico('Sede temporanea oltre il crinale', 'Il budget della coppia disponibile è ridotto. La riserva serve per interventi futuri.', 6, 40, 4, 20, 4, 60, 500, 100, 8, 1, 1),
+        ottico('Aggiornamento della linea ottica', 'La stessa fibra rimane in opera. Valuta la nuova coppia alla velocità richiesta.', 6, 35, 2, 10, 2, 50, 1000, 200, 10, 10, 10)
+      ]},
+      { title: 'Messaggi, bit utili e trama', tone: 'space', exercises: [
+        trama('Umidità e temperatura della serra', 'Il centro legge temperatura in decimi e umidità percentuale. Le due misure hanno lo stesso formato.', [id(), ora(), misure(2, 2)], 48),
+        trama('Campione dal frutteto', 'Quattro sensori vicini riportano ciascuno un valore codificato in un byte.', [id(), ora(), misure(4, 1)], 48),
+        trama('Registro del bacino', 'Il dispositivo invia livello e portata con un istante su quattro byte.', [id(2), ora(4), misure(2, 2)], 56),
+        trama('Stazione meteo di collina', 'La stazione invia tre misure a precisione uniforme e una parola di stato.', [id(), ora(4), misure(3, 2), ['Stato apparato', 1, 1]], 48),
+        trama('Allarme di irrigazione', 'Ogni notifica contiene una misura rilevata, una soglia e il codice dell’allarme.', [id(), ora(), ['Misura e soglia', 2, 2], ['Codice allarme', 1, 1]], 40),
+        trama('Rilievo della galleria', 'La lettura aggrega sei punti, identificati dalla posizione concordata nel messaggio.', [id(2), ora(), misure(6, 2)], 48),
+        trama('Posizione della squadra', 'La posizione viene inviata con due coordinate da quattro byte ciascuna e un breve indicatore di qualità.', [id(), ora(4), ['Coordinate', 2, 4], ['Qualità', 1, 1]], 64),
+        trama('Stato del ponte', 'Il formato raggruppa stato, livello ricevuto, temperatura e tensione.', [id(2), ora(4), ['Stato', 1, 1], misure(3, 2)], 56),
+        trama('Aggiornamento del pontile', 'Il messaggio comprende un rapporto di 21 byte. Gli altri campi occupano 88 bit nel modello della traccia AIS.', [['Rapporto', 1, 21]], 88),
+        trama('Riepilogo del distributore', 'A ogni ciclo vengono inviati identificativo, istante e cinque contatori a due byte.', [id(2), ora(4), ['Contatori', 5, 2]], 64)
+      ]},
+      { title: 'Piano IPv4 della LAN', tone: 'time', exercises: [
+        lan('Rete dei concentratori', 'Il consorzio conta 13 concentratori, la porta del router e la gestione dello switch.', ip + '10.', 0, 13, 2, 4),
+        lan('Secondo campo in crescita', 'Sedici concentratori devono restare sulla stessa LAN della porta del router e dello switch gestito.', ip + '20.', 0, 16, 2, 6),
+        lan('Deposito con telecamere', 'Il blocco disponibile inizia a .64. Oltre alle telecamere sono presenti router e registratore.', ip + '24.', 64, 18, 2, 8),
+        lan('Serra pilota', 'Nella prima installazione sono previsti pochi concentratori ma il progettista vuole quattro posti liberi.', ip + '30.', 32, 7, 2, 4),
+        lan('Magazzino con palmari', 'I palmari e tre apparati di rete vanno nella stessa LAN a partire da .128.', ip + '34.', 128, 40, 3, 12),
+        lan('Rete locale per i controlli', 'Cinque strumenti IP condividono la rete con un’interfaccia del router.', ip + '40.', 16, 5, 1, 2),
+        lan('Monitoraggio di una vasca', 'Tre centraline, una porta del router e uno switch gestito occupano il blocco che inizia a .80.', ip + '45.', 80, 3, 2, 1),
+        lan('Estensione del campo nord', 'La LAN parte da .192 e deve accogliere sia i concentratori già installati sia la crescita prevista.', ip + '50.', 192, 26, 2, 10),
+        lan('Sede con postazioni tecniche', 'Postazioni e router sono già presenti. Va prenotato spazio per un secondo gruppo di tecnici.', ip + '55.', 64, 27, 1, 2),
+        lan('Rete delle barriere', 'Il piazzale ha barriere automatizzate, router e gestione. Il blocco proposto comincia a .224.', ip + '60.', 224, 8, 2, 4)
+      ]}
     ]
   };
 })();

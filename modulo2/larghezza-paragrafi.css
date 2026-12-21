@@ -1,0 +1,4 @@
+/* Il contenitore della lezione determina la larghezza dei paragrafi. */
+body[data-lesson-id] .main-content :is(p.lesson-subtitle, p.wan-lead, p.wan-copy, figcaption.wan-copy) {
+  max-width: none;
+}

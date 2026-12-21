@@ -24,6 +24,7 @@ const esempi = [
 ];
 
 const selettore = document.querySelector('#esempio');
+const revisioneConsegne = document.querySelector('#revisione-consegne');
 const consegna = document.querySelector('#consegna');
 const accessoDocente = document.querySelector('#accesso-docente');
 const passwordDocente = document.querySelector('#password-docente-demo');
@@ -50,6 +51,8 @@ const statoImportazione = document.querySelector('#stato-importazione');
 const oraCopia = new Intl.DateTimeFormat('it-IT', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Rome' });
 const stampaTutte = document.querySelector('#stampa-tutte');
 const stampaClasse = document.querySelector('#stampa-classe');
+const esitoStampa = document.querySelector('#esito-stampa');
+const ordineItaliano = new Intl.Collator('it', { sensitivity: 'base' });
 const dataItaliana = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome' });
 let richiestaClasse = 0;
 let salvaConfigurazione = false;
@@ -111,7 +114,7 @@ function griglia(criteri, gruppo, indice) {
   return '<table class="scheda-tabella scheda-griglia"><thead><tr><th scope="col">Criterio</th>' +
     '<th scope="col">Punti ideali</th><th scope="col">Punti assegnati</th></tr></thead><tbody>' +
     righe + schemi + '</tbody><tfoot><tr><th scope="row">Totale</th><td>' + massimo +
-    '</td><td data-subtotale="' + sigla + '">—</td></tr></tfoot></table>';
+    '</td><td data-subtotale="' + sigla + '"></td></tr></tfoot></table>';
 }
 
 function sezioneChiuse(chiuse) {
@@ -227,9 +230,9 @@ function riepilogo() {
     '<table class="scheda-tabella"><thead><tr><th scope="col">Sezione</th>' +
     '<th scope="col">Punti assegnati</th><th scope="col">Punti massimi</th></tr></thead><tbody>' +
     '<tr><th scope="row">Domande chiuse</th><td data-totale="chiuse"></td><td>20</td></tr>' +
-    '<tr><th scope="row">Domande aperte</th><td data-totale="aperte">—</td><td>20</td></tr>' +
-    '<tr><th scope="row">Esercizi</th><td data-totale="esercizi">—</td><td>10</td></tr></tbody>' +
-    '<tfoot><tr><th scope="row">Totale della verifica</th><td data-totale="verifica" aria-live="polite">—</td>' +
+    '<tr><th scope="row">Domande aperte</th><td data-totale="aperte"></td><td>20</td></tr>' +
+    '<tr><th scope="row">Esercizi</th><td data-totale="esercizi"></td><td>10</td></tr></tbody>' +
+    '<tfoot><tr><th scope="row">Totale della verifica</th><td data-totale="verifica" aria-live="polite"></td>' +
     '<td>50</td></tr></tfoot></table></section>';
 }
 
@@ -244,13 +247,13 @@ function aggiornaTotali(scheda) {
   const aperte = sommaCampi(scheda.querySelectorAll('[data-punti="aperte"]'));
   const esercizi = sommaCampi(scheda.querySelectorAll('[data-punti="esercizi"]'));
   scheda.querySelector('[data-totale="chiuse"]').textContent = chiuseCorrette;
-  scheda.querySelector('[data-totale="aperte"]').textContent = aperte === null ? '—' : formato.format(aperte);
-  scheda.querySelector('[data-totale="esercizi"]').textContent = esercizi === null ? '—' : formato.format(esercizi);
+  scheda.querySelector('[data-totale="aperte"]').textContent = aperte === null ? '' : formato.format(aperte);
+  scheda.querySelector('[data-totale="esercizi"]').textContent = esercizi === null ? '' : formato.format(esercizi);
   scheda.querySelector('[data-totale="verifica"]').textContent = aperte === null || esercizi === null ?
-    '—' : formato.format(chiuseCorrette + aperte + esercizi);
+    '' : formato.format(chiuseCorrette + aperte + esercizi);
   for (const cella of scheda.querySelectorAll('[data-subtotale]')) {
     const punti = sommaCampi(scheda.querySelectorAll('input[name^="' + cella.dataset.subtotale + '-"]'));
-    cella.textContent = punti === null ? '—' : formato.format(punti);
+    cella.textContent = punti === null ? '' : formato.format(punti);
   }
 }
 
@@ -286,13 +289,16 @@ function mostraConsegna() {
 }
 
 function elencaConsegne(elenco) {
+  elenco.sort((a, b) => ordineItaliano.compare(a.cognome ?? '', b.cognome ?? '') ||
+    ordineItaliano.compare(a.nome ?? a.codice, b.nome ?? b.codice));
   const precedente = selettore.value;
   const prima = [...consegneVisibili.keys()];
   consegneVisibili = new Map(elenco.map(voce => [voce.codice, voce]));
   if (prima.length === elenco.length && elenco.every((voce, indice) => voce.codice === prima[indice])) return;
   selettore.replaceChildren(...elenco.map(voce => new Option(voce.etichetta ?? voce.codice, voce.codice)));
   if (consegneVisibili.has(precedente)) selettore.value = precedente;
-  document.querySelector('#scelta-consegna').hidden = elenco.length === 0;
+  revisioneConsegne.hidden = elenco.length === 0;
+  esitoStampa.textContent = '';
   stampaTutte.disabled = elenco.length === 0;
   mostraConsegna();
 }
@@ -544,6 +550,7 @@ async function aggiornaClasse(percorso = 'classe', aggiornaControlli = false, az
     elencaConsegne(dati.consegne.map(prova => {
       const { nome, cognome, classe, data, annoScolastico } = prova.anagrafica;
       return {
+        nome, cognome,
         codice: prova.id, etichetta: cognome + ' ' + nome + (prova.origine === 'recupero' ? ' · Recuperata da file' : ''),
         intestazione: [nome + ' ' + cognome, classe, annoScolastico, 'Avvio: ' + dataItaliana.format(new Date(data)),
           prova.origine === 'recupero' ? 'Recuperata da file' : null].filter(Boolean).join(' · '),
@@ -659,20 +666,130 @@ configura.addEventListener('submit', async evento => {
     pulsante.focus();
   }
 });
-stampaTutte.addEventListener('click', () => {
-  stampaClasse.replaceChildren(...[...consegneVisibili.values()].map(assegnata => {
-    const scheda = document.createElement('article');
-    compilaScheda(scheda, assegnata);
-    const titolo = document.createElement('h2');
-    titolo.className = 'scheda-titolo-stampa';
-    titolo.textContent = 'Verifica Wi-Fi · Scheda di correzione';
-    scheda.firstElementChild.prepend(titolo);
-    return scheda;
-  }));
-  document.body.classList.add('stampa-tutte');
-  window.print();
+function impaginaConsegna(assegnata) {
+  const sorgente = document.createElement('article');
+  compilaScheda(sorgente, assegnata);
+  const titolo = document.createElement('h2');
+  titolo.className = 'scheda-titolo-stampa';
+  titolo.textContent = 'Verifica Wi-Fi · Scheda di correzione';
+  sorgente.firstElementChild.prepend(titolo);
+
+  const fascicolo = stampaClasse.appendChild(document.createElement('article'));
+  let foglio;
+  function aggiungiFoglio() {
+    foglio = fascicolo.appendChild(document.createElement('div'));
+    foglio.className = 'scheda-foglio';
+  }
+  const entra = () => foglio.scrollHeight <= foglio.clientHeight;
+
+  function inserisci(blocco) {
+    foglio.append(blocco);
+    if (entra()) return;
+    blocco.remove();
+    if (foglio.childElementCount) aggiungiFoglio();
+    foglio.append(blocco);
+    if (!entra()) throw new Error('Un blocco della verifica supera lo spazio del foglio A4.');
+  }
+
+  function inserisciDomanda(blocco) {
+    foglio.append(blocco);
+    if (entra()) return;
+    blocco.remove();
+    if (blocco.querySelector('.scheda-risposta')) {
+      // Solo la risposta libera può superare un foglio. Mantieni intere consegna, modello e griglia.
+      const risposta = blocco.querySelector('.scheda-risposta');
+      const domanda = risposta.parentElement;
+      const seguito = [];
+      while (risposta.nextElementSibling) {
+        seguito.push(risposta.nextElementSibling);
+        risposta.nextElementSibling.remove();
+      }
+      const paragrafo = risposta.querySelector('p');
+      const testoRisposta = Array.from(paragrafo.textContent);
+      risposta.remove();
+      inserisci(blocco);
+
+      let riquadroRisposta = risposta;
+      let testoPagina = paragrafo;
+      let inizio = 0;
+      while (inizio < testoRisposta.length) {
+        foglio.append(riquadroRisposta);
+        let basso = inizio;
+        let alto = testoRisposta.length;
+        while (basso < alto) {
+          const fine = Math.ceil((basso + alto) / 2);
+          testoPagina.textContent = testoRisposta.slice(inizio, fine).join('');
+          if (entra()) basso = fine;
+          else alto = fine - 1;
+        }
+        if (basso === inizio) {
+          riquadroRisposta.remove();
+          if (!foglio.childElementCount) throw new Error('La risposta supera lo spazio del foglio A4.');
+        } else {
+          // Interrompi al confine di una parola quando è abbastanza vicino.
+          let fine = basso;
+          if (fine < testoRisposta.length) {
+            while (fine > inizio && fine > basso - 20 && !/\s/.test(testoRisposta[fine - 1])) fine--;
+            if (fine === inizio || !/\s/.test(testoRisposta[fine - 1])) fine = basso;
+          }
+          testoPagina.textContent = testoRisposta.slice(inizio, fine).join('');
+          inizio = fine;
+        }
+        if (inizio < testoRisposta.length) {
+          aggiungiFoglio();
+          riquadroRisposta = risposta.cloneNode(true);
+          riquadroRisposta.querySelector('h4').textContent = 'Risposta dell’alunno · continua';
+          testoPagina = riquadroRisposta.querySelector('p');
+        }
+      }
+      const resto = domanda.cloneNode(false);
+      resto.append(...seguito);
+      inserisci(resto);
+    } else {
+      inserisci(blocco);
+    }
+  }
+
+  aggiungiFoglio();
+  for (const sezione of [...sorgente.children]) {
+    if (sezione.matches('.scheda-intestazione, .scheda-riepilogo')) {
+      inserisci(sezione);
+      continue;
+    }
+    const [intestazione, ...blocchi] = sezione.children;
+    for (const [indice, blocco] of blocchi.entries()) {
+      if (indice === 0) {
+        const apertura = document.createElement('div');
+        apertura.append(intestazione, blocco);
+        inserisciDomanda(apertura);
+      } else {
+        inserisciDomanda(blocco);
+      }
+    }
+  }
+  if (fascicolo.childElementCount % 2 !== 0) aggiungiFoglio();
+}
+
+stampaTutte.addEventListener('click', async () => {
+  stampaTutte.disabled = true;
+  esitoStampa.textContent = '';
+  try {
+    await document.fonts.ready;
+    stampaClasse.replaceChildren();
+    document.body.classList.add('stampa-tutte');
+    for (const assegnata of consegneVisibili.values()) impaginaConsegna(assegnata);
+    window.print();
+  } catch {
+    document.body.classList.remove('stampa-tutte');
+    stampaClasse.replaceChildren();
+    esitoStampa.textContent = 'Impossibile preparare la stampa fronte-retro. Puoi stampare la consegna selezionata.';
+  } finally {
+    stampaTutte.disabled = consegneVisibili.size === 0;
+  }
 });
+window.addEventListener('beforeprint', () => consegna.classList.add('scheda-stampabile'));
 window.addEventListener('afterprint', () => {
+  consegna.classList.remove('scheda-stampabile');
   document.body.classList.remove('stampa-tutte');
   stampaClasse.replaceChildren();
 });
@@ -688,7 +805,6 @@ stampa.addEventListener('click', () => window.print());
 if (typeof domandeAllenamento !== 'undefined') {
   elencaConsegne(consegneDiEsempio());
 } else {
-  document.querySelector('#scelta-consegna').hidden = true;
   apiDocente('sessione').then(mostraAccesso).catch(errore => { statoDocente.textContent = errore.message; });
   setInterval(() => {
     if (edizione && !salvaConfigurazione && !configura.hidden) void aggiornaClasse();

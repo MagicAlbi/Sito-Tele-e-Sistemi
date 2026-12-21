@@ -16,6 +16,8 @@
 
 **Fatta · Banca di domande Wi-Fi.** Il 1° dicembre 2026 sono state contate 100 domande distinte sia nella copia locale sia nella banca online. [Fase 21 del piano](../piani/telecomunicazioni-5a/fasi/21/FASE.md).
 
+**Approvati e integrati in locale · Materiali del Modulo 2.** Banca da 100 domande con estrazione casuale, quattro famiglie da dieci esercizi e laboratorio 3D per seguire un pacchetto, interrompere le tratte e verificare la risposta. Alla prossima ripresa mostrare al docente esercizi e laboratorio. [Scheda di lavoro](modulo2-materiali/LAVORO.md).
+
 **Da rivedere con calma · Modulo 2.** Il docente vuole rivedere le tracce della sezione [Esercizi](../modulo2/esercizi.html), che comprende 66 esercizi in 9 categorie.
 
 **Proposta da discutere.** Ridurre l’eserciziario a tre tipi in preparazione alla maturità: collegamento in fibra, messaggi dei sensori e piano di indirizzamento IP. Integrare nei tre casi la verifica della capacità utile, il conteggio dei bit di servizio e i confini delle sottoreti. Togliere dall’eserciziario le serie autonome su seriale 8N1, E1 e condivisione PON. Il riferimento è la [mappa delle tracce 2025](preparazione-esame-2025/MAPPA.md), con riscontro sul piano IP dell’ordinaria 2026.

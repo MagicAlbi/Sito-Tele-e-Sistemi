@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio WAN · Segui il pacchetto | Telecomunicazioni 5A</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/modulo2.css">
+  <link rel="stylesheet" href="../../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="laboratorio.css">
+</head>
+<body class="module-two wan-field-page">
+  <div class="app-layout no-sidebar">
+    <header class="site-header">
+      <a href="../../index.html" class="logo-link">
+        <span class="logo-text"><span class="logo-title text-gradient">Telecomunicazioni</span><span class="logo-sub">IIS J.C. Maxwell</span></span>
+      </a>
+      <nav class="header-breadcrumb" aria-label="Percorso">
+        <a href="../modulo2-scaletta/anteprima-2-5.html">Modulo 2 · Reti WAN</a><span>›</span><span class="current">Laboratorio</span>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" data-present>Presenta sulla LIM</button>
+        <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle aria-label="Cambia tema"></button>
+      </div>
+    </header>
+
+    <main class="main-content wan-field-main">
+      <div class="wan-field-wrap">
+        <header class="wan-field-header">
+          <div>
+            <p class="wan-field-context">Modulo 2 · Laboratorio WAN</p>
+            <h1>Segui il pacchetto</h1>
+          </div>
+          <p>Fai viaggiare una misura dal campo. Interrompi una tratta e scopri se il pacchetto, e la sua risposta, riescono ancora a passare.</p>
+        </header>
+
+        <section id="banco-wan" class="wan-field-lab" aria-label="Banco interattivo di rete WAN">
+          <div class="wan-field-scene">
+            <div class="wan-field-scene-head">
+              <span><i aria-hidden="true"></i> Rete del consorzio</span>
+              <button type="button" class="wan-field-view" data-field-view aria-pressed="false">Vista dall’alto</button>
+            </div>
+            <div class="wan-field-map">
+              <canvas aria-hidden="true" width="1000" height="510"></canvas>
+              <span class="wan-field-marker" data-field-marker="orig">Concentratore</span>
+              <span class="wan-field-marker wan-field-router" data-field-marker="campo">Router Campo</span>
+              <span class="wan-field-marker wan-field-router" data-field-marker="ponte">Ripetitore</span>
+              <span class="wan-field-marker wan-field-router" data-field-marker="sede">Router Sede</span>
+              <button type="button" class="wan-field-marker wan-field-target" data-field-marker="server" data-field-target="server" aria-pressed="true">Server</button>
+              <button type="button" class="wan-field-marker wan-field-target" data-field-marker="mag" data-field-target="mag" aria-pressed="false">Magazzino</button>
+            </div>
+            <div class="wan-field-key" aria-label="Legenda">
+              <span><i class="key-out"></i> Andata</span>
+              <span><i class="key-back"></i> Risposta</span>
+              <span><i class="key-cut"></i> Tratta interrotta</span>
+            </div>
+          </div>
+
+          <div class="wan-field-controls">
+            <div class="wan-field-inspector">
+              <label for="field-target">Destinazione</label>
+              <select id="field-target">
+                <option value="server">Server di sede · 10.20.30.8</option>
+                <option value="mag">Magazzino locale · 192.168.10.5</option>
+              </select>
+              <fieldset>
+                <legend>Condizioni della rete</legend>
+                <label class="wan-field-switch"><span>Tratta diretta</span><input type="checkbox" data-field-condition="diretta" checked><span class="wan-field-switch-ui" aria-hidden="true"></span></label>
+                <label class="wan-field-switch"><span>Via ripetitore</span><input type="checkbox" data-field-condition="riserva" checked><span class="wan-field-switch-ui" aria-hidden="true"></span></label>
+                <label class="wan-field-switch"><span>Rotta di ritorno in sede</span><input type="checkbox" data-field-condition="ritorno" checked><span class="wan-field-switch-ui" aria-hidden="true"></span></label>
+              </fieldset>
+              <div class="wan-field-actions">
+                <button type="button" class="btn btn-primary" data-field-send>Invia misura</button>
+                <button type="button" class="btn btn-ghost" data-field-step>Un passo</button>
+              </div>
+            </div>
+            <div class="wan-field-report" data-field-report data-state="ready">
+              <div>
+                <h2>Esito della prova</h2>
+                <p data-field-status role="status">Pronto. Invia la misura al server o al magazzino.</p>
+              </div>
+              <dl class="wan-field-paths">
+                <div><dt>Andata</dt><dd data-field-out>In attesa</dd></div>
+                <div><dt>Risposta</dt><dd data-field-back>In attesa</dd></div>
+              </dl>
+            </div>
+          </div>
+          <noscript><p>Attiva JavaScript per esplorare la rete e seguire il pacchetto.</p></noscript>
+        </section>
+
+        <div class="wan-field-more">
+          <section aria-labelledby="titolo-prove">
+            <h2 id="titolo-prove">Prova un guasto</h2>
+            <p>Carica un caso e prevedi l’esito prima dell’invio.</p>
+            <div class="wan-field-presets">
+              <button type="button" class="btn btn-ghost" data-field-preset="riserva">Interrompi la tratta diretta</button>
+              <button type="button" class="btn btn-ghost" data-field-preset="ritorno">Togli la rotta di ritorno</button>
+              <button type="button" class="btn btn-ghost" data-field-preset="normale">Ripristina tutto</button>
+            </div>
+            <details>
+              <summary>Quali scelte fanno i router?</summary>
+              <p>Nel modello, a convergenza avvenuta, Campo preferisce la tratta diretta quando funziona. Usa il ripetitore se la diretta è giù e il percorso alternativo è attivo. Gli interruttori rappresentano lo stato dell’intero percorso. Il magazzino è sulla stessa LAN del concentratore.</p>
+              <p>Il server consegna la risposta al router Sede. Quel router deve avere una rotta per <strong>192.168.10.0/27</strong>. Se la togli, l’andata può riuscire e la risposta si ferma proprio lì.</p>
+            </details>
+          </section>
+          <details class="wan-field-film">
+            <summary>Guarda la prova in video</summary>
+            <p>Il server riceve la misura, ma la risposta si ferma al router Sede quando manca la rotta di ritorno.</p>
+            <video controls playsinline preload="none" poster="anteprima-wan.webp" aria-label="Andata riuscita e risposta fermata dal router Sede">
+              <source src="andata-e-ritorno.webm" type="video/webm">
+            </video>
+          </details>
+        </div>
+        <nav class="lesson-nav" aria-label="Materiali del modulo">
+          <a class="btn btn-ghost" href="../modulo2-scaletta/anteprima-2-5.html">← Lezione 2.5</a>
+          <a class="btn btn-ghost" href="esercizi.html">Esercizi numerici</a>
+          <a class="btn btn-primary" href="allenamento.html">Quiz di allenamento →</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <template data-presentation data-presentation-title="Laboratorio WAN">
+    <section class="presenter-slide lim-slide wan-field-lim" tabindex="-1" inert>
+      <div class="lim-stage lim-stage-summary">
+        <h2>Segui il pacchetto</h2>
+        <div data-presentation-demo="banco-wan"></div>
+      </div>
+    </section>
+  </template>
+  <script src="../../assets/js/app.js"></script>
+  <script src="mappa-3d.js"></script>
+  <script src="laboratorio.js"></script>
+</body>
+</html>

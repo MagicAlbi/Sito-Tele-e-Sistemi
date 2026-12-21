@@ -35,6 +35,67 @@
 })();
 
 (() => {
+  const panel = document.getElementById('prova-router');
+  const destination = panel.querySelector('select');
+  const next = panel.querySelector('[data-lookup-next]');
+  const rules = Array.from(panel.querySelectorAll('[data-lookup-rule]'));
+  const status = panel.querySelector('[data-lookup-status]');
+  const result = panel.querySelector('[data-lookup-result]');
+  let step = 0;
+
+  function showNextRule() {
+    rules[step].setAttribute('aria-current', 'step');
+    rules[step].querySelector('[data-lookup-check]').textContent = 'Da controllare';
+  }
+
+  function reset() {
+    step = 0;
+    next.textContent = 'Controlla la prima regola';
+    result.hidden = true;
+    status.textContent = '';
+    rules.forEach(rule => {
+      delete rule.dataset.checked;
+      rule.removeAttribute('aria-current');
+      rule.querySelector('[data-lookup-check]').textContent = '';
+    });
+    showNextRule();
+  }
+
+  showNextRule();
+  next.parentElement.hidden = false;
+  destination.addEventListener('change', reset);
+  next.addEventListener('click', () => {
+    if (!result.hidden) {
+      reset();
+      return;
+    }
+    const rule = rules[step];
+    const prefix = rule.dataset.lookupRule;
+    const matches = destination.value.startsWith(prefix);
+    rule.removeAttribute('aria-current');
+    rule.dataset.checked = matches ? 'yes' : 'no';
+    rule.querySelector('[data-lookup-check]').textContent = matches ? 'Scelta' : 'Non coincide';
+    if (!matches) {
+      step++;
+      showNextRule();
+      status.textContent = destination.value + ' non inizia con ' + prefix.slice(0, -1) + '. Passa alla regola successiva.';
+      next.textContent = 'Controlla la prossima regola';
+      return;
+    }
+
+    const { network, hop } = rule.dataset;
+    status.textContent = prefix
+      ? 'Questa è la prima regola adatta. Campo invia al router ' + hop + '.'
+      : 'Le prime due regole non vanno bene. Campo usa la rotta di riserva e invia a B.';
+    result.querySelector('[data-lookup-ip]').textContent = destination.value;
+    result.querySelector('[data-lookup-network]').textContent = network;
+    result.querySelector('[data-lookup-hop]').textContent = hop;
+    result.hidden = false;
+    next.textContent = 'Ricomincia';
+  });
+})();
+
+(() => {
   const nav = document.querySelector('.route-exam-picker');
   const links = Array.from(nav.querySelectorAll('a'));
   const pages = new Map(links.map(link => [link.hash, document.getElementById(link.hash.slice(1))]));

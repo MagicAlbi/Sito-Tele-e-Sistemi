@@ -3,7 +3,8 @@ import { banca, correzioniAperte } from '../leggi-banca-verifica.mjs';
 import { aggiornaRisorse } from './accesso-alunno.mjs';
 
 const leggi = async nome => (await readFile(new URL(nome, import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
-const destinazione = new URL('../../../.local/verifica-wifi/cloudflare/', import.meta.url);
+const destinazione = new URL(process.env.VERIFICA_WIFI_DESTINAZIONE ??
+  '../../../.local/verifica-wifi/cloudflare/', import.meta.url);
 const scrivi = (nome, contenuto) => writeFile(new URL(nome, destinazione), contenuto, 'utf8');
 const risorse = {};
 const docente = '/docente/verifiche-risorse/';

@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accesso remoto e interconnessione WAN | Telecomunicazioni 5A</title>
+  <title>Simulatore dei pacchetti e della coda | Telecomunicazioni 5A</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/modulo2.css">
   <link rel="stylesheet" href="../assets/css/presentazioni-modulo1.css">
   <link rel="stylesheet" href="../assets/css/accesso-fibra.css">
   <link rel="stylesheet" href="../assets/css/esercizi-numerici.css">
   <link rel="stylesheet" href="../assets/css/formule-lezioni.css">
+  <link rel="stylesheet" href="simulatore-coda.css">
+  <link rel="stylesheet" href="larghezza-paragrafi.css">
 </head>
 <body class="module-two" data-lesson-id="m2-2">
 <div class="app-layout">
@@ -51,13 +53,13 @@
         <a href="lezione-2-4.html"><span class="lesson-num">2.4</span><span class="lesson-title">Protocolli di linea</span><span class="lesson-check" aria-hidden="true"></span></a>
       </li>
       <li data-lesson="m2-5">
-        <a href="lezione-2-5.html"><span class="lesson-num">2.5</span><span class="lesson-title">Primo routing</span><span class="lesson-check" aria-hidden="true"></span></a>
+        <a href="lezione-2-5.html"><span class="lesson-num">2.5</span><span class="lesson-title">Indirizzi e percorso dei dati</span><span class="lesson-check" aria-hidden="true"></span></a>
       </li>
     </ul>
     <span class="sidebar-section-title">Pratica e verifiche</span>
     <ul class="sidebar-nav">
       <li>
-        <a href="lab-routing.html"><span class="lesson-num" aria-hidden="true">🔬</span><span class="lesson-title">Laboratorio di routing</span></a>
+        <a href="lab-routing.html"><span class="lesson-num" aria-hidden="true">🔬</span><span class="lesson-title">Segui il pacchetto</span></a>
       </li>
       <li>
         <a href="allenamento.html"><span class="lesson-num" aria-hidden="true">🎯</span><span class="lesson-title">Test di allenamento</span></a>
@@ -78,170 +80,194 @@
     <div class="content-wrap">
       <header class="lesson-intro-hero">
         <div>
-          <div class="lesson-intro-meta">
-            <p class="lesson-intro-topic">Lezione 2.2 · Reti geografiche</p>
-          </div>
-          <h1 class="lesson-title-h1">Accesso remoto e interconnessione WAN</h1>
-          <p class="lesson-subtitle">L’officina Aurora apre una seconda sede. Segui il traffico fra le due reti locali e prova a scegliere come collegarle. Vedrai che cosa succede quando i pacchetti arrivano più in fretta di quanto possano uscire.</p>
+          <div class="lesson-intro-meta"><p class="lesson-intro-topic">Lezione 2.2 · Accesso remoto e interconnessione WAN</p></div>
+          <h1 class="lesson-title-h1">Dove si fermano i pacchetti?</h1>
+          <p class="lesson-subtitle">La rete del magazzino invia più dati di quanti il collegamento verso la sede riesca a portare. Mettiti al comando del router e scopri dove si accumulano.</p>
         </div>
-        <img src="../assets/img/indice-nodi-wan.svg" alt="" width="200" height="252">
+        <img src="../assets/img/wan-geografia-coda.svg" alt="" width="210" height="180">
       </header>
-      <div class="lesson-prereq lesson-intro-prereq">
-        <span class="lesson-prereq-icon" aria-hidden="true">🧠</span>
-        <div><strong>Concetti collegati.</strong> Rete locale e router, capacità di una linea, differenza fra bit e byte. Riprendi dalla 2.1 il percorso dal dispositivo alla linea e le unità usate per misurare la trasmissione.</div>
-      </div>
-      <section class="lesson-summary" aria-labelledby="obiettivo">
-        <h2 id="obiettivo">In questa lezione</h2>
+
+      <section class="lesson-summary" aria-labelledby="titolo-obiettivi">
+        <h2 id="titolo-obiettivi">In questa lezione</h2>
         <ul>
-          <li><span aria-hidden="true">🏢</span><p><strong>Due sedi da collegare.</strong> Distinguerai l’accesso attivato su richiesta da quello permanente. Poi confronterai due modi di usare le risorse della rete, con un circuito riservato oppure con più comunicazioni che si alternano a pacchetti.</p></li>
-          <li><span aria-hidden="true">▶️</span><p><strong>I pacchetti in coda.</strong> Guarda l’animazione 2D e decidi quanti pacchetti far arrivare a ogni turno nel banco prova. Vedrai quali partono, quali aspettano e quali vengono scartati quando la coda è piena.</p></li>
-          <li><span aria-hidden="true">🧮</span><p><strong>Capacità e tempi.</strong> Calcolerai la capacità di una linea E1 a partire dai suoi intervalli di trasmissione e il tempo per inviare un file usando la velocità utile.</p></li>
+          <li><span aria-hidden="true">🔌</span><p><strong>Scegliere l’accesso.</strong> Confronta un collegamento attivato quando serve con uno predisposto stabilmente.</p></li>
+          <li><span aria-hidden="true">🧭</span><p><strong>Seguire i dati nella rete.</strong> Distingui un circuito riservato da una rete a pacchetti.</p></li>
+          <li><span aria-hidden="true">🎯</span><p><strong>Dimensionare l’uscita.</strong> Usa il simulatore per capire quando i pacchetti aspettano, quando vengono scartati e come intervenire.</p></li>
         </ul>
       </section>
-      <section class="slide wan-lesson-section" id="percorso" data-num="01">
-        <header><h2>1. Una rete fra due sedi</h2><p class="wan-lead">Il punto in cui finisce la LAN è l’inizio del percorso geografico.</p></header>
-        <figure class="wan-visual"><svg class="wan-drawing" viewBox="0 0 520 226" role="img" aria-label="La rete geografica collega le due LAN attraverso le due tratte di accesso."><path class="flow" d="M123 106H181m-10-7 10 7-10 7"/><path class="return" d="M337 106H396m-10-7 10 7-10 7"/><text class="muted" x="91" y="179" font-size="16">Accesso A</text><text class="muted" x="349" y="179" font-size="16">Accesso B</text><path class="guide" d="M150 116V157"/><path class="guide" d="M371 116V157"/><g><rect class="segment" x="18" y="73" width="104" height="68" rx="10"/><text class="violet" x="70" y="104" text-anchor="middle" font-size="21">LAN A</text><text class="muted" x="70" y="127" text-anchor="middle" font-size="15">Aurora</text></g><g><rect class="segment" x="185" y="61" width="151" height="92" rx="10"/><text class="teal" x="260.5" y="104" text-anchor="middle" font-size="21">WAN</text><text class="muted" x="260.5" y="127" text-anchor="middle" font-size="15">Operatore</text></g><g><rect class="segment" x="399" y="73" width="104" height="68" rx="10"/><text class="violet" x="451" y="104" text-anchor="middle" font-size="21">LAN B</text><text class="muted" x="451" y="127" text-anchor="middle" font-size="15">Brina</text></g></svg><figcaption>I due accessi collegano le sedi alla WAN dell’operatore.</figcaption></figure>
-        <div class="wan-copy"><p>Una <strong>WAN</strong> collega reti distanti. Nella piccola officina Aurora i PC della sede A comunicano sulla propria LAN. Il router inoltra i dati sulla tratta di <strong>accesso</strong>, che porta alla rete dell’operatore. Da lì il traffico raggiunge l’accesso e la LAN della sede B. Un servizio WAN privato può collegare le sedi. Internet è a sua volta un insieme pubblico di reti interconnesse.</p><p>Il collegamento attraversa più tratti con funzioni diverse. Una porta di accesso veloce da sola non elimina la coda su un tratto successivo più lento.</p></div>
+      <hr>
+
+      <section class="slide wan-lesson-section" id="accessi" data-num="01">
+        <header><h2 id="titolo-accessi">Prima scelta · Come entri nella rete?</h2></header>
+        <p class="wan-copy">Il magazzino ha una rete locale. Per inviare le misure alla sede centrale deve prima raggiungere la rete che collega le due sedi. Quel primo collegamento è l’<strong>accesso</strong>. Può essere stabilito quando serve oppure essere già predisposto.</p>
+        <table class="osi-table" aria-labelledby="titolo-accessi">
+          <thead><tr><th scope="col">Tipo di accesso</th><th scope="col">Che cosa succede</th><th scope="col">Quando può avere senso</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Commutato</th><td>La connessione si attiva al bisogno e poi si chiude.</td><td>Una trasmissione occasionale può attendere l’attivazione. Un esempio storico è il modem che chiama l’operatore.</td></tr>
+            <tr><th scope="row">Dedicato</th><td>La tratta di accesso è predisposta stabilmente e pronta all’uso.</td><td>Due sedi devono scambiarsi dati per tutta la giornata, anche con invii imprevisti.</td></tr>
+          </tbody>
+        </table>
+        <p class="wan-copy">Per il consorzio conta quanto spesso arrivano le misure, quanto è lontana la sede e quanto può aspettare chi usa i dati. Un accesso sempre disponibile aiuta con invii frequenti. La capacità va verificata in base al traffico.</p>
       </section>
       <hr>
 
-      <section class="slide wan-lesson-section" id="accessi" data-num="02">
-        <header><h2>2. Commutato o dedicato?</h2><p class="wan-lead">La prima scelta riguarda quando si stabilisce il collegamento di accesso.</p></header>
-        <ol class="wan-flow"><li><strong>Una chiamata</strong><span>accesso su richiesta</span></li><li><strong>Servizio punto-punto disponibile</strong><span>accesso dedicato</span></li></ol>
-        <div class="wan-copy"><dl class="wan-definitions"><div><dt>Commutato</dt><dd>Il collegamento si instaura su richiesta, per esempio con una chiamata tra modem o tramite ISDN. Dopo l’invio si chiude la comunicazione.</dd></div><div><dt>Dedicato</dt><dd>Il servizio punto-punto è predisposto in modo permanente. Il CDN, Collegamento Diretto Numerico, è un esempio storico.</dd></div></dl><p>Per lo storico riepilogo serale della filiale basta la chiamata su richiesta. Per lo scambio continuo dell’officina, un collegamento già disponibile evita di ristabilire ogni volta l’accesso. Chiediti anche quale capacità utile serve nel momento di maggior uso.</p></div>
+      <section class="slide wan-lesson-section" id="commutazione" data-num="02">
+        <header><h2 id="titolo-commutazione">Seconda scelta · Come viaggiano i dati dentro la rete?</h2></header>
+        <p class="wan-copy">Una volta entrati nella rete, i dati attraversano apparati e collegamenti. Qui la domanda è <strong>come vengono usate le risorse</strong>.</p>
+        <dl class="wan-definitions">
+          <div><dt>Commutazione di circuito</dt><dd>Prima dell’invio si riserva una parte delle risorse lungo il percorso. Quella capacità rimane assegnata alla comunicazione anche nei momenti di silenzio. Pensa a una telefonata su una rete telefonica tradizionale.</dd></div>
+          <div><dt>Commutazione di pacchetto</dt><dd>I dati viaggiano in blocchi, chiamati pacchetti. Traffico di utenti diversi usa gli stessi collegamenti. Se più pacchetti vogliono uscire insieme dalla stessa porta, quelli in più aspettano il proprio turno.</dd></div>
+        </dl>
+        <figure class="wan-visual">
+          <ol class="wan-flow" role="list">
+            <li><strong>Magazzino</strong><span>Misure pronte da inviare</span></li>
+            <li><strong>Accesso dedicato</strong><span>La tratta verso l’operatore è sempre predisposta</span></li>
+            <li><strong>Rete a pacchetti</strong><span>I collegamenti interni sono condivisi</span></li>
+            <li><strong>Sede centrale</strong><span>Le misure arrivano al programma</span></li>
+          </ol>
+          <figcaption>Lo stesso collegamento fra sedi può usare un accesso dedicato e una rete a pacchetti.</figcaption>
+        </figure>
       </section>
       <hr>
 
-      <section class="slide wan-lesson-section" id="commutazione" data-num="03">
-        <header><h2>3. Il viaggio dei dati dentro la WAN</h2><p class="wan-lead">La seconda scelta riguarda come si usano le risorse nella rete.</p></header>
-        <figure class="wan-visual"><svg class="wan-drawing" viewBox="0 0 520 226" role="img" aria-label="Dopo il primo turno A ha superato l’uscita. B e C aspettano in coda."><text class="violet" x="26" y="44" font-size="23">Buffer del nodo</text><text class="teal" x="275" y="44" font-size="20">Collegamento in uscita</text><rect class="outline" x="23" y="65" width="201" height="93" rx="14"/><rect class="outline" x="40" y="88" width="50" height="46" rx="8"/><rect class="segment" x="99" y="88" width="50" height="46" rx="8"/><rect class="segment" x="158" y="88" width="50" height="46" rx="8"/><text class="ink" x="117" y="117" font-size="16">C</text><text class="ink" x="176" y="117" font-size="16">B</text><path class="return" d="M225 111H332m-12-9 12 9-12 9"/><rect class="segment" x="368" y="88" width="50" height="46" rx="8"/><text class="teal" x="387" y="117" font-size="16">A</text><text class="violet" x="60" y="196" font-size="21">2 in coda</text><text class="teal" x="359" y="196" font-size="21">1 partito</text></svg><figcaption>Caso a pacchetto. Dopo il primo turno il nodo ha inoltrato A e conserva B e C.</figcaption></figure>
-        <div class="wan-copy"><p>Con la <strong>commutazione di circuito</strong> si riservano risorse per la durata della comunicazione. Una chiamata voce sulla rete telefonica tradizionale occupa la sua risorsa anche in pausa. In una <strong>rete a pacchetto</strong> le unità di traffico di utenti diversi usano lo stesso tratto a turno. All’aumentare degli arrivi si forma una coda. Quando il buffer (la memoria della coda) si riempie, altri pacchetti possono essere scartati.</p><p>Un accesso permanente può immettere in una rete a pacchetto. Disponibilità del collegamento e condivisione delle risorse sono due proprietà distinte.</p></div>
-        <aside class="box-curiosity" aria-labelledby="curiosita-commutazione">
-          <h3 class="box-curiosity-title" id="curiosita-commutazione"><span aria-hidden="true">📜</span> Il primo messaggio su ARPANET fu «LO»</h3>
+      <section class="slide wan-lesson-section queue-lab" data-num="03" id="simulatore" aria-labelledby="titolo-simulatore">
+        <header><h2 id="titolo-simulatore">Banco prova · La coda del router</h2></header>
+        <div class="wan-copy">
+          <p>Un’uscita che riesce a trasmettere meno di quanto le arriva diventa un <strong>collo di bottiglia</strong>. I pacchetti in attesa occupano il <strong>buffer</strong>, cioè la memoria riservata alla coda. Quando i posti finiscono, nel nostro modello i pacchetti in più vengono scartati.</p>
+          <p><strong>Prova in tre mosse.</strong> Parti da 7 arrivi e 4 uscite per turno. Premi «Un turno» fino a vedere il primo scarto. Poi porta la capacità a 7 e osserva la coda. Infine prova con 10. Quale dei due cambiamenti libera spazio?</p>
+        </div>
+        <div class="queue-console" id="coda-live">
+          <div class="queue-console-head">
+            <div class="queue-state" data-state="grows"><span aria-hidden="true"></span><strong id="queue-status">La coda cresce</strong></div>
+            <span id="queue-turn" class="queue-turn">Turno 1</span>
+          </div>
+          <svg id="queue-scene" class="queue-scene" viewBox="0 0 760 278" role="img" aria-labelledby="queue-svg-title queue-svg-desc">
+            <title id="queue-svg-title">Percorso dei pacchetti dal magazzino alla sede</title>
+            <desc id="queue-svg-desc">I pacchetti entrano a sinistra. Al centro ci sono otto posti di attesa. I pacchetti trasmessi escono a destra. Quelli che non trovano posto scendono nella zona degli scarti.</desc>
+            <defs>
+              <linearGradient id="queue-floor"><stop stop-color="#6350a7" stop-opacity=".28"/><stop offset="1" stop-color="#13a9ad" stop-opacity=".12"/></linearGradient>
+              <linearGradient id="queue-rack" x2="0" y2="1"><stop stop-color="#334469"/><stop offset="1" stop-color="#18263e"/></linearGradient>
+              <marker id="queue-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="#87e9e1"/></marker>
+            </defs>
+            <path d="M20 155 630 155 741 228 136 228Z" fill="url(#queue-floor)" stroke="#756aaf" stroke-opacity=".6"/>
+            <path d="M20 155 136 228h605v11H136L20 166Z" fill="#15243d" stroke="#394a70"/>
+            <path d="M104 155l112 73m-29-73 112 73m-29-73 112 73m-29-73 112 73m-29-73 112 73m-29-73 112 73m-29-73 112 73" fill="none" stroke="#6b79aa" stroke-opacity=".26"/>
+            <g fill="url(#queue-rack)" stroke="#8f80c3" stroke-width="1.25">
+              <path d="M35 83h54l17 11H52Z" fill="#4a507c"/><path d="M35 83v64l17 12V94Z" fill="#1c2a48"/><path d="M52 94h54v65H52Z"/>
+              <path d="M645 83h54l17 11h-54Z" fill="#4a507c"/><path d="M645 83v64l17 12V94Z" fill="#1c2a48"/><path d="M662 94h54v65h-54Z"/>
+            </g>
+            <g fill="#88e8db"><circle cx="65" cy="111" r="3"/><circle cx="76" cy="111" r="3"/><circle cx="675" cy="111" r="3"/><circle cx="686" cy="111" r="3"/></g>
+            <g stroke="#607398" stroke-width="2"><path d="M62 124h34m-34 11h34m576-11h34m-34 11h34"/></g>
+            <path d="M108 143h44m420 0h69" fill="none" stroke="#87e9e1" stroke-width="2" marker-end="url(#queue-arrow)"/>
+            <path d="M558 157q3 52 63 64" fill="none" stroke="#ef9aa2" stroke-width="2" stroke-dasharray="5 6"/>
+            <rect x="145" y="106" width="424" height="69" rx="9" fill="#102037" stroke="#7d69ba"/>
+            <g id="queue-slots"></g>
+            <path d="M617 220h87l22 16h-88Z" fill="#61334c" stroke="#e78b9d"/>
+            <path d="M638 236h88v13h-88Z" fill="#3c223b" stroke="#e78b9d"/>
+            <g stroke="#bafaf5" stroke-width="2" id="queue-gates"></g>
+            <g id="queue-flight" aria-hidden="true"></g>
+            <g text-anchor="middle" fill="#edf1ff" font-family="system-ui,sans-serif" font-weight="700" font-size="18">
+              <text x="78" y="55">Magazzino</text><text x="689" y="55">Sede</text>
+              <text x="357" y="67">Coda del router</text><text x="666" y="272" fill="#ffc0c8">Scarti</text>
+            </g>
+            <g text-anchor="middle" fill="#a9bade" font-family="system-ui,sans-serif" font-size="15">
+              <text x="357" y="89" id="queue-svg-fill">3 posti occupati su 8</text>
+              <text x="357" y="210">I pacchetti escono da destra</text>
+            </g>
+          </svg>
+
+          <div class="queue-controls">
+            <label for="queue-in"><span>Traffico in ingresso <output id="queue-in-value" for="queue-in">7</output></span><input id="queue-in" type="range" min="0" max="10" value="7" step="1"><small>Pacchetti che arrivano per turno</small></label>
+            <label for="queue-out"><span>Capacità della linea <output id="queue-out-value" for="queue-out">4</output></span><input id="queue-out" type="range" min="1" max="10" value="4" step="1"><small>Pacchetti che possono partire per turno</small></label>
+          </div>
+          <p class="queue-forecast" id="queue-forecast"></p>
+          <div class="wan-demo-actions queue-actions">
+            <button type="button" class="btn btn-primary" id="queue-play">Avvia</button>
+            <button type="button" class="btn btn-ghost" id="queue-step">Un turno</button>
+            <button type="button" class="btn btn-ghost" id="queue-reset">Azzera</button>
+          </div>
+          <div class="queue-readout">
+            <dl class="queue-counters">
+              <div><dt>In attesa</dt><dd id="queue-waiting">3 / 8</dd></div>
+              <div><dt>Consegnati</dt><dd id="queue-delivered">4</dd></div>
+              <div><dt>Scartati in totale</dt><dd id="queue-dropped">0</dd><small id="queue-last-drop">0 in questo turno</small></div>
+            </dl>
+            <div class="queue-history">
+              <h3>La coda negli ultimi turni</h3>
+              <div id="queue-chart" class="queue-chart" role="img" aria-label="Turno 1: 3 pacchetti in coda"></div>
+            </div>
+          </div>
+          <p class="wan-feedback queue-log" id="queue-report" role="status"></p>
+        </div>
+
+        <aside class="queue-mission" aria-labelledby="titolo-missione">
+          <div>
+            <h3 id="titolo-missione">Missione · Riporta in servizio la sede</h3>
+            <p>La coda è piena. Mantieni almeno <strong>6 arrivi per turno</strong> e svuotala. Poi mantieni la coda a zero per altri <strong>due turni</strong> senza nuovi scarti.</p>
+            <p id="queue-mission-feedback" role="status"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="queue-mission">Carica lo scenario</button>
+        </aside>
+
+        <details class="wan-reveal">
+          <summary>Come funziona il modello?</summary>
+          <p class="wan-copy">Ogni turno arrivano i pacchetti impostati. La linea ne trasmette fino alla sua capacità, cominciando da chi era già in attesa. Dei pacchetti rimasti, i primi otto trovano posto nella coda. Gli altri vengono scartati. I contatori di consegne e scarti si sommano dal primo turno.</p>
+        </details>
+      </section>
+      <hr>
+
+      <section class="slide wan-lesson-section" id="curiosita" data-num="04">
+        <header><h2>Una rete veloce può farti rispondere tardi?</h2></header>
+        <aside class="box-curiosity" aria-labelledby="titolo-curiosita">
+          <h3 class="box-curiosity-title" id="titolo-curiosita">Curiosità · Il backup rubava il turno alla voce</h3>
           <div class="box-curiosity-content">
-            <p>Il 29 ottobre 1969, un gruppo dell’UCLA tentò di accedere a un computer dello Stanford Research Institute attraverso ARPANET, una delle prime reti a pacchetti. A destinazione arrivarono le lettere «L» e «O» prima che il sistema si bloccasse. Il collegamento per completare l’accesso riuscì più tardi.</p>
-            <p class="wan-curiosity-source"><a href="https://www.lk.cs.ucla.edu/internet_first_words.html">Registro dell’esperimento, riprodotto da Leonard Kleinrock (UCLA)</a></p>
+            <p>In magazzino, la videochiamata funziona bene finché parte il backup. L’immagine arriva a scatti e le persone cominciano a parlarsi sopra. Se il router avesse una coda più grande, risolverebbe tutto?</p>
+            <details class="wan-reveal">
+              <summary>Mostra soluzione</summary>
+              <p>Una coda più grande può rimandare gli scarti, ma i pacchetti della chiamata aspettano più a lungo dietro a quelli del backup. La voce può arrivare in ritardo anche quando il router non ha ancora scartato niente. In questo caso puoi provare a spostare il backup fuori orario o a limitarne la velocità.</p>
+              <p class="wan-curiosity-source"><a href="https://www.rfc-editor.org/rfc/rfc7567.html#section-1">IETF · Accodamento e ritardo nei collegamenti</a></p>
+            </details>
           </div>
         </aside>
       </section>
       <hr>
 
-      <section class="slide wan-lesson-section" id="video-pacchetti" data-num="04">
-        <header><h2>4. Quando i pacchetti fanno la fila</h2><p class="wan-lead">Segui il percorso tra due LAN e osserva il collo di bottiglia della WAN.</p></header>
-        <div class="access-film"><video controls playsinline preload="metadata" poster="../assets/media/wan-pacchetti-poster.webp" aria-label="Animazione della coda dei pacchetti"><source src="../assets/media/wan-pacchetti.mp4" type="video/mp4"></video><p>Arrivano tre pacchetti insieme. L’uscita ne inoltra uno per turno. Dopo il primo invio ne restano due in coda, mentre il primo prosegue verso la seconda LAN.</p></div>
-      </section>
-      <hr>
-
-      <section class="slide wan-lesson-section" id="tecnologie" data-num="05">
-        <header><h2>5. Quattro tappe delle WAN</h2><p class="wan-lead">Riconosci le tecnologie dall’unità trasmessa o dal modo di inoltro.</p></header>
-        <ol class="wan-flow"><li><strong>X.25</strong><span>pacchetti</span></li><li><strong>Frame Relay</strong><span>trame variabili</span></li><li><strong>ATM</strong><span>celle fisse</span></li><li><strong>MPLS</strong><span>etichette</span></li></ol>
-        <div class="wan-copy"><dl class="wan-definitions"><div><dt>X.25</dt><dd>Pacchetti e circuiti virtuali, con controlli pensati per linee soggette a errori.</dd></div><div><dt>Frame Relay</dt><dd>Trame di lunghezza variabile su circuiti virtuali.</dd></div><div><dt>ATM</dt><dd>Celle fisse da 53 byte, di cui 5 di intestazione e 48 di carico.</dd></div><div><dt>MPLS</dt><dd>Inoltro basato su etichette. Può essere usato da un operatore per collegare più sedi.</dd></div></dl><p>Un <strong>circuito virtuale</strong> descrive un percorso logico. Più percorsi logici possono condividere la stessa infrastruttura fisica.</p></div>
-      </section>
-      <hr>
-
-      <section class="slide wan-lesson-section" id="capacita" data-num="06">
-        <header><h2>6. Capacità lorda e tempo utile</h2><p class="wan-lead">Misura il collegamento con unità coerenti.</p></header>
-        <ol class="wan-flow"><li><strong>E1</strong><span>32 × 8 × 8.000 = 2,048 Mbit/s lordi</span></li><li><strong>File da 40 MB</strong><span>320 Mbit ÷ 16 Mbit/s = 20 s</span></li></ol>
-        <div class="wan-copy"><p>Nel flusso storico <strong>E1</strong> ci sono 32 intervalli da 8 bit per trama e 8.000 trame al secondo. Quindi <strong>32 × 8 × 8.000 = 2.048.000 bit/s</strong>, cioè 2,048 Mbit/s lordi. Se il problema assegna 30 intervalli ai dati, la quota utile è 30 × 8 × 8.000 = 1.920.000 bit/s.</p><p>Su un altro collegamento a <strong>20 Mbit/s nominali</strong> con l’80% disponibile per il file, la capacità utile è <strong>16 Mbit/s</strong>. Un file da 40 MB vale 320 Mbit, perciò il tempo stimato è 320 ÷ 16 = <strong>20 s</strong>. Il modello assume velocità costante, unità decimali e assenza di pause.</p></div>
-      </section>
-      <aside class="slide formula-card" id="esempio-capacita" data-study-example aria-labelledby="esempio-capacita-titolo">
-      <h3 id="esempio-capacita-titolo">Calcolare capacità lorda e velocità utile in E1</h3>
-      <div class="numerical-exercises formula-reference">
-        <div class="exercise-formulas">
-          <article class="exercise-formula" data-tone="space">
-            <h4>Capacità E1</h4>
-            <div class="exercise-equations" aria-label="Formula con i simboli">
-              <p>R = n × 8 × 8.000 bit/s</p>
-              <p>1 kbit/s = 1.000 bit/s</p>
-            </div>
-            <p class="exercise-symbols">n è il numero di intervalli per trama usati nel calcolo.</p>
-            <p class="exercise-use"><strong>In parole.</strong> Moltiplica gli intervalli per otto bit e per le ottomila trame al secondo. Dividi per mille per passare ai kilobit al secondo.</p>
-          </article>
-        </div>
-      </div>
-      <div class="formula-worked">
-        <h4>Esempio svolto</h4>
-        <p class="formula-scenario">Una linea E1 usa 32 intervalli per trama e ne assegna 30 ai dati. Calcola la capacità lorda e quella utile in kbit/s.</p>
-        <ol class="formula-steps">
-          <li><span>Capacità lorda</span><span class="formula-calculation">32 × 8 × 8.000 = 2.048.000 bit/s = <strong>2.048 kbit/s</strong></span></li>
-          <li><span>Velocità utile</span><span class="formula-calculation">30 × 8 × 8.000 = 1.920.000 bit/s = <strong>1.920 kbit/s</strong></span></li>
+      <section class="slide wan-lesson-section" id="esercizio" data-num="05">
+        <header><h2>Esercizio pratico · La sede aspetta le misure</h2></header>
+        <p class="wan-copy">La sede deve ricevere <strong>6 pacchetti di misure per turno</strong>. Il backup ne aggiunge altri <strong>3</strong> e può essere rinviato. Il router ha già <strong>6 pacchetti in coda</strong>. Il docente ti chiede di svuotarla entro <strong>3 turni</strong> senza scartare pacchetti di misura.</p>
+        <ol class="wan-flow" role="list">
+          <li><strong>Collegamento A</strong><span>7 pacchetti per turno</span></li>
+          <li><strong>Collegamento B</strong><span>9 pacchetti per turno</span></li>
+          <li><strong>Decisione sul backup</strong><span>Continua oppure rinvialo</span></li>
         </ol>
-      </div>
-      <div class="formula-practice">
-        <h4>Prova tu</h4>
-        <p class="formula-scenario">Se la stessa linea assegna 24 intervalli ai dati, quanto vale la velocità utile in kbit/s?</p>
-        <details>
+        <div class="wan-visual">
+          <h3>La consegna</h3>
+          <p class="wan-copy">Scegli un collegamento e decidi che cosa fare del backup. Prevedi quanti pacchetti resteranno in attesa dopo ciascuno dei prossimi tre turni. Poi confronta la previsione con il simulatore.</p>
+          <button type="button" class="btn btn-primary" id="queue-exercise">Carica i dati nel simulatore</button>
+        </div>
+        <details class="wan-reveal wan-visual">
           <summary>Mostra soluzione</summary>
-          <ol class="formula-steps">
-          <li><span>Velocità utile</span><span class="formula-calculation">24 × 8 × 8.000 = 1.536.000 bit/s = <strong>1.536 kbit/s</strong></span></li>
-        </ol>
+          <p class="wan-copy">Scelgo <strong>B</strong> e <strong>rinvio il backup</strong>. Arrivano 6 pacchetti per turno e la linea ne può inviare 9. Ogni turno può liberare 3 dei posti già occupati.</p>
+          <ol class="wan-copy">
+            <li>Dopo il primo turno restano <strong>3 pacchetti</strong> in coda.</li>
+            <li>Dopo il secondo turno la coda è <strong>vuota</strong>.</li>
+            <li>Dopo il terzo turno la linea consegna i 6 nuovi pacchetti e la coda resta <strong>vuota</strong>.</li>
+          </ol>
+          <p class="wan-copy">Con A e il backup rinviato libero un solo posto per turno: dopo tre turni ne restano 3 occupati. Con B e il backup attivo, 9 arrivi per 9 uscite mantengono la coda a 6.</p>
         </details>
-      </div>
-    </aside>
-      <aside class="slide formula-card" id="esempio-trasferimento-wan" data-study-example aria-labelledby="esempio-trasferimento-wan-titolo">
-      <h3 id="esempio-trasferimento-wan-titolo">Stimare la durata di un trasferimento WAN</h3>
-      <div class="numerical-exercises formula-reference">
-        <div class="exercise-formulas">
-          <article class="exercise-formula" data-tone="time">
-            <h4>Velocità utile e tempo</h4>
-            <div class="exercise-equations" aria-label="Formula con i simboli">
-              <p>Rᵤ = Rₙ × η</p>
-              <p>D = MB × 8</p>
-              <p>t = D ÷ Rᵤ</p>
-            </div>
-            <p class="exercise-symbols">η è la quota utile fra 0 e 1. D si misura in Mbit, Rᵤ e Rₙ in Mbit/s.</p>
-            <p class="exercise-use"><strong>In parole.</strong> Applica la quota utile alla velocità nominale. Converti il file in megabit e dividi per la velocità utile.</p>
-          </article>
-        </div>
-      </div>
-      <div class="formula-worked">
-        <h4>Esempio svolto</h4>
-        <p class="formula-scenario">Una WAN da 20 Mbit/s nominali rende disponibile l’80% della velocità ai dati. Quanto impiega a inviare un file da 40 MB?</p>
-        <ol class="formula-steps">
-          <li><span>Calcola la velocità utile</span><span class="formula-calculation">20 × 0,80 = <strong>16 Mbit/s</strong></span></li>
-          <li><span>Converti in megabit</span><span class="formula-calculation">40 × 8 = 320 Mbit</span></li>
-          <li><span>Dividi per la velocità utile</span><span class="formula-calculation">320 ÷ 16 = <strong>20 s</strong></span></li>
-        </ol>
-      </div>
-      <div class="formula-practice">
-        <h4>Prova tu</h4>
-        <p class="formula-scenario">Quanto impiega a inviare un file da 60 MB una linea da 30 Mbit/s nominali con una quota utile dell’80%?</p>
-        <details>
-          <summary>Mostra soluzione</summary>
-          <ol class="formula-steps">
-          <li><span>Velocità utile</span><span class="formula-calculation">30 × 0,80 = 24 Mbit/s</span></li>
-          <li><span>Dimensione del file</span><span class="formula-calculation">60 × 8 = 480 Mbit</span></li>
-          <li><span>Tempo</span><span class="formula-calculation">480 ÷ 24 = <strong>20 s</strong></span></li>
-        </ol>
-        </details>
-      </div>
-    </aside>
-      <hr>
-
-      <section class="slide wan-lesson-section" id="prova" data-num="07">
-        <h2>7. Gestisci la coda in uscita</h2>
-        <div class="wan-model" data-wan-queue>
-          <h3>Banco prova · Un turno alla volta</h3>
-          <p>Il buffer può contenere tre pacchetti. Scegli quanti ne arrivano all’inizio del turno. Poi il collegamento fa partire il primo della fila.</p>
-          <div class="wan-demo-actions" aria-label="Pacchetti in arrivo nel turno">
-            <button class="btn btn-ghost" type="button" data-arrivals="0">Nessun arrivo</button>
-            <button class="btn btn-ghost" type="button" data-arrivals="1">Arriva 1 pacchetto</button>
-            <button class="btn btn-primary" type="button" data-arrivals="3">Arrivano 3 pacchetti</button>
-          </div>
-          <dl class="wan-queue-board">
-            <div><dt>In attesa</dt><dd class="wan-packets" data-queue-list></dd></div>
-            <div><dt>Appena partito</dt><dd class="wan-packets" data-queue-departed>—</dd></div>
-            <div><dt>Scartati in totale</dt><dd data-queue-dropped>0</dd></div>
-          </dl>
-          <p class="wan-feedback" data-queue-status role="status">Coda vuota. Scegli il primo turno.</p>
-          <button class="btn btn-ghost" type="button" data-queue-reset>Ricomincia</button>
-        </div>
-        <div class="wan-demo" data-wan-demo="coda"></div>
-        <noscript><p>Attiva JavaScript per usare la simulazione.</p></noscript>
-        <details class="wan-reveal"><summary>La sede è sempre connessa all’operatore. Al picco serale i pacchetti aspettano in coda. Come descrivi accesso e inoltro?</summary><p>L’accesso è permanente. Nella rete a pacchetto la capacità di un’uscita è condivisa, perciò può formarsi una coda.</p></details>
       </section>
       <hr>
 
+      <section class="slide wan-lesson-section lim-slide lim-recap" id="riepilogo" aria-labelledby="titolo-riepilogo">
+        <div class="lim-stage lim-stage-summary">
+          <h2 id="titolo-riepilogo">Da ricordare</h2>
+          <ul class="lim-summary" role="list">
+            <li><strong>Accesso</strong> Dice come entri nella WAN: al bisogno oppure su una tratta già predisposta.</li>
+            <li><strong>Commutazione</strong> Dice come usa le risorse la rete: circuito riservato oppure pacchetti su risorse condivise.</li>
+            <li><strong>Coda</strong> Cresce con più arrivi che uscite. A parità resta. Con più capacità che arrivi si svuota.</li>
+          </ul>
+        </div>
+      </section>
       <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="titolo-checkpoint">
         <h2 id="titolo-checkpoint">Checkpoint di autovalutazione</h2>
         <div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
@@ -251,181 +277,175 @@
 </div>
 <template data-presentation data-presentation-title="Accesso remoto e interconnessione WAN">
   <section class="presenter-slide lim-slide lim-opening" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <p class="lim-type">Lezione 2.2</p>
-        <h2>Due sedi, un collegamento</h2>
-        <p>La sede Aurora deve inviare un disegno alla sede Brina. In ogni sede c’è una <strong>LAN</strong>, la rete locale che collega i dispositivi.</p>
-        <p>Il collegamento di <strong>accesso</strong> unisce ciascuna sede all’operatore. La <strong>WAN</strong> porta il traffico fra le due sedi.</p>
-      </div>
-      <figure class="lim-visual wan-visual"><svg class="wan-drawing" viewBox="0 0 520 226" role="img" aria-label="La rete geografica collega le due LAN attraverso le due tratte di accesso."><path class="flow" d="M123 106H181m-10-7 10 7-10 7"/><path class="return" d="M337 106H396m-10-7 10 7-10 7"/><text class="muted" x="91" y="179" font-size="16">Accesso A</text><text class="muted" x="349" y="179" font-size="16">Accesso B</text><path class="guide" d="M150 116V157"/><path class="guide" d="M371 116V157"/><g><rect class="segment" x="18" y="73" width="104" height="68" rx="10"/><text class="violet" x="70" y="104" text-anchor="middle" font-size="21">LAN A</text><text class="muted" x="70" y="127" text-anchor="middle" font-size="15">Aurora</text></g><g><rect class="segment" x="185" y="61" width="151" height="92" rx="10"/><text class="teal" x="260.5" y="104" text-anchor="middle" font-size="21">WAN</text><text class="muted" x="260.5" y="127" text-anchor="middle" font-size="15">Operatore</text></g><g><rect class="segment" x="399" y="73" width="104" height="68" rx="10"/><text class="violet" x="451" y="104" text-anchor="middle" font-size="21">LAN B</text><text class="muted" x="451" y="127" text-anchor="middle" font-size="15">Brina</text></g></svg></figure>
-    </div>
+    <div class="lim-stage"><div>
+      <p class="lim-type">Lezione 2.2</p><h2>Dove si fermano i pacchetti?</h2>
+      <p>Il magazzino invia più dati di quanti il collegamento riesca a portare. Dove vanno quelli che non partono subito?</p>
+    </div><div class="lim-visual"><ol class="lim-diagram"><li><strong>Magazzino</strong><span> · invia le misure</span></li><li><strong>Router</strong><span> · inoltra o mette in coda</span></li><li><strong>Sede</strong><span> · riceve i pacchetti</span></li></ol></div></div>
   </section>
   <section class="presenter-slide lim-slide" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>Come entri nella WAN?</h2>
-        <p>Con l’accesso <strong>commutato</strong> si stabilisce il collegamento quando serve. Pensa a un modem che apre una connessione su richiesta.</p>
-        <p>Con un accesso <strong>dedicato</strong> la tratta verso l’operatore è predisposta in modo permanente. Per capire cosa succede più avanti, guarda come la rete inoltra i dati.</p>
-      </div>
-      <div class="lim-visual"><ol class="lim-diagram"><li><strong>Commutato</strong><span> · si attiva su richiesta</span></li><li><strong>Dedicato</strong><span> · è predisposto in modo permanente</span></li></ol></div>
-    </div>
+    <div class="lim-stage"><div><h2>Prima scelta · L’accesso</h2><p>Una connessione può essere attivata quando serve oppure avere una tratta predisposta stabilmente.</p></div>
+    <div class="lim-visual"><ol class="lim-diagram"><li><strong>Commutato</strong><span> · attivo e chiudo la connessione</span></li><li><strong>Dedicato</strong><span> · la tratta è già predisposta</span></li></ol></div></div>
   </section>
   <section class="presenter-slide lim-slide" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>Circuito o pacchetti?</h2>
-        <p>In una rete a <strong>circuito</strong> si riservano risorse lungo il percorso per la durata della comunicazione. In una rete a <strong>pacchetti</strong> più flussi possono usare la stessa uscita.</p>
-        <p>Se arrivano più pacchetti di quanti l’uscita riesca a spedire, alcuni restano temporaneamente in coda.</p>
-      </div>
-      <div class="lim-visual"><ol class="lim-diagram"><li><strong>Circuito</strong><span> · risorse riservate</span></li><li><strong>Pacchetti</strong><span> · capacità condivisa</span></li><li><strong>Picco</strong><span> · i pacchetti aspettano in coda</span></li></ol></div>
-    </div>
+    <div class="lim-stage"><div><h2>Seconda scelta · Le risorse</h2><p>Lo stesso accesso dedicato può portare a una rete a pacchetti.</p></div>
+    <div class="lim-visual"><ol class="lim-diagram"><li><strong>Circuito</strong><span> · risorse riservate lungo il percorso</span></li><li><strong>Pacchetti</strong><span> · collegamenti condivisi con altro traffico</span></li></ol></div></div>
   </section>
-  <section class="presenter-slide lim-slide lim-with-video" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <p class="lim-type">Video</p>
-        <h2>Quando i pacchetti fanno la fila</h2>
-        <p>Nel video, A, B e C vogliono usare la stessa uscita. Osserva il momento in cui parte il primo pacchetto.</p>
-        <p class="lim-example"><strong>Consegna.</strong> Metti in pausa e indica chi è partito e chi aspetta. Confronta la risposta con lo schema successivo.</p>
-      </div>
-      <div class="lim-visual"><div class="wan-lim-video"><video controls playsinline preload="none" poster="../assets/media/wan-pacchetti-poster.webp" aria-label="Animazione della coda dei pacchetti"><source src="../assets/media/wan-pacchetti.mp4" type="video/mp4"></video></div></div>
-    </div>
-  </section>
-  <section class="presenter-slide lim-slide" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>Tre pacchetti, un’uscita</h2>
-        <p>A, B e C arrivano in quest’ordine prima del primo invio. L’uscita ne spedisce uno per turno, in ordine di arrivo.</p>
-        <p>Nel primo turno parte A. B e C restano in coda. Senza nuovi arrivi, B parte al secondo turno e C al terzo.</p>
-      </div>
-      <figure class="lim-visual wan-visual"><svg class="wan-drawing" viewBox="0 0 520 226" role="img" aria-label="Dopo il primo turno A ha superato l’uscita. B e C aspettano in coda."><text class="violet" x="26" y="44" font-size="23">Buffer del nodo</text><text class="teal" x="275" y="44" font-size="20">Collegamento in uscita</text><rect class="outline" x="23" y="65" width="201" height="93" rx="14"/><rect class="outline" x="40" y="88" width="50" height="46" rx="8"/><rect class="segment" x="99" y="88" width="50" height="46" rx="8"/><rect class="segment" x="158" y="88" width="50" height="46" rx="8"/><text class="ink" x="117" y="117" font-size="16">C</text><text class="ink" x="176" y="117" font-size="16">B</text><path class="return" d="M225 111H332m-12-9 12 9-12 9"/><rect class="segment" x="368" y="88" width="50" height="46" rx="8"/><text class="teal" x="387" y="117" font-size="16">A</text><text class="violet" x="60" y="196" font-size="21">2 in coda</text><text class="teal" x="359" y="196" font-size="21">1 partito</text></svg></figure>
-    </div>
-  </section>
-  <section class="presenter-slide lim-slide" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>Dai circuiti virtuali alle etichette</h2>
-        <p>Un <strong>circuito virtuale</strong> è un percorso logico attraverso una rete condivisa. X.25, Frame Relay e ATM sono esempi storici con unità di trasmissione diverse.</p>
-        <p>In MPLS i nodi inoltrano il traffico usando <strong>etichette</strong>. Nello schema, associa a ogni tecnologia l’indizio che la distingue.</p>
-      </div>
-      <div class="lim-visual"><ol class="lim-diagram"><li><strong>X.25</strong><span> · pacchetti</span></li><li><strong>Frame Relay</strong><span> · trame variabili</span></li><li><strong>ATM</strong><span> · celle fisse</span></li><li><strong>MPLS</strong><span> · etichette</span></li></ol></div>
-    </div>
-  </section>
-  <section class="presenter-slide lim-slide lim-exercise" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <p class="lim-type">Esercizio</p>
-        <h2>E1 alla lavagna</h2>
-        <p data-formula-slide><span class="lim-equation">R = n × 8 × 8.000 bit/s · 1 kbit/s = 1.000 bit/s</span></p>
-        <p>Una linea E1 trasmette 8.000 trame al secondo. Ogni trama ha 32 intervalli da 8 bit.</p>
-        <p class="lim-example"><strong>Consegna.</strong> Calcola prima i bit per trama, poi i bit al secondo. Esprimi il risultato anche in Mbit/s. Il flusso lordo comprende gli intervalli di servizio.</p>
-      </div>
-      <div class="lim-visual"><button type="button" class="btn btn-primary" data-wan-reveal aria-expanded="false" aria-controls="lim-exercise-2-1">Mostra soluzione</button><div class="lim-solution" id="lim-exercise-2-1" hidden><h3>Soluzione guidata</h3><p>Ogni trama contiene <strong>32 × 8 = 256 bit</strong>. Moltiplica per 8.000 trame al secondo e ottieni <strong>2.048.000 bit/s = 2,048 Mbit/s</strong> lordi.</p></div></div>
-    </div>
-  </section>
-  <section class="presenter-slide lim-slide lim-exercise" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <p class="lim-type">Esercizio</p>
-        <h2>Quanto dura l’invio?</h2>
-        <p data-formula-slide><span class="lim-equation">Rᵤ = Rₙ × η · D = MB × 8 · t = D ÷ Rᵤ</span></p>
-        <p>La sede invia un file da 40 MB su una linea che trasferisce 16 Mbit/s di dati utili a velocità costante. Usa MB e Mbit in unità decimali.</p>
-        <p class="lim-example"><strong>Consegna.</strong> Converti i 40 MB in Mbit e calcola il tempo di invio in secondi.</p>
-      </div>
-      <div class="lim-visual"><button type="button" class="btn btn-primary" data-wan-reveal aria-expanded="false" aria-controls="lim-exercise-2-2">Mostra soluzione</button><div class="lim-solution" id="lim-exercise-2-2" hidden><h3>Soluzione guidata</h3><p>Ogni byte vale 8 bit, quindi <strong>40 MB = 320 Mbit</strong>. Dividi la quantità per la velocità utile: <strong>320 ÷ 16 = 20 s</strong>.</p></div></div>
+  <section class="presenter-slide lim-slide queue-lim" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary">
+      <h2>Simulatore · Quando si svuota la coda?</h2>
+      <p>Per turno, provate con 7 pacchetti in ingresso e 4 in uscita. Poi cambiate solo la capacità.</p>
+      <div data-presentation-demo="coda-live"></div>
     </div>
   </section>
   <section class="presenter-slide lim-slide lim-curiosity" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <p class="lim-curiosity-label">Curiosità</p>
-        <h2>Il primo collegamento su ARPANET</h2>
-        <p class="lim-example">Volevano inviare «LOGIN», ma il sistema si bloccò durante il tentativo. Quale traccia dimostrerebbe che il collegamento ha funzionato almeno per un istante?</p>
-        <p class="lim-terms">Fonte · <a target="_blank" rel="noopener noreferrer" href="https://www.lk.cs.ucla.edu/internet_first_words.html">Registro dell’esperimento, riprodotto da Leonard Kleinrock (UCLA)</a></p>
-      </div>
-      <div class="lim-visual">
-        <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-curiosita-2-2">Mostra soluzione</button>
-        <div class="lim-solution" id="lim-curiosita-2-2" hidden><p>Arrivarono le prime due lettere, <strong>LO</strong>. Il 29 ottobre 1969 l’UCLA tentava di accedere a un computer dello Stanford Research Institute. L’accesso completo riuscì più tardi.</p></div>
-      </div>
-    </div>
+    <div class="lim-stage"><div>
+      <p class="lim-curiosity-label">Curiosità</p><h2>Il backup e la videochiamata</h2>
+      <p class="lim-example">Il backup rallenta la voce. Una coda più grande risolverebbe tutto?</p>
+    </div><div class="lim-visual">
+      <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-curiosita-coda">Mostra soluzione</button>
+      <div class="lim-solution" id="lim-curiosita-coda" hidden><h3>Soluzione guidata</h3><p>Può ritardare gli scarti, ma la voce aspetta più a lungo. Limitare o rinviare il backup lascia spazio ai dati della chiamata.</p></div>
+    </div></div>
   </section>
   <section class="presenter-slide lim-slide lim-challenge" tabindex="-1" inert>
-    <div class="lim-stage">
-      <div>
-        <h2>Sfida alla classe</h2>
-        <p>L’officina ha una tratta verso l’operatore predisposta in permanenza. La sera molti utenti inviano dati insieme e alcuni pacchetti aspettano sulla stessa uscita.</p>
-        <p class="lim-example">Come classifichereste l’accesso? Come sono inoltrati i dati e perché si forma la coda?</p>
-      </div>
-      <div class="lim-visual"><button type="button" class="btn btn-primary" data-wan-reveal aria-expanded="false" aria-controls="lim-solution-2">Mostra soluzione</button><div class="lim-solution" id="lim-solution-2" hidden><h3>Soluzione guidata</h3><p>L’accesso è <strong>dedicato</strong> nell’esempio, perché la tratta è predisposta stabilmente. La rete inoltra <strong>pacchetti</strong> su risorse condivise. Quando gli arrivi superano ciò che l’uscita può trasmettere, i pacchetti in più aspettano.</p></div></div>
-    </div>
+    <div class="lim-stage"><div>
+      <h2>Sfida alla classe · Liberate la coda</h2>
+      <p>Ci sono 6 in coda, 6 arrivi di misure e 3 di backup per turno. Il backup può aspettare. A invia 7 per turno, B ne invia 9.</p>
+      <p class="lim-example">Quale scelta svuota la coda in tre turni senza scartare misure? Spiegate la previsione.</p>
+    </div><div class="lim-visual">
+      <button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="lim-sfida-coda">Mostra soluzione</button>
+      <div class="lim-solution" id="lim-sfida-coda" hidden><h3>Soluzione guidata</h3><p>B con il backup rinviato. Con 6 arrivi e 9 uscite si liberano 3 posti alla volta. La coda passa da 6 a 3 e poi a 0.</p></div>
+    </div></div>
   </section>
   <section class="presenter-slide lim-slide lim-recap" tabindex="-1" inert>
     <div class="lim-stage lim-stage-summary">
       <h2>Da ricordare</h2>
       <ul class="lim-summary" role="list">
-        <li><strong>Accesso alla WAN</strong>Commutato su richiesta oppure dedicato su una tratta predisposta in permanenza.</li>
-        <li><strong>Inoltro nella rete</strong>Il circuito riserva risorse. I pacchetti condividono l’uscita e possono attendere in coda.</li>
-        <li><strong>Tempo di invio</strong>Converti i byte in bit e dividi per la velocità utile. Il risultato è in secondi se usi bit al secondo.</li>
+        <li><strong>Accesso</strong> Come entri nella rete.</li><li><strong>Commutazione</strong> Come la rete usa i collegamenti.</li>
+        <li><strong>Coda</strong> Per svuotarla servono più uscite che arrivi.</li>
       </ul>
     </div>
   </section>
 </template>
 <script src="../assets/js/app.js"></script>
-<script src="../assets/js/modulo2.js"></script>
+<script src="simulatore-coda.js"></script>
 <script>
-  QuizEngine.init('quizContainer', [
-    {
-      question: "Quale tratto collega il router della sede alla rete dell’operatore?",
-      answers: [
-        { text: "Il collegamento tra due PC della sede", correct: false },
-        { text: "La tratta di accesso", correct: true },
-        { text: "Il cavo del monitor", correct: false },
-        { text: "La rete locale della sede di arrivo", correct: false }
-      ],
-      explain_correct: "La tratta di accesso porta il traffico dalla rete della sede alla rete dell’operatore."
-    },
-    {
-      question: "La filiale stabilisce il collegamento solo quando deve inviare il riepilogo serale. Che tipo di accesso usa nell’esempio?",
-      answers: [
-        { text: "Un accesso dedicato sempre disponibile", correct: false },
-        { text: "Un collegamento interno alla stessa LAN", correct: false },
-        { text: "Un accesso commutato su richiesta", correct: true },
-        { text: "Un accesso permanente", correct: false }
-      ],
-      explain_correct: "L’accesso commutato si stabilisce quando serve. Un accesso dedicato è già disponibile."
-    },
-    {
-      question: "Arrivano tre pacchetti insieme e parte il primo. Quanti pacchetti restano in coda?",
-      answers: [
-        { text: "Due", correct: true },
-        { text: "Tre", correct: false },
-        { text: "Uno", correct: false },
-        { text: "Nessuno", correct: false }
-      ],
-      explain_correct: "L’uscita ha inoltrato un pacchetto dei tre arrivati. Ne restano 3 − 1 = 2."
-    },
-    {
-      question: "Quale tecnologia della tabella inoltra il traffico usando etichette?",
-      answers: [
-        { text: "E1", correct: false },
-        { text: "ATM", correct: false },
-        { text: "Frame Relay", correct: false },
-        { text: "MPLS", correct: true }
-      ],
-      explain_correct: "La tabella distingue MPLS per l’inoltro basato su etichette."
-    },
-    {
-      question: "Un file da 10 MB contiene 80 Mbit. A 20 Mbit/s utili e costanti, quanto dura l’invio?",
-      answers: [
-        { text: "2 s", correct: false },
-        { text: "4 s", correct: true },
-        { text: "8 s", correct: false },
-        { text: "20 s", correct: false }
-      ],
-      explain_correct: "Si divide la quantità di dati per la capacità utile. 80 Mbit ÷ 20 Mbit/s = 4 s."
-    }
-  ]);
+  QuizEngine.init("quizContainer", [
+  {
+    "question": "Una tratta fra la sede e l’operatore è sempre predisposta, anche quando non ci sono invii. Che tipo di accesso è?",
+    "answers": [
+      {
+        "text": "Commutato",
+        "correct": false
+      },
+      {
+        "text": "Dedicato",
+        "correct": true
+      },
+      {
+        "text": "A pacchetti",
+        "correct": false
+      },
+      {
+        "text": "Una coda",
+        "correct": false
+      }
+    ],
+    "explain_correct": "L’accesso dedicato descrive come la sede entra nella rete.",
+    "explain_wrong": "L’accesso dedicato descrive come la sede entra nella rete."
+  },
+  {
+    "question": "Che cosa distingue la commutazione di circuito?",
+    "answers": [
+      {
+        "text": "Riserva risorse lungo il percorso",
+        "correct": true
+      },
+      {
+        "text": "Usa una coda per tutti i pacchetti",
+        "correct": false
+      },
+      {
+        "text": "Aumenta la capacità al bisogno",
+        "correct": false
+      },
+      {
+        "text": "Richiede sempre Internet",
+        "correct": false
+      }
+    ],
+    "explain_correct": "Un circuito riserva risorse per la durata della comunicazione.",
+    "explain_wrong": "Un circuito riserva risorse per la durata della comunicazione."
+  },
+  {
+    "question": "Una tratta dedicata raggiunge una rete interna condivisa. I dati possono viaggiare a pacchetti?",
+    "answers": [
+      {
+        "text": "Solo quando c’è una coda piena",
+        "correct": false
+      },
+      {
+        "text": "No, la rete usa sempre un circuito",
+        "correct": false
+      },
+      {
+        "text": "Sì, accesso e inoltro descrivono due cose diverse",
+        "correct": true
+      },
+      {
+        "text": "Solo se manca il modem",
+        "correct": false
+      }
+    ],
+    "explain_correct": "L’accesso è dedicato. I pacchetti possono condividere le risorse dentro la rete.",
+    "explain_wrong": "L’accesso è dedicato. I pacchetti possono condividere le risorse dentro la rete."
+  },
+  {
+    "question": "Con 7 arrivi e 4 uscite, quanti pacchetti restano dopo il primo turno partendo da zero?",
+    "answers": [
+      {
+        "text": "0",
+        "correct": false
+      },
+      {
+        "text": "4",
+        "correct": false
+      },
+      {
+        "text": "7",
+        "correct": false
+      },
+      {
+        "text": "3",
+        "correct": true
+      }
+    ],
+    "explain_correct": "Con 7 arrivi e 4 partenze restano 3 pacchetti.",
+    "explain_wrong": "Con 7 arrivi e 4 partenze restano 3 pacchetti."
+  },
+  {
+    "question": "La coda contiene già 6 pacchetti. Con 6 arrivi e una capacità di 9 per turno, dopo quanti turni si svuota?",
+    "answers": [
+      {
+        "text": "1",
+        "correct": false
+      },
+      {
+        "text": "2",
+        "correct": true
+      },
+      {
+        "text": "3",
+        "correct": false
+      },
+      {
+        "text": "Resta sempre piena",
+        "correct": false
+      }
+    ],
+    "explain_correct": "Si liberano 9 − 6 = 3 posti per turno. In due turni la coda passa da 6 a 3, poi a 0.",
+    "explain_wrong": "Si liberano 9 − 6 = 3 posti per turno. In due turni la coda passa da 6 a 3, poi a 0."
+  }
+]);
 </script>
 </body>
 </html>
