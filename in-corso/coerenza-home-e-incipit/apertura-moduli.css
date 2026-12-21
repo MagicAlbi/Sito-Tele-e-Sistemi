@@ -101,7 +101,8 @@
   color: var(--wifi-icon-color, var(--m1));
 }
 
-.module-one .module-card[data-lesson-id] .module-card-title { flex: 1; min-width: 0; }
+.module-one .module-card[data-lesson-id] .module-card-title,
+.wan-index .module-card[data-lesson] .module-card-title { flex: 1; min-width: 0; }
 
 .wifi-topic {
   display: flex;

@@ -13,3 +13,7 @@ Controlli in Chrome a 390, 768, 1024 e 1440 pixel. Verificati allineamento e ape
 Su tutte e cinque le lezioni, verificati la creazione di un’evidenziazione e di una nota, il recupero dopo la ricarica, la posizione della nota a 360 pixel e l’esclusione di note ed evidenziazioni dalla LIM. Verificati anche gli stili per la stampa. `annotazioni-wan.css` adatta la testata agli schermi stretti.
 
 Prossimo passo. Il docente pubblica con **Salva su GitHub** in MagicAlbi Sync. Le anteprime in `in-corso/` sono escluse dal sito.
+
+## Ritocco approvato e integrato
+
+Nella [home del Modulo 2](../../modulo2/index.html) il percorso in alto include «Reti WAN». Le cinque schede riprendono dal Modulo 1 la posizione e le dimensioni delle icone. La regola di allineamento è in `assets/css/modulo1-apertura.css`. Il ritocco è pronto per **Salva su GitHub**.
