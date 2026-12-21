@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quale strada prende la misura? | Telecomunicazioni 5A</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/modulo2.css">
+  <link rel="stylesheet" href="../../assets/css/presentazioni-modulo1.css">
+  <link rel="stylesheet" href="simulatore-routing.css">
+  <link rel="stylesheet" href="../larghezza-paragrafi/larghezza-paragrafi.css">
+</head>
+<body class="module-two route-lesson" data-lesson-id="bozza-m2-5">
+<div class="app-layout">
+  <header class="site-header">
+    <a href="../../index.html" class="logo-link">
+      <span class="logo-icon" aria-hidden="true"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#10213a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="1.8"/><path d="M8.5 6.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13m13-13a9 9 0 0 1 0 13M11.3 12l-3.2 8h7.8l-3.2-8"/></svg></span>
+      <span class="logo-text"><span class="logo-title text-gradient">Telecomunicazioni</span><span class="logo-sub">IIS J.C. Maxwell</span></span>
+    </a>
+    <nav class="header-breadcrumb" aria-label="Percorso">
+      <a href="../../index.html">Home</a><span aria-hidden="true">›</span>
+      <a href="../../modulo2/index.html">Modulo 2</a><span aria-hidden="true">›</span>
+      <span class="current" aria-current="page">Bozza 2.5</span>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn btn-present" data-present>Presenta <span class="wan-present-lim">sulla LIM</span></button>
+      <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle aria-label="Cambia tema"></button>
+      <button type="button" class="btn btn-icon btn-ghost btn-hamburger" aria-label="Percorso del modulo" aria-controls="wan-sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="sidebar" id="wan-sidebar" aria-label="Percorso del Modulo 2">
+    <div class="sidebar-module-badge">
+      <span class="module-dot" aria-hidden="true"></span>
+      <a class="module-label" href="../../modulo2/index.html">Modulo 2 · Reti WAN</a>
+    </div>
+    <span class="sidebar-section-title">Percorso guidato</span>
+    <ul class="sidebar-nav">
+      <li data-lesson="m2-1">
+        <a href="anteprima-2-1.html"><span class="lesson-num">2.1</span><span class="lesson-title">Dalla rete locale al canale fisico</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-2">
+        <a href="anteprima-2-2.html"><span class="lesson-num">2.2</span><span class="lesson-title">Accesso remoto e interconnessione WAN</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-3">
+        <a href="anteprima-2-3.html"><span class="lesson-num">2.3</span><span class="lesson-title">Accesso in rame e in fibra</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-4">
+        <a href="anteprima-2-4.html"><span class="lesson-num">2.4</span><span class="lesson-title">Protocolli di linea</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+      <li data-lesson="m2-5" class="active">
+        <a href="anteprima-2-5.html" aria-current="page"><span class="lesson-num">2.5</span><span class="lesson-title">Indirizzi e percorso dei dati</span><span class="lesson-check" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+    <span class="sidebar-section-title">Pratica e verifiche</span>
+    <ul class="sidebar-nav">
+      <li>
+        <a href="../../modulo2/lab-routing.html"><span class="lesson-num" aria-hidden="true">🔬</span><span class="lesson-title">Laboratorio di routing</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/allenamento.html"><span class="lesson-num" aria-hidden="true">🎯</span><span class="lesson-title">Test di allenamento</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/esercizi.html"><span class="lesson-num" aria-hidden="true">🧮</span><span class="lesson-title">Esercizi numerici</span></a>
+      </li>
+      <li>
+        <a href="../../modulo2/verifica.html"><span class="lesson-num" aria-hidden="true">📋</span><span class="lesson-title">Verifica reti WAN</span></a>
+      </li>
+    </ul>
+    <div class="sidebar-progress" data-module-progress="m2" data-total="5">
+      <div class="progress-label"><span>Lezioni completate</span><span><span data-progress-done>0</span>/5</span></div>
+      <div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+  </nav>
+  <main class="main-content wan-study wan-lesson route-study">
+    <div class="content-wrap">
+      <header class="lesson-intro-hero">
+        <div>
+          <div class="lesson-intro-meta"><p class="lesson-intro-topic">Lezione 2.5 · Indirizzi e percorso dei dati</p></div>
+          <h1 class="lesson-title-h1">Quale strada prende la misura?</h1>
+          <p class="lesson-subtitle">Una temperatura parte dal campo e deve arrivare al server del consorzio. Segui cosa fa il concentratore, cosa decide il router e come cambia il percorso se una tratta si interrompe.</p>
+        </div>
+        <img src="../../assets/img/wan-routing-dirama.svg" alt="" width="210" height="180">
+      </header>
+      <section class="lesson-summary" aria-labelledby="titolo-obiettivi">
+        <h2 id="titolo-obiettivi">In questa lezione</h2>
+        <ul>
+          <li><span aria-hidden="true">📋</span><p><strong>Progetta gli indirizzi.</strong> Conta gli apparati e lascia spazio per quelli futuri.</p></li>
+          <li><span aria-hidden="true">🧭</span><p><strong>Segui il pacchetto.</strong> Scegli il primo salto e leggi la tabella del router.</p></li>
+          <li><span aria-hidden="true">🔁</span><p><strong>Prova un guasto.</strong> Confronta le informazioni usate per aggiornare le rotte.</p></li>
+        </ul>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="viaggio">
+        <header><h2>Una misura, due reti</h2></header>
+        <p class="wan-copy">Il concentratore del campo ha appena raccolto la temperatura. Deve mandarla al server del consorzio. Per capire il primo passo, guarda dove si trovano i due apparati.</p>
+        <div class="route-journey" data-journey-stage="0">
+          <div class="route-journey-scene">
+            <svg viewBox="0 0 680 204" class="route-journey-diagram" aria-hidden="true">
+              <defs>
+                <linearGradient id="journey-field-light" x2="1" y2="1"><stop stop-color="#6855bd"/><stop offset="1" stop-color="#273b68"/></linearGradient>
+                <linearGradient id="journey-office-light" x2="1" y2="1"><stop stop-color="#1d7b91"/><stop offset="1" stop-color="#224663"/></linearGradient>
+                <linearGradient id="journey-device-face" x2="0" y2="1"><stop stop-color="#394e79"/><stop offset="1" stop-color="#172745"/></linearGradient>
+              </defs>
+              <g class="journey-islands">
+                <path class="journey-field-base" d="M22 146 117 100H359l-90 46zm0 0 247 0 90-46v13l-90 47H22z"/>
+                <path class="journey-office-base" d="M464 146 542 100H665l-78 46zm0 0h123l78-46v13l-78 47H464z"/>
+                <path class="journey-floor-lines" d="m55 146 91-46m-55 46 91-46m-55 46 91-46m-55 46 91-46m-55 46 91-46m-55 46 91-46M47 132h248m-220-17h251m161 31 79-46m-51 46 79-46m-51 46 79-46m-51 46 79-46M488 132h123m-96-16h124"/>
+              </g>
+              <g class="journey-cables" fill="none">
+                <path d="M112 123H271" class="journey-cable journey-cable-local"/>
+                <path d="M271 123H567" class="journey-cable journey-cable-remote"/>
+              </g>
+              <g class="journey-device" data-journey-node="0" transform="translate(78 61)">
+                <path class="journey-device-side" d="M2 17 20 7h65L66 17zm68 3L87 10v34L70 55z"/>
+                <rect x="2" y="17" width="68" height="38" rx="5"/>
+                <path class="journey-device-mark" d="M14 37h10l4-9 5 17 5-8h14"/>
+              </g>
+              <g class="journey-device" data-journey-node="1" transform="translate(230 58)">
+                <path class="journey-device-side" d="M2 20 20 10h70L72 20zm72 2 17-11v37L74 57z"/>
+                <rect x="2" y="20" width="74" height="37" rx="5"/>
+                <path class="journey-device-mark" d="M13 34h9v7h-9zm16 0h9v7h-9zm16 0h9v7h-9z"/>
+              </g>
+              <g class="journey-device" data-journey-node="2" transform="translate(543 35)">
+                <path class="journey-device-side" d="M2 18 21 7h49L51 18zm53 3L72 10v68L55 89z"/>
+                <rect x="2" y="18" width="53" height="71" rx="5"/>
+                <path class="journey-device-mark" d="M14 36h27M14 52h27M14 68h27M19 76h2m5 0h2"/>
+              </g>
+              <circle cx="0" cy="123" r="6" class="journey-packet"/>
+            </svg>
+          </div>
+          <ol class="route-journey-stations" aria-label="Le tre tappe" role="list">
+            <li data-journey-station="0" aria-current="step"><strong>Concentratore</strong><span>Nel campo</span><code>192.168.10.2</code></li>
+            <li data-journey-station="1"><strong>Gateway</strong><span>Router Campo</span><code>192.168.10.1</code></li>
+            <li data-journey-station="2"><strong>Server</strong><span>In sede</span><code>10.20.30.8</code></li>
+          </ol>
+          <div class="route-journey-controls">
+            <button type="button" class="btn btn-primary" data-journey-next hidden>Invia al gateway</button>
+            <p data-journey-status role="status">Il concentratore prepara il pacchetto con destinazione <strong>10.20.30.8</strong>, l’indirizzo del server.</p>
+          </div>
+        </div>
+        <p class="route-outcome"><strong>Il primo passaggio.</strong> Il server è fuori dalla rete del campo, quindi il concentratore consegna il pacchetto al router <code>192.168.10.1</code>. Questa porta del router si chiama <strong>gateway</strong>. Nel pacchetto l’indirizzo di destinazione resta quello del server, <code>10.20.30.8</code>.</p>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="indirizzi">
+        <header><h2>Nel campo · Quanti indirizzi servono?</h2></header>
+        <p class="wan-copy">Il concentratore dell’esempio è uno dei <strong>13</strong> del campo. Contiamo tutti gli apparati che devono avere un indirizzo, anche quelli che fanno funzionare la rete, e lasciamo quattro posti per i prossimi concentratori.</p>
+        <div class="route-plan">
+          <div class="route-inventory">
+            <h3>Inventario della LAN</h3>
+            <dl>
+              <div><dt>Concentratori</dt><dd>13</dd></div>
+              <div><dt>Porta LAN del router</dt><dd>1</dd></div>
+              <div><dt>Gestione dello switch</dt><dd>1</dd></div>
+              <div><dt>Riserva minima</dt><dd>4</dd></div>
+            </dl>
+            <p><strong>13 + 1 + 1 + 4 = 19</strong> indirizzi utilizzabili.</p>
+          </div>
+          <div class="route-sizing">
+            <h3>Confronta due blocchi</h3>
+            <p>Il numero dopo la barra dice quanti dei 32 bit dell’indirizzo sono riservati alla rete. Più bit restano per gli apparati, più grande è il blocco.</p>
+            <dl class="route-block-compare">
+              <div><dt>/28 · Restano 4 bit</dt><dd>2⁴ − 2 = <strong>14 assegnabili</strong>. Non bastano.</dd></div>
+              <div><dt>/27 · Restano 5 bit</dt><dd>2⁵ − 2 = <strong>30 assegnabili</strong>. Scelgo questo.</dd></div>
+            </dl>
+            <p>Perché togliamo 2? Il primo indirizzo identifica la rete. L’ultimo, chiamato <strong>broadcast</strong>, è riservato ai messaggi per tutti gli apparati della rete.</p>
+          </div>
+        </div>
+        <div class="route-panel">
+          <h3>Il piano scelto · 192.168.10.0/27</h3>
+          <ol class="route-address-strip" aria-label="Distribuzione degli indirizzi che iniziano con 192.168.10" role="list">
+            <li><strong>.0</strong><span>Rete</span></li>
+            <li><strong>.1</strong><span>Gateway</span></li>
+            <li><strong>.2–.14</strong><span>13 concentratori</span></li>
+            <li><strong>.15</strong><span>Switch</span></li>
+            <li><strong>.16–.30</strong><span>15 liberi</span></li>
+            <li><strong>.31</strong><span>Broadcast</span></li>
+          </ol>
+          <p class="route-outcome"><strong>Questi indirizzi iniziano tutti con 192.168.10.</strong> Assegniamo i posti da .1 a .15. I 15 posti da .16 a .30 comprendono i quattro da tenere in riserva.</p>
+        </div>
+        <div class="route-panel route-address-lab" id="route-address-lab">
+          <h3>Prova il piano IP</h3>
+          <p>Lascia la riserva a 4 e prova prima /28, poi /27. Guarda quanti indirizzi mancano o avanzano. Infine prova a riservare 16 posti.</p>
+          <div class="route-controls">
+            <label>Posti da tenere in riserva
+              <select data-address-reserve><option value="0">0 posti</option><option value="4" selected>4 posti</option><option value="10">10 posti</option><option value="16">16 posti</option></select>
+            </label>
+            <label>Prefisso della LAN
+              <select data-address-prefix><option value="28">/28</option><option value="27" selected>/27</option><option value="26">/26</option></select>
+            </label>
+          </div>
+          <div class="route-capacity" role="group" aria-label="Uso degli indirizzi assegnabili">
+            <div><span>Apparati già presenti</span><strong data-address-used>15 apparati</strong></div>
+            <div><span>Indirizzi liberi per la riserva</span><strong data-address-free>15 liberi</strong></div>
+          </div>
+          <p class="route-outcome" data-address-result role="status">Con /27 sono disponibili 30 indirizzi. Con 15 apparati e 4 di riserva ne servono 19.</p>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="instradamento">
+        <header><h2>Il router Campo sceglie a chi passare il pacchetto</h2></header>
+        <p class="wan-copy">Il pacchetto è arrivato al router Campo. Per raggiungere la sede può passare da <strong>A</strong> oppure da <strong>B</strong>. A e B sono due router intermedi, entrambi collegati al Campo. Chi riceve il pacchetto subito dopo il router Campo è il <strong>prossimo salto</strong>.</p>
+        <div class="route-panel route-lookup">
+          <h3>Esempio · Cerca il server nella tabella</h3>
+          <p>Il router cerca l’indirizzo <code>10.20.30.8</code>. Ogni riga indica <strong>quale gruppo di indirizzi copre</strong> e <strong>a chi inviare il pacchetto</strong>.</p>
+          <table class="osi-table route-table">
+            <caption>Tre righe della tabella del router Campo</caption>
+            <thead><tr><th scope="col">Rete indicata nella riga</th><th scope="col">Il server corrisponde?</th><th scope="col">Passa a</th></tr></thead>
+            <tbody>
+              <tr data-route-match-state="winner"><th scope="row">10.20.30.0/24</th><td>Sì, coincidono i primi tre numeri: 10.20.30</td><td>A</td></tr>
+              <tr><th scope="row">10.20.0.0/16</th><td>Sì, coincidono i primi due numeri: 10.20</td><td>B</td></tr>
+              <tr><th scope="row">0.0.0.0/0</th><td>Sì, questa riga vale per qualsiasi indirizzo</td><td>B</td></tr>
+            </tbody>
+          </table>
+          <p class="route-outcome"><strong>Il router Campo passa il pacchetto ad A.</strong> Tra le righe che corrispondono vince /24, perché identifica il gruppo più piccolo in cui si trova il server. È la regola del <strong>prefisso più lungo</strong>. La riga /0 è la <strong>rotta predefinita</strong>: si usa quando nessun’altra riga corrisponde.</p>
+          <p class="route-source"><a href="https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3">RFC 1812 · Scelta del prossimo salto</a></p>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="simulatore">
+        <header><h2>Due prove · Segui un pacchetto e prova un guasto</h2></header>
+        <p class="wan-copy">Prima usa la tabella per spedire verso destinazioni diverse. Quando hai chiaro chi riceve il pacchetto, torna al caso della sede e prova che cosa succede se si rompe la tratta da A alla sede. In questa seconda prova i numeri accanto alle linee sono i costi: li sommi per confrontare due strade.</p>
+        <div class="route-lab" id="route-lab" data-routing-phase="delivery">
+          <div class="route-phase-switch" role="group" aria-label="Scegli la prova">
+            <button type="button" class="btn btn-ghost" data-route-phase="delivery" aria-pressed="true">1. Scegli la destinazione</button>
+            <button type="button" class="btn btn-ghost" data-route-phase="failure" aria-pressed="false">2. Prova il guasto</button>
+          </div>
+          <p class="route-phase-note" data-route-phase-instruction>Parti dal server. Poi cambia destinazione e guarda la riga scelta.</p>
+          <div class="route-lab-controls">
+            <label data-route-delivery-control>Destinazione
+              <select data-route-destination>
+                <option value="10.20.30.8">Server · 10.20.30.8</option>
+                <option value="10.20.80.8">Magazzino · 10.20.80.8</option>
+                <option value="203.0.113.8">Rete senza rotta specifica · 203.0.113.8</option>
+                <option value="192.168.10.5">Concentratore · 192.168.10.5</option>
+              </select>
+            </label>
+            <label data-route-failure-control hidden>Informazioni per aggiornare la strada
+              <select data-route-method><option value="distance">Distance vector</option><option value="link">Link state</option></select>
+            </label>
+            <label class="route-break" data-route-failure-control hidden><input type="checkbox" data-route-failure> Interrompi A–Sede</label>
+          </div>
+
+          <div class="route-map-view">
+            <svg class="route-map" viewBox="0 0 640 225" role="img" aria-labelledby="route-map-title route-map-alt">
+              <title id="route-map-title">Mappa dei collegamenti del consorzio</title>
+              <desc id="route-map-alt">Il Campo raggiunge la Sede attraverso A o B. La strada attraverso A ha costo 3 e quella attraverso B ha costo 5.</desc>
+              <defs>
+                <linearGradient id="route-floor-light" x2="1" y2="1">
+                  <stop stop-color="#7664ca" stop-opacity=".26"/><stop offset="1" stop-color="#28b7c9" stop-opacity=".12"/>
+                </linearGradient>
+                <linearGradient id="route-node-face" x2="0" y2="1">
+                  <stop stop-color="#293b66"/><stop offset="1" stop-color="#15233e"/>
+                </linearGradient>
+              </defs>
+              <g class="route-platform" aria-hidden="true">
+                <path d="M37 134 463 134 609 200 179 200Z"/>
+                <path d="M37 134 179 200H609v8H179L37 142Z"/>
+                <path class="route-platform-grid" d="M99 134l142 66m-79-66 142 66m-79-66 142 66m-79-66 142 66m-79-66 142 66m-79-66 142 66M73 151h427m-390 17h427m-390 17h427"/>
+              </g>
+              <g class="route-edges" fill="none">
+                <path data-route-edge="ca" d="M135 107 270 57"/><path data-route-edge="as" d="M334 57 505 106"/>
+                <path data-route-edge="cb" d="M135 119 270 170"/><path data-route-edge="bs" d="M334 170 505 119"/>
+                <path data-route-edge="out" d="M312 194v17h165" class="route-edge-external"/>
+              </g>
+              <g class="route-cost" text-anchor="middle" aria-hidden="true">
+                <text x="192" y="71">1</text><text x="426" y="69">2</text>
+                <text x="194" y="168">2</text><text x="425" y="166">3</text>
+              </g>
+              <g class="route-nodes" text-anchor="middle" aria-hidden="true">
+                <path class="route-node-depth" d="M25 86l14-10h102l-12 10zm110 3 12-10v50l-12 9z"/><rect x="21" y="86" width="114" height="52" rx="8"/><text x="78" y="118">Campo</text>
+                <path class="route-node-depth" d="M275 32l12-9h54l-12 9zm59 0 12-9v50l-12 9z"/><rect x="270" y="32" width="64" height="50" rx="8"/><text x="302" y="64">A</text>
+                <path class="route-node-depth" d="M275 145l12-9h54l-12 9zm59 0 12-9v50l-12 9z"/><rect x="270" y="145" width="64" height="50" rx="8"/><text x="302" y="177">B</text>
+                <path class="route-node-depth" d="M511 86l12-10h102l-12 10zm108 0 12-10v52l-12 10z"/><rect x="505" y="86" width="114" height="52" rx="8"/><text x="562" y="118">Sede</text>
+                <text class="route-other" x="540" y="216">Altre reti</text>
+              </g>
+              <g data-route-cut hidden class="route-cut" aria-hidden="true"><path d="m419 72 16 17m0-17-16 17"/><text x="438" y="53">Guasto</text></g>
+              <circle class="route-packet" r="6" opacity="0" aria-hidden="true">
+                <set attributeName="opacity" to="1" begin="route-packet-motion.begin" end="route-packet-motion.end"/>
+                <animateMotion id="route-packet-motion" data-route-packet-motion begin="indefinite" dur=".9s"/>
+              </circle>
+            </svg>
+            <p class="route-outcome" data-route-result role="status"></p>
+          </div>
+
+          <div class="route-lab-data">
+            <div class="route-table-wrap">
+              <table class="osi-table route-table">
+                <caption>Tabella del router Campo</caption>
+                <thead><tr><th scope="col">Prefisso</th><th scope="col">Prossimo salto</th><th scope="col">Esito</th></tr></thead>
+                <tbody>
+                  <tr data-route-row="local"><th scope="row">192.168.10.0/27</th><td>LAN diretta</td><td data-route-match></td></tr>
+                  <tr data-route-row="office"><th scope="row">10.20.30.0/24</th><td data-route-hop>A</td><td data-route-match></td></tr>
+                  <tr data-route-row="general"><th scope="row">10.20.0.0/16</th><td>B</td><td data-route-match></td></tr>
+                  <tr data-route-row="default"><th scope="row">0.0.0.0/0</th><td>B</td><td data-route-match></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="route-method" data-route-failure-control hidden>
+              <h3 data-route-method-title>Distance vector</h3>
+              <p data-route-method-note></p>
+            </div>
+          </div>
+        </div>
+        <div class="route-method-comparison">
+          <article><h3>Distance vector · Quanto ti costa arrivare?</h3><p>Campo chiede ad A e B quanto costa raggiungere la sede da lì. Aggiunge il costo per arrivare al vicino e confronta i totali. Per esempio RIP usa il numero di salti. Il banco usa costi didattici per confrontare i metodi sulla stessa mappa.</p><p class="route-source"><a href="https://www.rfc-editor.org/rfc/rfc2453.html#section-3.4">RFC 2453 · Distance vector</a></p></article>
+          <article><h3>Link state · Quale collegamento è cambiato?</h3><p>Campo apprende che il collegamento A–Sede è guasto. Lo toglie dalla sua mappa e ricalcola la strada più conveniente. È il principio di OSPF. Nel banco, dopo il guasto vedi la tabella una volta completato l’aggiornamento.</p><p class="route-source"><a href="https://www.rfc-editor.org/rfc/rfc2328.html#section-2">RFC 2328 · Link state</a></p></article>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="curiosita">
+        <aside class="box-curiosity" aria-labelledby="route-curiosity-title">
+          <h2 id="route-curiosity-title" class="box-curiosity-title">Curiosità · Più salti possono costare meno?</h2>
+          <div class="box-curiosity-content">
+            <p>Immagina due strade: una ha due collegamenti di costo 3 e 4; l’altra ne ha tre, ciascuno di costo 1. Quale sceglie un router che minimizza il costo totale?</p>
+            <details class="wan-reveal"><summary>Mostra soluzione</summary><p>La prima costa 3 + 4 = 7. La seconda costa 1 + 1 + 1 = 3. OSPF somma i costi dei collegamenti, quindi in questo esempio sceglie la seconda. <a href="https://www.rfc-editor.org/rfc/rfc2328.html#section-16.1">RFC 2328 · Calcolo dei costi</a></p></details>
+          </div>
+        </aside>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section" id="esercizio">
+        <header><h2>Esercizio pratico · Apri un secondo campo</h2></header>
+        <div class="route-exercise">
+          <div class="route-exercise-data"><h3>Dati del progetto</h3><p>Il nuovo campo usa una base <code>192.168.20.0</code>. Collega <strong>16 concentratori, 1 porta LAN del router e 1 switch gestito</strong>. Tieni in riserva almeno <strong>6 indirizzi</strong>. Il server della sede resta <code>10.20.30.8</code>.</p></div>
+          <div><h3>La consegna</h3>
+            <ol>
+              <li>Confronta <strong>/28</strong> e <strong>/27</strong>. Scegli il blocco più piccolo che soddisfa la richiesta.</li>
+              <li>Indica rete, broadcast, gateway, indirizzi assegnati e posti liberi.</li>
+              <li>Spiega a chi consegna il primo pacchetto un concentratore quando invia la misura al server. Poi spiega che cosa cambia nelle informazioni di routing se cade una tratta.</li>
+            </ol>
+          </div>
+          <details class="wan-reveal"><summary>Mostra soluzione</summary>
+            <p>16 + 1 + 1 + 6 = <strong>24 indirizzi</strong>. Il /28 ne offre 14 e il /27 ne offre 30, quindi scegli <strong>192.168.20.0/27</strong>. La rete è .0 e il broadcast .31. Usa .1 per il gateway, .2–.17 per i 16 concentratori e .18 per la gestione dello switch. Restano .19–.30, cioè 12 posti, dai quali puoi riservarne almeno 6.</p>
+            <p class="route-outcome">Il concentratore consegna il pacchetto al gateway <strong>192.168.20.1</strong>. L’IP di destinazione resta <strong>10.20.30.8</strong>. Con <i>distance vector</i> cambiano le distanze offerte dai vicini. Con <i>link state</i> cambia lo stato del collegamento nella mappa.</p>
+          </details>
+          <nav class="route-exam-links" aria-label="Quesiti d’esame svolti">
+            <a href="#traccia-suppletiva-2025">Suppletiva 2025 · Piano IP</a>
+            <a href="#traccia-ordinaria-2025">Ordinaria 2025 · Routing</a>
+            <a href="#traccia-ordinaria-2026">Ordinaria 2026 · Rete di sede</a>
+          </nav>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section route-exam" id="tracce-esame">
+        <header><h2>Tracce d’esame · Tre quesiti svolti</h2></header>
+        <p>Le consegne sono riformulate per lo studio. Nelle domande di progetto, gli indirizzi e il numero di apparati aggiunti sono ipotesi dichiarate: la risposta è valida se il piano è coerente.</p>
+        <div class="route-exam-desk">
+          <nav class="route-exam-picker" aria-label="Scegli una traccia" hidden>
+            <a href="#traccia-suppletiva-2025"><span>2025 · Suppletiva</span><strong>Piano IP</strong></a>
+            <a href="#traccia-ordinaria-2025"><span>2025 · Ordinaria</span><strong>Routing</strong></a>
+            <a href="#traccia-ordinaria-2026"><span>2026 · Ordinaria</span><strong>Rete di sede</strong></a>
+          </nav>
+          <div class="route-exam-pages">
+            <article class="route-exam-item" id="traccia-suppletiva-2025" tabindex="-1">
+              <h3>Telecomunicazioni · Suppletiva 2025, parte I D</h3>
+              <p>Il consorzio raccoglie misure con almeno 13 nodi concentratori e le invia alla sede tramite un ponte radio. Proponi un piano IP per i concentratori, i gateway e gli altri apparati che comunicano con IP.</p>
+              <details class="wan-reveal"><summary>Mostra una soluzione guidata</summary>
+                <p><strong>Ipotesi.</strong> Le centraline usano un collegamento locale senza IPv4 verso i concentratori. Il ponte radio collega le due porte dei router e ha due indirizzi di gestione. Alla sede ipotizziamo un server, una postazione e uno switch gestito.</p>
+                <dl class="route-exam-networks">
+                  <div><dt>Campo · <code>192.168.10.0/27</code></dt><dd>Gateway <code>192.168.10.1</code>, concentratori da <code>.2</code> a <code>.14</code>, switch <code>.15</code>. Dei 30 indirizzi assegnabili ne restano 15, da <code>.16</code> a <code>.30</code>.</dd></div>
+                  <div><dt>Sede · <code>192.168.20.0/28</code></dt><dd>Gateway <code>192.168.20.1</code>, server <code>.2</code>, postazione <code>.3</code> e switch <code>.4</code>. Restano 10 indirizzi, da <code>.5</code> a <code>.14</code>.</dd></div>
+                  <div><dt>Tratto radio · <code>10.255.0.0/29</code></dt><dd>Porte dei router <code>10.255.0.1</code> e <code>.2</code>, gestione delle due radio <code>.3</code> e <code>.4</code>. Rimangono <code>.5</code> e <code>.6</code>.</dd></div>
+                </dl>
+                <p>Ogni apparato usa il gateway della propria rete. Nel Campo la rotta per <code>192.168.20.0/28</code> passa da <code>10.255.0.2</code>. In sede la rotta di ritorno per <code>192.168.10.0/27</code> passa da <code>10.255.0.1</code>.</p>
+              </details>
+            </article>
+            <article class="route-exam-item" id="traccia-ordinaria-2025" tabindex="-1">
+              <h3>Telecomunicazioni · Ordinaria 2025, quesito 1</h3>
+              <p>Un’azienda deve riconfigurare i router. Spiega in che cosa differiscono i protocolli <i>distance vector</i> e <i>link state</i>.</p>
+              <details class="wan-reveal"><summary>Mostra una risposta possibile</summary>
+                <p>Con <strong>distance vector</strong> ogni router riceve dai vicini la distanza dalle destinazioni. Somma il costo per raggiungere il vicino e sceglie la proposta più conveniente. Un esempio è RIP, che misura la distanza in salti.</p>
+                <p>Con <strong>link state</strong> i router diffondono lo stato e il costo dei loro collegamenti. Ciascuno ricostruisce la mappa della propria area e calcola i percorsi migliori a partire da sé. Un esempio è OSPF.</p>
+                <p>Dopo il guasto A–Sede, nel primo caso Campo cambia scelta perché cambiano le proposte dei vicini. Nel secondo aggiorna la mappa togliendo il collegamento guasto e ricalcola. Nella mappa del banco, dopo l’aggiornamento entrambi passano da B.</p>
+              </details>
+            </article>
+            <article class="route-exam-item" id="traccia-ordinaria-2026" tabindex="-1">
+              <h3>Sistemi e Reti · Ordinaria 2026, parte I B</h3>
+              <p>Una società deve ricevere dai cantieri scansioni 3D, immagini e misure dei sensori per il sistema BIM. Descrivi una possibile rete già presente nella sede centrale con accesso ADSL e proponi come integrarla e potenziarla.</p>
+              <details class="wan-reveal"><summary>Mostra una soluzione guidata</summary>
+                <p><strong>Prima.</strong> Ipotizzo una rete d’ufficio con 40 postazioni, uno switch e un router con accesso ADSL. Per le postazioni uso <code>10.50.10.0/26</code>: 62 indirizzi assegnabili, di cui uno per il gateway.</p>
+                <p><strong>Dopo.</strong> Aggiungo una rete separata <code>10.50.20.0/28</code> con gateway <code>.1</code>, server BIM <code>.2</code> e dispositivo di archiviazione <code>.3</code>. Uno switch gestito separa le reti, il router le collega. Sostituisco l’ADSL con fibra di capacità adeguata al traffico contemporaneo dei cantieri e collego server e archiviazione allo switch con porte adatte ai volumi di dati.</p>
+                <p>I cantieri raggiungono il server nella rete di sede attraverso il router. Le postazioni degli uffici mantengono il proprio piano IP e possono consultare il server tramite il gateway.</p>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+      <hr>
+      <section class="slide wan-lesson-section lim-slide lim-recap" id="riepilogo" aria-labelledby="route-recap-title">
+        <div class="lim-stage lim-stage-summary"><h2 id="route-recap-title">Da ricordare</h2>
+          <ul class="lim-summary route-recap-list" role="list">
+            <li><strong>Piano IP</strong><span>Conta tutti gli apparati e lascia una riserva.</span></li>
+            <li><strong>Primo salto</strong><span>Fuori dalla LAN si passa dal gateway.</span></li>
+            <li><strong>Rotte</strong><span>Usa il prefisso più specifico. Dopo un guasto, aggiorna il percorso.</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="lesson-checkpoint" id="checkpoint" aria-labelledby="route-quiz-title">
+        <h2 id="route-quiz-title">Checkpoint di autovalutazione</h2><div class="quiz-wrap" id="quizContainer" data-lesson-quiz></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<template data-presentation data-presentation-title="Quale strada prende la misura?">
+  <section class="presenter-slide lim-slide lim-opening" tabindex="-1" inert>
+    <div class="lim-stage"><div><p class="lim-type">Lezione 2.5</p><h2>Quale strada prende la misura?</h2><p>Il concentratore del campo prepara una misura per il server. A chi deve consegnare subito il pacchetto?</p></div>
+      <div class="lim-visual"><button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="route-lim-opening">Mostra soluzione</button><div class="lim-solution" id="route-lim-opening" hidden><h3>Soluzione guidata</h3><p>Il server appartiene a un’altra rete. Il primo salto è il router sulla LAN del campo. L’indirizzo IP di destinazione resta quello del server.</p></div></div></div>
+  </section>
+  <section class="presenter-slide lim-slide route-lim" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary"><h2>Quanto deve essere grande la LAN?</h2><p>13 concentratori, la porta LAN del router e la gestione dello switch. Provate a lasciare quattro posti in riserva.</p><div data-presentation-demo="route-address-lab"></div></div>
+  </section>
+  <section class="presenter-slide lim-slide" tabindex="-1" inert>
+    <div class="lim-stage"><div><h2>Quale riga corrisponde meglio?</h2><p>Destinazione <strong>10.20.30.8</strong>. Nella tabella troviamo tre corrispondenze. Vince il prefisso più lungo.</p></div>
+      <div class="lim-visual"><ol class="lim-diagram"><li><strong>10.20.30.0/24</strong> · rete della sede</li><li><strong>10.20.0.0/16</strong> · gruppo di reti</li><li><strong>0.0.0.0/0</strong> · rotta predefinita</li></ol></div></div>
+  </section>
+  <section class="presenter-slide lim-slide route-lim route-lim-map" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary"><h2>Segui il pacchetto, poi prova il guasto</h2><div data-presentation-demo="route-lab"></div></div>
+  </section>
+  <section class="presenter-slide lim-slide lim-curiosity" tabindex="-1" inert>
+    <div class="lim-stage"><div><p class="lim-curiosity-label">Curiosità</p><h2>Più salti possono costare meno?</h2><p>Una strada ha due tratti da 3 e 4. L’altra ha tre tratti da 1. Quale sceglie chi somma i costi?</p></div>
+      <div class="lim-visual"><button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="route-lim-curiosity">Mostra soluzione</button><div class="lim-solution" id="route-lim-curiosity" hidden><h3>Soluzione guidata</h3><p>Due tratti costano 7, tre tratti costano 3. OSPF somma i costi e qui sceglie la seconda strada.</p><p><a href="https://www.rfc-editor.org/rfc/rfc2328.html#section-16.1">RFC 2328</a></p></div></div></div>
+  </section>
+  <section class="presenter-slide lim-slide lim-challenge" tabindex="-1" inert>
+    <div class="lim-stage"><div><h2>Sfida alla classe</h2><p>Il nuovo campo ha 16 concentratori, 1 porta del router e 1 switch gestito. Servono altri 6 posti. Il server è in un’altra LAN.</p><p class="lim-example">Scegliete fra /28 e /27 e motivate a chi consegnereste il pacchetto al primo salto.</p></div>
+      <div class="lim-visual"><button type="button" class="btn btn-primary" data-presentation-reveal aria-expanded="false" aria-controls="route-lim-challenge">Mostra soluzione</button><div class="lim-solution" id="route-lim-challenge" hidden><h3>Soluzione guidata</h3><p>Servono 24 indirizzi. Il /28 ne offre 14 e il /27 ne offre 30. Si sceglie /27 e si consegna al gateway della LAN del campo.</p></div></div></div>
+  </section>
+  <section class="presenter-slide lim-slide lim-recap route-lim-recap" tabindex="-1" inert>
+    <div class="lim-stage lim-stage-summary"><h2>Da ricordare</h2><ul class="lim-summary route-recap-list" role="list">
+      <li><strong>Piano IP</strong><span>Conta concentratori, gateway, gestione e riserva.</span></li>
+      <li><strong>Primo salto</strong><span>Fuori dalla LAN il pacchetto passa dal gateway.</span></li>
+      <li><strong>Rotte</strong><span>Vince il prefisso più specifico. Con un guasto si aggiorna la strada.</span></li>
+    </ul></div>
+  </section>
+</template>
+<script src="../../assets/js/app.js"></script>
+<script src="simulatore-routing.js"></script>
+</body>
+</html>

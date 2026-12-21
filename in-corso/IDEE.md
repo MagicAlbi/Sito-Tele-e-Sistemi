@@ -48,6 +48,8 @@
 
 **Approvato e integrato · 3 dicembre 2026.** Il riquadro «Verifica» apre la pagina personale. Il selettore compare con più sessioni; «Inizia verifica» e «Riprendi verifica» aprono la compilazione in una pagina separata. Collaudati i file definitivi. Servizio Cloudflare pubblicato e verificato anche dopo l’accesso docente. Resta il salvataggio delle pagine su GitHub. [Scheda di lavoro e anteprime](accesso-verifiche/LAVORO.md).
 
+**Proposta da verificare · Indirizzo Area docente.** Usare `telecomunicazioni-magicalbi.alberto-pignato.workers.dev/docente/` con l’account Cloudflare attuale, collegando il nuovo indirizzo all’archivio esistente. [Scheda di lavoro](chiusura-stampa-verifiche/LAVORO.md).
+
 ## Sigle nei quiz di allenamento
 
 **Approvata e integrata in locale · 3 dicembre 2026.** Le sigle dei quiz dei moduli 1 e 2 hanno una riga ciascuna, in riquadri con titoli colorati nel bordo. Lo stile comune vale anche per i quiz futuri che seguono lo stesso schema. Resta il salvataggio con MagicAlbi Sync. [Scheda di lavoro](sigle-quiz/LAVORO.md).
